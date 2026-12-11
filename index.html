@@ -5,841 +5,442 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stride | Level Up Your Life</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #090c12;
-  color: #f5f7fb;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 25px 20px;
-  background: #111722;
-  border-bottom: 1px solid #263140;
-}
-
-.logo {
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: #a5ff65;
-}
-
-header p {
-  color: #9ca9b9;
-  margin-top: 6px;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
-}
-
-nav {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding: 10px 0 20px;
-}
-
-button {
-  border: none;
-  border-radius: 10px;
-  padding: 12px 17px;
-  background: #202a38;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-nav button.active,
-.primary {
-  background: #a5ff65;
-  color: #10170d;
-}
-
-h2 {
-  font-size: 23px;
-  margin: 25px 0 15px;
-}
-
-h3 {
-  margin-bottom: 10px;
-}
-
-.card {
-  background: #151d29;
-  border: 1px solid #293648;
-  border-radius: 17px;
-  padding: 20px;
-  margin-bottom: 14px;
-}
-
-.muted {
-  color: #a0adbd;
-  line-height: 1.6;
-}
-
-.stat {
-  font-size: 34px;
-  font-weight: 900;
-  margin: 12px 0;
-}
-
-.xp {
-  height: 9px;
-  background: #303c4c;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-.xp-fill {
-  height: 100%;
-  background: #a5ff65;
-  transition: width .3s;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.quest {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-footer {
-  text-align: center;
-  color: #657286;
-  padding: 35px 15px;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  border-radius: 9px;
-  border: 1px solid #39475b;
-  background: #0d131d;
-  color: white;
-}
-
-ul {
-  padding: 15px 20px;
-}
-
-li {
-  margin: 8px 0;
-  color: #cbd5e1;
-}
-
-.session-card {
-  border-color: #83d84e;
-  margin-top: 20px;
-}
-
-.timer {
-  font-size: 58px;
-  font-weight: 900;
-  color: #a5ff65;
-  text-align: center;
-  margin: 20px 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.step-number {
-  color: #a5ff65;
-  font-weight: bold;
-  text-align: center;
-  margin-top: 10px;
-}
-
-.step-title {
-  font-size: 23px;
-  text-align: center;
-  margin: 15px 0;
-}
-
-.step-description {
-  text-align: center;
-  line-height: 1.7;
-  color: #c1ccda;
-  min-height: 55px;
-}
-
-.session-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.session-controls button {
-  flex: 1;
-  min-width: 100px;
-}
-
-.session-progress {
-  height: 8px;
-  background: #303c4c;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 18px;
-}
-
-.session-progress-fill {
-  height: 100%;
-  background: #a5ff65;
-  transition: width .3s;
-}
-
-.reward {
-  color: #a5ff65;
-  font-size: 25px;
-  font-weight: bold;
-  margin: 15px 0;
-  text-align: center;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090c12;color:#f5f7fb;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#111722;border-bottom:1px solid #263140}
+.logo{font-size:32px;font-weight:900;letter-spacing:3px;color:#a5ff65}
+header p{color:#9ca9b9;margin-top:6px}
+main{max-width:850px;margin:auto;padding:20px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:10px 0 20px}
+button{border:0;border-radius:10px;padding:12px 17px;background:#202a38;color:white;font-weight:bold;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.45;cursor:not-allowed}
+nav button.active,.primary{background:#a5ff65;color:#10170d}
+h2{font-size:23px;margin:25px 0 15px}
+h3{margin-bottom:10px}
+.card{background:#151d29;border:1px solid #293648;border-radius:17px;padding:20px;margin-bottom:14px}
+.muted{color:#a0adbd;line-height:1.6}
+.stat{font-size:34px;font-weight:900;margin:12px 0}
+.xp{height:9px;background:#303c4c;border-radius:20px;overflow:hidden;margin-top:12px}
+.xp-fill{height:100%;width:0;background:#a5ff65;transition:width .2s}
+.page{display:none}
+.page.active{display:block}
+.quest{display:flex;justify-content:space-between;align-items:center;gap:12px}
+footer{text-align:center;color:#657286;padding:35px 15px}
+input{width:100%;padding:13px;margin:12px 0;border-radius:9px;border:1px solid #39475b;background:#0d131d;color:white}
+ul{padding:15px 20px}
+li{margin:8px 0;color:#cbd5e1}
+.session-title{font-size:25px;margin:8px 0 12px}
+.timer{font-size:48px;font-weight:900;color:#a5ff65;margin:18px 0;font-variant-numeric:tabular-nums}
+.session-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.session-actions button{flex:1}
+.exercise-count{color:#a5ff65;font-weight:bold}
+.small{font-size:13px;color:#9ca9b9}
+.notice{padding:12px;border-radius:10px;background:#202a38;color:#cbd5e1;line-height:1.5;margin-top:12px}
+@media(max-width:480px){main{padding:14px}.card{padding:16px}.session-actions button{min-width:40%}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">STRIDE.</div>
-  <p>Build your life. One level at a time.</p>
+<div class="logo">STRIDE.</div>
+<p>Build your life. One level at a time.</p>
 </header>
 
 <main>
-
 <nav>
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('fitness',this)">Fitness</button>
-  <button onclick="showPage('style',this)">Style</button>
-  <button onclick="showPage('scanner',this)">Fit Scanner</button>
-  <button onclick="showPage('quests',this)">Quests</button>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('fitness',this)">Fitness</button>
+<button onclick="showPage('style',this)">Style</button>
+<button onclick="showPage('scanner',this)">Fit Scanner</button>
+<button onclick="showPage('quests',this)">Quests</button>
 </nav>
 
-<!-- HOME -->
 <section id="home" class="page active">
-
-  <h2>Your Dashboard</h2>
-
-  <div class="card">
-    <p class="muted">YOUR PLAYER LEVEL</p>
-    <div class="stat" id="playerLevel">Level 1</div>
-    <p class="muted" id="xpText">420 / 1,000 XP</p>
-    <div class="xp">
-      <div class="xp-fill" id="xpProgress" style="width:42%"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="muted">YOUR JOURNEY</p>
-    <div class="stat">2 / 5</div>
-    <p class="muted">Every small win moves you forward.</p>
-  </div>
-
-  <h2>Daily Quests</h2>
-
-  <div class="card quest">
-    <span>Complete a workout</span>
-    <strong>+50 XP</strong>
-  </div>
-
-  <div class="card quest">
-    <span>Plan an outfit</span>
-    <strong>+25 XP</strong>
-  </div>
-
-  <div class="card quest">
-    <span>Learn something new</span>
-    <strong>+25 XP</strong>
-  </div>
-
+<h2>Your Dashboard</h2>
+<div class="card">
+<p class="muted">YOUR PLAYER LEVEL</p>
+<div class="stat" id="playerLevel">Level 1</div>
+<p class="muted" id="xpText">0 / 1,000 XP</p>
+<div class="xp"><div class="xp-fill" id="homeXpFill"></div></div>
+</div>
+<div class="card">
+<p class="muted">YOUR FITNESS JOURNEY</p>
+<div class="stat" id="homeWorkoutCount">0</div>
+<p class="muted">Completed sessions</p>
+</div>
+<h2>Daily Quests</h2>
+<div class="card quest"><span>Complete a workout</span><strong>+50 XP</strong></div>
+<div class="card quest"><span>Plan an outfit</span><strong>+25 XP</strong></div>
+<div class="card quest"><span>Learn something new</span><strong>+25 XP</strong></div>
 </section>
 
-<!-- FITNESS -->
 <section id="fitness" class="page">
+<h2>Fitness Center</h2>
+<div class="card">
+<p class="muted">YOUR FITNESS JOURNEY</p>
+<div class="stat" id="workoutCount">0</div>
+<p class="muted">Completed sessions</p>
+<div class="xp"><div class="xp-fill" id="fitnessProgress"></div></div>
+<p class="muted" id="fitnessMessage">Every step counts.</p>
+<p class="muted" id="fitnessXp">0 XP earned from sessions</p>
+</div>
 
-  <h2>Fitness Center</h2>
+<h2>Choose Your Session</h2>
 
-  <div class="card">
-    <p class="muted">YOUR FITNESS JOURNEY</p>
-    <div class="stat" id="workoutCount">0</div>
-    <p class="muted">Completed sessions</p>
+<div class="card">
+<h3>🚶 Walking Session</h3>
+<p class="muted">A relaxed 5-minute walk with gentle prompts. Move at a comfortable pace.</p><br>
+<button class="primary" onclick="startWorkout('walk')">Start Walking Session</button>
+</div>
 
-    <div class="xp">
-      <div class="xp-fill" id="fitnessProgress" style="width:0%"></div>
-    </div>
+<div class="card">
+<h3>🧘 Mobility Session</h3>
+<p class="muted">A short, gentle mobility break. Keep every movement comfortable and skip anything that doesn't feel right.</p><br>
+<button class="primary" onclick="startWorkout('mobility')">Start Mobility Session</button>
+</div>
 
-    <p class="muted" id="fitnessMessage">
-      Every step counts.
-    </p>
-  </div>
+<div class="card">
+<h3>💪 Strength Basics</h3>
+<p class="muted">A beginner-friendly set of simple bodyweight movements with plenty of rest. No equipment needed.</p><br>
+<button class="primary" onclick="startWorkout('strength')">Start Strength Session</button>
+</div>
 
-  <h2>Choose Your Session</h2>
+<div id="workoutPlayer" class="card" hidden>
+<p class="exercise-count" id="exerciseCount">EXERCISE 1 OF 1</p>
+<h3 class="session-title" id="exerciseName">Ready?</h3>
+<p class="muted" id="exerciseInstructions"></p>
+<div class="timer" id="timerDisplay">00:30</div>
+<p class="small" id="timerStatus">Press Start when you're ready.</p>
 
-  <div class="card">
-    <h3>🚶 Walking Session</h3>
-    <p class="muted">A guided 3-minute walk at your own comfortable pace.</p>
-    <br>
-    <button class="primary" onclick="startSession('walking')">
-      Start Walking
-    </button>
-  </div>
+<div class="session-actions">
+<button class="primary" id="startPauseBtn" onclick="toggleTimer()">Start</button>
+<button onclick="previousExercise()">Previous</button>
+<button onclick="nextExercise()">Next</button>
+<button onclick="endWorkout()">End session</button>
+</div>
 
-  <div class="card">
-    <h3>🧘 Mobility Session</h3>
-    <p class="muted">Gentle movements to help you move comfortably.</p>
-    <br>
-    <button class="primary" onclick="startSession('mobility')">
-      Start Mobility
-    </button>
-  </div>
+<div class="notice">Go at your own pace. You can pause, take a break, or stop whenever you want.</div>
+</div>
 
-  <div class="card">
-    <h3>🏋️ Strength Basics</h3>
-    <p class="muted">A gentle introduction to beginner-friendly movements.</p>
-    <br>
-    <button class="primary" onclick="startSession('strength')">
-      Start Strength
-    </button>
-  </div>
+<div id="workoutDone" class="card" hidden>
+<h3>Session complete! 🎉</h3>
+<p class="muted" id="completionMessage">Nice work showing up.</p>
+<p class="stat" id="earnedXp">+50 XP</p>
+<button class="primary" onclick="closeWorkout()">Back to Fitness</button>
+</div>
 
-  <!-- INTERACTIVE SESSION -->
-  <div id="sessionPanel"></div>
-
-  <h2>Recent Activity</h2>
-
-  <div class="card">
-    <ul id="fitnessHistory">
-      <li class="muted">Your completed sessions will appear here.</li>
-    </ul>
-  </div>
-
+<h2>Recent Activity</h2>
+<div class="card">
+<ul id="fitnessHistory">
+<li class="muted">Your completed sessions will appear here.</li>
+</ul>
+</div>
 </section>
 
-<!-- STYLE -->
 <section id="style" class="page">
-
-  <h2>Digital Wardrobe</h2>
-
-  <div class="card">
-    <h3>Your Closet</h3>
-    <p class="muted">
-      Organize your clothes and build outfits in one place.
-    </p>
-
-    <input id="itemInput" placeholder="Enter a clothing item">
-
-    <button class="primary" onclick="addItem()">
-      Add to Wardrobe
-    </button>
-
-    <ul id="wardrobe"></ul>
-  </div>
-
-  <div class="card">
-    <h3>Outfit Planner</h3>
-    <p class="muted">
-      Outfit planning and outfit inspiration are coming soon.
-    </p>
-  </div>
-
+<h2>Digital Wardrobe</h2>
+<div class="card">
+<h3>Your Closet</h3>
+<p class="muted">Organize your clothes and build outfits in one place.</p>
+<input id="itemInput" placeholder="Enter a clothing item">
+<button class="primary" onclick="addItem()">Add to Wardrobe</button>
+<ul id="wardrobe"></ul>
+</div>
+<div class="card">
+<h3>Outfit Planner</h3>
+<p class="muted">Outfit planning and outfit inspiration are coming soon.</p>
+</div>
 </section>
 
-<!-- FIT SCANNER -->
 <section id="scanner" class="page">
-
-  <h2>AI Fit Scanner</h2>
-
-  <div class="card">
-    <h3>Discover Your Style</h3>
-    <p class="muted">
-      Get feedback on outfit coordination, color combinations,
-      and styling choices.
-    </p>
-
-    <br>
-
-    <div class="stat">Coming Soon</div>
-
-    <p class="muted">
-      Photo uploads and AI-powered outfit feedback will be
-      added in a future update.
-    </p>
-  </div>
-
+<h2>AI Fit Scanner</h2>
+<div class="card">
+<h3>Discover Your Style</h3>
+<p class="muted">Get feedback on outfit coordination, color combinations, and styling choices.</p>
+<br>
+<div class="stat">Coming Soon</div>
+<p class="muted">Photo uploads and AI-powered outfit feedback will be added in a future update.</p>
+</div>
 </section>
 
-<!-- QUESTS -->
 <section id="quests" class="page">
-
-  <h2>Your Quests</h2>
-
-  <div class="card quest">
-    <span>Try a new activity</span>
-    <button onclick="completeQuest(this)">Complete</button>
-  </div>
-
-  <div class="card quest">
-    <span>Organize your wardrobe</span>
-    <button onclick="completeQuest(this)">Complete</button>
-  </div>
-
-  <div class="card quest">
-    <span>Learn something new</span>
-    <button onclick="completeQuest(this)">Complete</button>
-  </div>
-
+<h2>Your Quests</h2>
+<div class="card quest">
+<span>Try a new activity</span>
+<button onclick="completeQuest(this)">Complete</button>
+</div>
+<div class="card quest">
+<span>Organize your wardrobe</span>
+<button onclick="completeQuest(this)">Complete</button>
+</div>
+<div class="card quest">
+<span>Learn something new</span>
+<button onclick="completeQuest(this)">Complete</button>
+</div>
 </section>
-
 </main>
 
-<footer>
-  STRIDE © 2026 · YOUR JOURNEY STARTS HERE
-</footer>
+<footer>STRIDE © 2026 · YOUR JOURNEY STARTS HERE</footer>
 
 <script>
-
-// NAVIGATION
-function showPage(id, button) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  document.getElementById(id).classList.add('active');
-  button.classList.add('active');
+const workouts = {
+walk: {
+name:"Walking Session",
+xp:50,
+exercises:[
+{name:"Get comfortable",seconds:60,instructions:"Stand or sit comfortably and get ready. When you begin, walk at an easy pace if that feels good."},
+{name:"Easy walk",seconds:180,instructions:"Walk at a relaxed, comfortable pace. You can walk indoors or outdoors, or simply march gently in place."},
+{name:"Slow down",seconds:60,instructions:"Gradually slow down. Take a moment to rest and notice how you feel."}
+]
+},
+mobility: {
+name:"Mobility Session",
+xp:40,
+exercises:[
+{name:"Shoulder rolls",seconds:30,instructions:"Gently roll your shoulders in a comfortable range. Keep the movement relaxed."},
+{name:"Gentle side reach",seconds:30,instructions:"Reach one arm up and gently lean to the opposite side, then switch. Do not force the stretch."},
+{name:"Ankle circles",seconds:30,instructions:"While seated or standing safely, make small comfortable circles with each ankle."},
+{name:"Easy breathing break",seconds:30,instructions:"Relax your shoulders and take a few calm, natural breaths."}
+]
+},
+strength: {
+name:"Strength Basics",
+xp:50,
+exercises:[
+{name:"Wall push-ups",seconds:30,instructions:"Face a wall, place your hands on it, and gently bend and straighten your elbows. Keep the movement comfortable. You can skip this."},
+{name:"Rest",seconds:30,instructions:"Take a break. Sit, stand, or move gently as you prefer."},
+{name:"Sit-to-stand",seconds:30,instructions:"From a stable chair, stand up and sit down slowly if comfortable. Use your hands for support if needed, or skip this movement."},
+{name:"Rest and reset",seconds:30,instructions:"Take a comfortable break and let your breathing return to normal."}
+]
 }
-
-// FITNESS SESSION PLANS
-const sessions = {
-  walking: {
-    name: 'Walking Session',
-    steps: [
-      {
-        title: 'Easy Start',
-        description: 'Begin with a comfortable, relaxed walking pace.',
-        duration: 30
-      },
-      {
-        title: 'Comfortable Walk',
-        description: 'Continue walking at a pace that feels comfortable.',
-        duration: 120
-      },
-      {
-        title: 'Slow Down',
-        description: 'Gradually slow your pace and finish comfortably.',
-        duration: 30
-      }
-    ]
-  },
-
-  mobility: {
-    name: 'Mobility Session',
-    steps: [
-      {
-        title: 'Shoulder Rolls',
-        description: 'Make small, gentle shoulder circles. Keep the movement comfortable.',
-        duration: 30
-      },
-      {
-        title: 'Ankle Circles',
-        description: 'Gently circle each ankle. Keep your balance supported if needed.',
-        duration: 30
-      },
-      {
-        title: 'Easy Side Reach',
-        description: 'Reach gently to one side, then the other. Do not force a stretch.',
-        duration: 30
-      },
-      {
-        title: 'Relax',
-        description: 'Stand comfortably and take a moment to relax.',
-        duration: 30
-      }
-    ]
-  },
-
-  strength: {
-    name: 'Strength Basics',
-    steps: [
-      {
-        title: 'Wall Push-ups',
-        description: 'Stand facing a wall. Place your hands on it and gently bend and straighten your arms.',
-        duration: 30
-      },
-      {
-        title: 'Rest Break',
-        description: 'Relax and take a comfortable break.',
-        duration: 30
-      },
-      {
-        title: 'Chair Sit-to-Stand',
-        description: 'Using a sturdy chair, gently stand up and sit down at a comfortable pace.',
-        duration: 30
-      },
-      {
-        title: 'Rest and Finish',
-        description: 'Take a break, breathe comfortably, and finish when ready.',
-        duration: 30
-      }
-    ]
-  }
 };
 
-// SESSION VARIABLES
-let activeSession = null;
-let currentStep = 0;
-let remainingSeconds = 0;
-let sessionTimer = null;
-let paused = false;
+let activeWorkout=null;
+let exerciseIndex=0;
+let secondsLeft=0;
+let timerId=null;
+let running=false;
 
-// START A SESSION
-function startSession(type) {
-  if (sessionTimer) {
-    clearInterval(sessionTimer);
-  }
-
-  activeSession = type;
-  currentStep = 0;
-  remainingSeconds = sessions[type].steps[0].duration;
-  paused = false;
-
-  renderSession();
-  runTimer();
-
-  document.getElementById('sessionPanel').scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
 }
 
-// SHOW SESSION SCREEN
-function renderSession() {
-  const plan = sessions[activeSession];
-  const step = plan.steps[currentStep];
-
-  const totalSteps = plan.steps.length;
-  const progress = (currentStep / totalSteps) * 100;
-
-  document.getElementById('sessionPanel').innerHTML = `
-    <div class="card session-card">
-
-      <p class="muted">${plan.name.toUpperCase()}</p>
-
-      <div class="step-number">
-        STEP ${currentStep + 1} OF ${totalSteps}
-      </div>
-
-      <h3 class="step-title">${step.title}</h3>
-
-      <p class="step-description">${step.description}</p>
-
-      <div class="timer" id="sessionTimerDisplay">
-        ${formatTime(remainingSeconds)}
-      </div>
-
-      <p class="muted" style="text-align:center">
-        Time remaining in this step
-      </p>
-
-      <div class="session-progress">
-        <div class="session-progress-fill"
-             style="width:${progress}%">
-        </div>
-      </div>
-
-      <div class="session-controls">
-        <button class="primary" id="pauseButton"
-                onclick="togglePause()">
-          Pause
-        </button>
-
-        <button onclick="nextStep()">
-          Next Step
-        </button>
-
-        <button onclick="cancelSession()">
-          End Session
-        </button>
-      </div>
-
-      <p class="muted" style="margin-top:18px;text-align:center">
-        Move at your own pace. Skip anything uncomfortable
-        and stop whenever you need to.
-      </p>
-
-    </div>
-  `;
+function getData(){
+try{
+return JSON.parse(localStorage.getItem('strideFitness')||'{"count":0,"history":[],"xp":0}');
+}catch(e){
+return {count:0,history:[],xp:0};
+}
 }
 
-// TIMER FORMAT
-function formatTime(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  const remaining = seconds % 60;
-
-  return String(minutes).padStart(2, '0') +
-    ':' + String(remaining).padStart(2, '0');
+function saveData(data){
+localStorage.setItem('strideFitness',JSON.stringify(data));
 }
 
-// RUN TIMER
-function runTimer() {
-  if (sessionTimer) {
-    clearInterval(sessionTimer);
-  }
+function updateFitness(){
+const d=getData();
+const xp=d.xp||0;
 
-  sessionTimer = setInterval(() => {
-    if (paused || !activeSession) return;
+document.getElementById('workoutCount').textContent=d.count;
+document.getElementById('homeWorkoutCount').textContent=d.count;
+document.getElementById('fitnessProgress').style.width=Math.min(d.count*10,100)+'%';
 
-    remainingSeconds--;
+document.getElementById('fitnessMessage').textContent=
+d.count===0?'Your journey starts here.':'Great progress. Keep going at your own pace!';
 
-    const display =
-      document.getElementById('sessionTimerDisplay');
+document.getElementById('fitnessXp').textContent=xp+' XP earned from sessions';
 
-    if (display) {
-      display.textContent = formatTime(remainingSeconds);
-    }
+const level=Math.floor(xp/1000)+1;
+const into=xp%1000;
 
-    if (remainingSeconds <= 0) {
-      nextStep();
-    }
+document.getElementById('playerLevel').textContent='Level '+level;
+document.getElementById('xpText').textContent=into.toLocaleString()+' / 1,000 XP';
+document.getElementById('homeXpFill').style.width=(into/10)+'%';
 
-  }, 1000);
+const list=document.getElementById('fitnessHistory');
+list.innerHTML='';
+
+if(!d.history.length){
+const li=document.createElement('li');
+li.textContent='No sessions completed yet.';
+list.appendChild(li);
 }
 
-// PAUSE AND RESUME
-function togglePause() {
-  paused = !paused;
-
-  const button = document.getElementById('pauseButton');
-
-  if (button) {
-    button.textContent = paused ? 'Resume' : 'Pause';
-  }
+d.history.forEach(item=>{
+const li=document.createElement('li');
+li.textContent=item;
+list.appendChild(li);
+});
 }
 
-// NEXT STEP
-function nextStep() {
-  if (!activeSession) return;
+function startWorkout(key){
+stopTimer();
+activeWorkout=workouts[key];
+exerciseIndex=0;
 
-  const plan = sessions[activeSession];
+document.getElementById('workoutDone').hidden=true;
+document.getElementById('workoutPlayer').hidden=false;
 
-  currentStep++;
+renderExercise();
 
-  if (currentStep >= plan.steps.length) {
-    completeSession();
-    return;
-  }
-
-  remainingSeconds = plan.steps[currentStep].duration;
-  paused = false;
-
-  renderSession();
+document.getElementById('workoutPlayer').scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
 }
 
-// END SESSION WITHOUT REWARD
-function cancelSession() {
-  if (sessionTimer) {
-    clearInterval(sessionTimer);
-    sessionTimer = null;
-  }
+function renderExercise(){
+if(!activeWorkout)return;
 
-  activeSession = null;
-  paused = false;
+const ex=activeWorkout.exercises[exerciseIndex];
+secondsLeft=ex.seconds;
 
-  document.getElementById('sessionPanel').innerHTML = `
-    <div class="card">
-      <h3>Session ended</h3>
-      <p class="muted">
-        No problem. You can start another session whenever you're ready.
-      </p>
-    </div>
-  `;
+document.getElementById('exerciseCount').textContent=
+`EXERCISE ${exerciseIndex+1} OF ${activeWorkout.exercises.length}`;
+
+document.getElementById('exerciseName').textContent=ex.name;
+document.getElementById('exerciseInstructions').textContent=ex.instructions;
+
+updateTimerDisplay();
+
+document.getElementById('timerStatus').textContent=
+'Press Start when you are ready.';
+
+document.getElementById('startPauseBtn').textContent='Start';
+document.getElementById('startPauseBtn').disabled=false;
 }
 
-// COMPLETE SESSION AND EARN XP
-function completeSession() {
-  if (!activeSession) return;
+function updateTimerDisplay(){
+const m=Math.floor(secondsLeft/60);
+const s=secondsLeft%60;
 
-  clearInterval(sessionTimer);
-  sessionTimer = null;
-
-  const plan = sessions[activeSession];
-  const data = getFitnessData();
-
-  data.count++;
-  data.history.unshift(
-    plan.name + ' — Completed'
-  );
-
-  data.history = data.history.slice(0, 10);
-
-  localStorage.setItem(
-    'strideFitness',
-    JSON.stringify(data)
-  );
-
-  // Award XP
-  const newXP = getXP() + 50;
-
-  localStorage.setItem('strideXP', newXP);
-
-  activeSession = null;
-
-  document.getElementById('sessionPanel').innerHTML = `
-    <div class="card session-card">
-      <h2 style="text-align:center">Session Complete!</h2>
-
-      <div class="reward">+50 XP ✨</div>
-
-      <p class="muted" style="text-align:center">
-        Great work completing your session.
-        Take a moment to relax and recover.
-      </p>
-
-      <br>
-
-      <button class="primary"
-              style="width:100%"
-              onclick="closeSession()">
-        Back to Fitness
-      </button>
-    </div>
-  `;
-
-  updateFitness();
-  updateXPDisplay();
+document.getElementById('timerDisplay').textContent=
+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-// CLOSE COMPLETION SCREEN
-function closeSession() {
-  document.getElementById('sessionPanel').innerHTML = '';
+function toggleTimer(){
+if(running){
+stopTimer();
+document.getElementById('startPauseBtn').textContent='Resume';
+document.getElementById('timerStatus').textContent='Paused. Take your time.';
+return;
 }
 
-// FITNESS DATA
-function getFitnessData() {
-  try {
-    return JSON.parse(
-      localStorage.getItem('strideFitness') ||
-      '{"count":0,"history":[]}'
-    );
-  } catch (error) {
-    return { count: 0, history: [] };
-  }
+running=true;
+document.getElementById('startPauseBtn').textContent='Pause';
+document.getElementById('timerStatus').textContent='Session in progress.';
+
+timerId=setInterval(()=>{
+if(secondsLeft>0){
+secondsLeft--;
+updateTimerDisplay();
 }
 
-// UPDATE FITNESS DISPLAY
-function updateFitness() {
-  const data = getFitnessData();
-
-  document.getElementById('workoutCount').textContent =
-    data.count;
-
-  document.getElementById('fitnessProgress').style.width =
-    Math.min(data.count * 10, 100) + '%';
-
-  document.getElementById('fitnessMessage').textContent =
-    data.count === 0
-      ? 'Your journey starts here.'
-      : 'Great progress. Keep going at your own pace!';
-
-  const history = document.getElementById('fitnessHistory');
-
-  history.innerHTML = '';
-
-  if (data.history.length === 0) {
-    const li = document.createElement('li');
-    li.textContent = 'No sessions completed yet.';
-    history.appendChild(li);
-  }
-
-  data.history.forEach(item => {
-    const li = document.createElement('li');
-    li.textContent = item;
-    history.appendChild(li);
-  });
+if(secondsLeft<=0){
+stopTimer();
+document.getElementById('timerStatus').textContent=
+'This step is complete. Choose Next when ready.';
+document.getElementById('startPauseBtn').textContent='Done';
+document.getElementById('startPauseBtn').disabled=true;
+}
+},1000);
 }
 
-// XP SYSTEM
-function getXP() {
-  const saved = localStorage.getItem('strideXP');
-
-  return saved === null ? 420 : Number(saved);
+function stopTimer(){
+if(timerId){
+clearInterval(timerId);
+timerId=null;
+}
+running=false;
 }
 
-function updateXPDisplay() {
-  const xp = getXP();
-  const level = Math.floor(xp / 1000) + 1;
-  const progress = xp % 1000;
+function nextExercise(){
+stopTimer();
 
-  document.getElementById('playerLevel').textContent =
-    'Level ' + level;
+if(!activeWorkout)return;
 
-  document.getElementById('xpText').textContent =
-    progress + ' / 1,000 XP';
-
-  document.getElementById('xpProgress').style.width =
-    (progress / 10) + '%';
+if(exerciseIndex<activeWorkout.exercises.length-1){
+exerciseIndex++;
+renderExercise();
+}else{
+finishWorkout();
+}
 }
 
-// ADD WARDROBE ITEM
-function addItem() {
-  const input = document.getElementById('itemInput');
-  const value = input.value.trim();
+function previousExercise(){
+stopTimer();
 
-  if (!value) {
-    alert('Enter a clothing item first!');
-    return;
-  }
+if(!activeWorkout||exerciseIndex===0)return;
 
-  const item = document.createElement('li');
-  item.textContent = value;
-
-  document.getElementById('wardrobe').appendChild(item);
-
-  input.value = '';
+exerciseIndex--;
+renderExercise();
 }
 
-// COMPLETE QUEST
-function completeQuest(button) {
-  button.textContent = 'Completed!';
-  button.disabled = true;
-  button.style.opacity = '0.6';
-}
+function finishWorkout(){
+stopTimer();
 
-// LOAD SAVED DATA
+const d=getData();
+
+d.count=(d.count||0)+1;
+d.xp=(d.xp||0)+activeWorkout.xp;
+
+d.history.unshift(
+activeWorkout.name+' — Completed · +'+activeWorkout.xp+' XP'
+);
+
+d.history=d.history.slice(0,10);
+
+saveData(d);
 updateFitness();
-updateXPDisplay();
 
+document.getElementById('workoutPlayer').hidden=true;
+document.getElementById('workoutDone').hidden=false;
+
+document.getElementById('completionMessage').textContent=
+'You finished '+activeWorkout.name+'. Take a moment to rest and feel proud of showing up.';
+
+document.getElementById('earnedXp').textContent=
+'+'+activeWorkout.xp+' XP';
+
+activeWorkout=null;
+}
+
+function endWorkout(){
+stopTimer();
+activeWorkout=null;
+document.getElementById('workoutPlayer').hidden=true;
+}
+
+function closeWorkout(){
+document.getElementById('workoutDone').hidden=true;
+}
+
+function addItem(){
+const input=document.getElementById('itemInput');
+const value=input.value.trim();
+
+if(!value){
+alert('Enter a clothing item first!');
+return;
+}
+
+const item=document.createElement('li');
+item.textContent=value;
+
+document.getElementById('wardrobe').appendChild(item);
+input.value='';
+}
+
+function completeQuest(button){
+button.textContent='Completed!';
+button.disabled=true;
+}
+
+updateFitness();
 </script>
-
 </body>
 </html>
+
