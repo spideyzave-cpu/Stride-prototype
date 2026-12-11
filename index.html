@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>STRIDE 6.0 | Your Journey</title>
+<title>STRIDE 6.1 | Your Journey</title>
 <style>
 :root{--bg:#11100f;--panel:#1b1917;--panel2:#24211e;--orange:#ff8752;--orange2:#ffb17d;--white:#fffaf5;--muted:#b6aaa1;--line:#39332e;--green:#c9e8ad;--shadow:0 18px 50px #0005}
 *{box-sizing:border-box}
@@ -33,11 +33,44 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:35px 0}
 @media(max-width:620px){.app{padding-left:13px;padding-right:13px}.grid{grid-template-columns:1fr}.tab{font-size:9px;padding:12px 2px;letter-spacing:0}.tabs{gap:3px}.hero{padding:23px}.hero h1{letter-spacing:-2px}.stat{padding:13px}.stat strong{font-size:24px}.section-title h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* STRIDE 6.1 — FRIENDLIER, CLEARER EXPERIENCE */
+:root{--bg:#100f0e;--panel:#1d1a18;--panel2:#28231f;--orange:#ff925f;--orange2:#ffc09a;--muted:#c1b5ac;--line:#453a33;--shadow:0 16px 42px #0006}
+body{background:radial-gradient(ellipse at 90% 0%,#874a2c44,transparent 34%),radial-gradient(ellipse at 0% 65%,#34241c30,transparent 35%),var(--bg);line-height:1.55}
+.app{max-width:1080px;padding-bottom:80px}
+header{padding:25px 4px 20px}.logo{font-size:30px;letter-spacing:5px}.header-tag{padding:8px 12px;border:1px solid #ffffff20;border-radius:30px;background:#ffffff08}
+.tabs{padding:7px;margin:17px 0 25px;border-radius:18px;background:#201c19ed;border-color:#ffffff20}
+.tab{min-height:44px;font-size:11px;letter-spacing:.8px;color:#d0c4bb}.tab.active{background:linear-gradient(135deg,#ffd0b1,#ff925f);box-shadow:0 5px 22px #ff925f35}
+.hero{padding:clamp(25px,5vw,48px);border-radius:27px;background:radial-gradient(circle at 92% 12%,#ffad783d,transparent 33%),linear-gradient(135deg,#392a22,#241f1b 60%,#191614);border-color:#ffcfad25;box-shadow:0 20px 55px #0005}
+.hero h1{line-height:1.02}.hero p,.muted{font-size:14px;line-height:1.75;color:#c5b9b0}
+.primary,.secondary,.workout-card button,.filter{min-height:44px}.primary{border-radius:13px;background:linear-gradient(135deg,#ffd0ae,#ff925f);box-shadow:0 8px 24px #ff925f30}.secondary{border-radius:12px;background:#302923;border-color:#ffffff2b}
+.section-title{margin:32px 0 16px}.section-title h2{font-size:23px}.section-title span{font-size:10px;letter-spacing:1.1px}
+.stat,.panel,.workout-card,.session{border-radius:19px;border-color:#ffffff1e;box-shadow:0 12px 32px #0003}.stat{padding:20px}.stat small{font-size:10px}.panel{padding:21px}.workout-card{padding:22px;min-height:205px}.workout-card p{font-size:13px;line-height:1.7}.workout-card button{border-radius:12px}
+input[type=text],textarea{font-size:16px;min-height:48px;border-radius:12px;background:#12100f;border-color:#ffffff2c;padding:14px}textarea{min-height:96px}
+.wardrobe-input{align-items:stretch}.wardrobe-input .primary{flex-shrink:0}
+.filters{gap:9px}.filter{font-size:11px;padding:10px 16px}.filter.active{box-shadow:0 4px 15px #ff925f30}
+.quest{padding:17px 2px}.quest input{width:24px;height:24px}.quest-info strong{font-size:14px}.quest-info small{font-size:12px;line-height:1.5}
+.photo-tools label{min-height:46px;border-radius:12px}.photo-preview{max-height:520px;border:1px solid #ffffff1c}.scan-result{border-radius:18px;padding:22px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd0ae;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:620px){
+ .app{padding-left:15px;padding-right:15px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ header{padding:18px 2px 15px}.logo{font-size:25px}.header-tag{font-size:9px;letter-spacing:1px;padding:7px 9px}
+ .tabs{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;z-index:30;margin:0;padding:6px;gap:3px;border-radius:17px;background:#211d1bf2;box-shadow:0 10px 35px #000a;border:1px solid #ffffff25;backdrop-filter:blur(18px)}
+ .tab{font-size:9px;letter-spacing:0;padding:12px 2px;min-height:46px;border-radius:12px;font-weight:900}
+ .hero{margin:14px 0;padding:25px 21px;border-radius:22px}.hero h1{font-size:clamp(37px,10vw,53px);letter-spacing:-2px}.hero p,.muted{font-size:13px}
+ .section-title{align-items:center;margin:26px 0 13px}.section-title h2{font-size:20px}.section-title span{font-size:9px}
+ .stats{gap:8px}.stat{padding:14px 10px;border-radius:15px}.stat strong{font-size:25px}.stat small{font-size:8px;letter-spacing:1px}
+ .panel{padding:17px;border-radius:16px}.grid{grid-template-columns:1fr;gap:10px}.workout-card{min-height:unset;padding:18px}.workout-card h3{margin:9px 0 5px}
+ .wardrobe-input{flex-direction:column}.wardrobe-input .primary{width:100%}
+ .photo-tools{display:grid;grid-template-columns:1fr 1fr}.photo-tools label{font-size:11px;padding:12px 8px;text-align:center}
+ .saved-outfit{align-items:flex-start;flex-wrap:wrap}.saved-outfit div{min-width:calc(100% - 90px)}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">STRI<span>DE</span></div><div class="header-tag">YOUR JOURNEY · 6.0</div></header>
+<header><div class="logo">STRI<span>DE</span></div><div class="header-tag">YOUR JOURNEY · 6.1</div></header>
 
 <nav class="tabs">
 <button class="tab active" data-page="home">HOME</button>
@@ -76,8 +109,8 @@ footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:
 
 <!-- FITNESS -->
 <section class="page" id="fitness">
-<div class="section-title"><h2>Training center</h2><span>FITNESS 5.0</span></div>
-<div class="panel"><div class="eyebrow">TRAIN WITH PURPOSE</div><h2>Find a session that feels right.</h2><p class="muted">Select a workout that suits your equipment and experience. Focus on controlled technique and recovery.</p></div>
+<div class="section-title"><h2>Training center</h2><span>TRAINING MADE SIMPLE</span></div>
+<div class="panel"><div class="eyebrow">TRAIN WITH PURPOSE</div><h2>Pick a workout for today.</h2><p class="muted">Choose Home, Gym, or Recovery, then pick a workout. Go at a pace that feels comfortable and focus on good form.</p></div>
 <div class="filters" id="equipmentFilters">
 <button class="filter active" data-value="all">ALL</button>
 <button class="filter" data-value="home">HOME</button>
@@ -98,7 +131,7 @@ footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:
 <!-- STYLE -->
 <section class="page" id="style">
 <div class="hero"><div class="eyebrow">YOUR PERSONAL STYLE</div><h1>MAKE YOUR<br><span>FIT.</span></h1><p>Build your digital wardrobe and organize your outfit ideas.</p></div>
-<div class="panel"><h3>Add to your wardrobe</h3><p class="muted">Save a clothing item to your collection.</p><div class="wardrobe-input"><input id="wardrobeInput" type="text" maxlength="60" placeholder="Example: Black hoodie"><button class="primary" onclick="addWardrobe()">ADD +</button></div></div>
+<div class="panel"><h3>Add your first wardrobe item</h3><p class="muted">Save a clothing item to your collection.</p><div class="wardrobe-input"><input id="wardrobeInput" type="text" maxlength="60" placeholder="Try: Black hoodie"><button class="primary" onclick="addWardrobe()">ADD +</button></div></div>
 <div class="section-title"><h2>Your wardrobe</h2><span id="wardrobeCount">0 ITEMS</span></div>
 <div class="panel" id="wardrobeList"></div>
 </section>
@@ -108,27 +141,27 @@ footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:
  <div class="section-title"><h2>Fit Scanner</h2><span>STYLE ANALYSIS</span></div>
  <div class="hero"><div class="eyebrow">YOUR STYLE. YOUR VISION.</div><h1>SCAN YOUR<br><span>FIT.</span></h1><p>Explore your outfit, note what you love, and get thoughtful styling ideas to try.</p></div>
  <div class="panel">
- <h3>1. Capture your outfit</h3>
- <p class="muted">Choose a photo from your camera or gallery. Use a clear photo where the clothes and outfit details are visible.</p>
+ <h3>Step 1 · Add an outfit photo</h3>
+ <p class="muted">Take a new photo or choose one from your library. A clear, well-lit photo makes outfit details easier to review.</p>
  <div class="photo-tools">
- <label for="cameraInput">OPEN CAMERA</label>
+ <label for="cameraInput">TAKE PHOTO</label>
  <input id="cameraInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
- <label for="galleryInput" style="background:#333;color:white">CHOOSE PHOTO</label>
+ <label for="galleryInput" style="background:#333;color:white">PHOTO LIBRARY</label>
  <input id="galleryInput" type="file" accept="image/jpeg,image/png,image/webp">
  </div>
  <div id="previewArea" class="hidden">
  <img id="photoPreview" class="photo-preview" alt="Outfit preview">
  <input id="outfitName" type="text" maxlength="60" placeholder="Name this outfit" style="margin-top:13px">
- <textarea id="outfitNotes" rows="3" maxlength="300" placeholder="Describe the clothes: colors, top, bottoms, shoes, layers, and accessories. You can add the occasion too." style="margin-top:9px;resize:vertical"></textarea>
+ <textarea id="outfitNotes" rows="3" maxlength="300" placeholder="Describe the clothes you can see: colors, top, pants, shoes, layers, and accessories." style="margin-top:9px;resize:vertical"></textarea>
  <button class="primary" id="scanButton" style="margin-top:12px;width:100%" onclick="scanOutfit()">SCAN MY OUTFIT →</button>
- <button class="secondary" style="margin-top:9px;width:100%" onclick="saveOutfit()">SAVE PHOTO TO MY OUTFITS</button>
+ <button class="secondary" style="margin-top:9px;width:100%" onclick="saveOutfit()">SAVE TO MY OUTFITS</button>
  </div>
- <div id="scanStatus" class="muted" aria-live="polite" style="margin-top:12px">Choose a photo to begin. Your photo stays on this device unless you choose a connected scanning service.</div>
+ <div id="scanStatus" class="muted" aria-live="polite" style="margin-top:12px">Your photo is previewed here. Choose a photo to get started.</div>
  <div id="scanResult" class="hidden" aria-live="polite"></div>
  </div>
  <div class="section-title"><h2>Saved outfits</h2><span id="outfitCount">0 SAVED</span></div>
  <div class="panel" id="savedOutfits"><p class="muted">Your saved outfit ideas will appear here.</p></div>
- <p class="muted">Style feedback focuses on clothing, color coordination, and styling choices—not your body, weight, or attractiveness. AI feedback can make mistakes; treat the score as a fun styling opinion, not a judgment.</p>
+ <p class="muted">This version creates a styling estimate from the clothing description you write. It does not automatically recognize the photo or use AI vision. Feedback is about clothing and styling—not your body or appearance.</p>
  </section>
 
  <!-- MORE: PROFILE, HISTORY, ACHIEVEMENTS, QUESTS -->
@@ -138,7 +171,7 @@ footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:
 <div class="avatar">S</div>
 <div class="eyebrow">STRIDE PLAYER</div>
 <h2 id="profileName">STRIDE ATHLETE</h2>
-<input id="nameInput" type="text" maxlength="24" placeholder="Enter your player name">
+<input id="nameInput" type="text" maxlength="24" placeholder="What should we call you?">
 <button class="primary" style="margin-top:10px" onclick="saveName()">SAVE NAME</button>
 </div>
 <div class="stats">
@@ -153,11 +186,11 @@ footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:
 <div class="section-title"><h2>Daily quests</h2><span id="questProgress">0 / 4 COMPLETE</span></div>
 <div class="panel" id="questList"></div>
 </section>
-<footer>STRIDE 6.0 · YOUR JOURNEY. YOUR PACE. YOUR PROGRESS.</footer>
+<footer>STRIDE 6.1 · YOUR JOURNEY. YOUR PACE. YOUR PROGRESS.</footer>
 </div>
 
 <script>
-  /* DATA */
+/* DATA */
 const workouts=[
 {id:"home-full-a",name:"Athletic Full Body A",equipment:"home",type:"strength",description:"Balanced full-body strength and movement.",warmup:"5 minutes of easy movement, arm circles, hip hinges and gentle squats.",exercises:[["Tempo Squat","3 sets × 10 reps","Lower with control, pause briefly, then stand smoothly.",60],["Push-Up","3 sets × 8–12 reps","Keep your body aligned. Use an incline variation if needed.",60],["Reverse Lunge","3 sets × 8 each side","Step back carefully and keep your balance.",60],["Single-Leg Glute Bridge","2 sets × 10 each side","Keep your hips level and move with control.",45],["Plank Shoulder Tap","2 sets × 10 each side","Keep your hips steady.",45]],cooldown:"Walk gently and stretch comfortably."},
 {id:"home-full-b",name:"Athletic Full Body B",equipment:"home",type:"strength",description:"A second full-body workout with different movement patterns.",warmup:"5 minutes of easy movement and mobility.",exercises:[["Step-Up","3 sets × 10 each side","Use a stable low step and move without rushing.",60],["Incline Push-Up","3 sets × 10–12 reps","Keep your body aligned.",60],["Hip Hinge","3 sets × 12 reps","Push your hips back while keeping your back neutral.",60],["Supported Split Squat","2 sets × 8 each side","Hold stable support if needed.",60],["Dead Bug","2 sets × 10 each side","Keep your trunk steady.",45]],cooldown:"Easy walking and relaxed mobility."},
@@ -257,7 +290,7 @@ fitness.history.unshift({name,date:new Date().toLocaleDateString(),timestamp:Dat
 fitness.history=fitness.history.slice(0,100);saveFitness();updateDashboard();
 document.getElementById("sessionArea").innerHTML=`<div class="session" style="text-align:center;padding:35px"><div class="eyebrow">SESSION COMPLETE</div><h2 style="font-size:35px">WORK DONE.</h2><p class="muted">${name}</p><h1 class="orange">+50 XP</h1><p class="muted">Take time to recover and be proud of your effort.</p><button class="primary" onclick="endWorkout()">BACK TO FITNESS →</button></div>`;
 current=null;
-  }
+}
 function endWorkout(){stopTimer();document.getElementById("sessionArea").classList.add("hidden");document.getElementById("workoutGrid").classList.remove("hidden");document.getElementById("equipmentFilters").classList.remove("hidden");document.getElementById("typeFilters").classList.remove("hidden");current=null;window.scrollTo({top:0,behavior:"smooth"})}
 function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function startTimer(){if(timer)return;timer=setInterval(()=>{if(seconds>0){seconds--;let el=document.getElementById("timerDisplay");if(el)el.textContent=formatTime(seconds)}else{stopTimer();let el=document.getElementById("timerDisplay");if(el)el.textContent="DONE"}},1000)}
@@ -290,7 +323,7 @@ function addWardrobe(){let input=document.getElementById("wardrobeInput"),name=i
 function renderWardrobe(){
 document.getElementById("wardrobeCount").textContent=wardrobe.length+" ITEMS";
 let list=document.getElementById("wardrobeList");list.innerHTML="";
-if(!wardrobe.length){list.innerHTML='<p class="muted">Your wardrobe is empty. Add your first item above.</p>';return}
+if(!wardrobe.length){list.innerHTML='<p class="muted">Your wardrobe is ready for its first item. Add a favorite piece above to start building your collection.</p>';return}
 wardrobe.forEach(item=>{let row=document.createElement("div");row.className="wardrobe-item";let label=document.createElement("span");label.textContent=item.name;let del=document.createElement("button");del.textContent="REMOVE";del.className="secondary";del.onclick=()=>{wardrobe=wardrobe.filter(x=>x.id!==item.id);saveWardrobe();renderWardrobe()};row.append(label,del);list.append(row)});
 }
 document.getElementById("wardrobeInput").addEventListener("keydown",e=>{if(e.key==="Enter")addWardrobe()});
@@ -346,7 +379,7 @@ function handlePhoto(file){
  document.getElementById("previewArea").classList.remove("hidden");
  document.getElementById("scanResult").classList.add("hidden");
  document.getElementById("scanResult").innerHTML="";
- document.getElementById("scanStatus").textContent="Photo ready. Describe the clothing in the box, then tap SCAN MY OUTFIT. Your photo stays on this device.";
+ document.getElementById("scanStatus").textContent="Photo added. Describe the visible clothing below, then tap Scan for styling ideas. Photos stay on this device.";
 }
 document.getElementById("cameraInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
 document.getElementById("galleryInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
@@ -369,7 +402,7 @@ function imageToDataURL(file){
   img.src=url;
  });
 }
-  function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderScanResult(data){
  const area=document.getElementById("scanResult");
  const score=Math.max(0,Math.min(10,Number(data.score)||0));
@@ -387,44 +420,34 @@ function renderScanResult(data){
  </div>`;
  area.classList.remove("hidden");
 }
-function scanOutfit(){
+async function scanOutfit(){
  if(!selectedPhoto){alert("Choose an outfit photo first.");return}
- const description=document.getElementById("outfitNotes").value.trim();
- const button=document.getElementById("scanButton"),status=document.getElementById("scanStatus");
- if(description.length<15){status.textContent="Describe the clothing in a little more detail first—for example, the colors, top, bottoms, and shoes.";return}
- button.disabled=true;button.textContent="REVIEWING...";
- status.innerHTML='<div class="scan-loading">Reviewing your outfit description...</div>';
+ const button=document.getElementById("scanButton"),status=document.getElementById("scanStatus"),result=document.getElementById("scanResult");
+ const notes=document.getElementById("outfitNotes").value.trim();
+ if(notes.length<12){status.textContent="Add a short description of the clothes first—for example: cream hoodie, dark jeans, white sneakers.";document.getElementById("outfitNotes").focus();return}
+ button.disabled=true;button.textContent="BUILDING REPORT...";result.classList.add("hidden");
+ status.innerHTML='<div class="scan-loading">Putting together your styling notes...</div>';
  try{
-  const text=description.toLowerCase();
-  const colors=["black","white","gray","grey","navy","blue","red","green","brown","beige","cream","tan","pink","purple","yellow","orange","burgundy","olive"];
-  const pieces=["shirt","t-shirt","tee","top","hoodie","sweater","jacket","coat","jeans","trousers","pants","shorts","skirt","dress","sneakers","shoes","boots","loafers"];
-  const layers=["jacket","coat","overshirt","hoodie","cardigan","sweater","vest"];
-  const accessories=["watch","belt","hat","cap","chain","necklace","bracelet","bag","sunglasses"];
-  const shoes=["sneakers","shoes","boots","loafers","trainers","sandals"];
-  const count=list=>list.filter(word=>text.includes(word)).length;
-  const colorCount=count(colors),pieceCount=count(pieces),layerCount=count(layers),accessoryCount=count(accessories),shoeCount=count(shoes);
-  let points=0;
-  points+=(colorCount>=3?22:colorCount===2?19:colorCount===1?15:10);
-  points+=(pieceCount>=4?20:pieceCount===3?17:pieceCount===2?13:8);
-  points+=(layerCount?14:9);
-  points+=(accessoryCount?8:5)+(shoeCount?7:3);
-  points+=(colorCount>=2&&pieceCount>=3?15:pieceCount>=2?12:8);
-  points+=description.length>90?10:description.length>45?8:5;
-  const score=Math.max(1,Math.min(10,Math.round(points/10)));
-  const strengths=[],improvements=[];
-  if(colorCount>=2)strengths.push("You identified multiple colors, giving you a useful starting point for checking coordination.");
-  else improvements.push("List the main colors in the outfit so you can think about how they work together.");
-  if(pieceCount>=3)strengths.push("You described several clothing pieces, which helps show how the outfit is put together.");
-  else improvements.push("Add details about the top, bottoms, and footwear for a clearer outfit review.");
-  if(layerCount)strengths.push("A layering piece can add depth and make the combination more interesting.");
-  else improvements.push("Consider whether a layer, such as an overshirt or jacket, would suit the occasion.");
-  if(shoeCount)strengths.push("You included footwear, an important part of tying an outfit together.");
-  else improvements.push("Include your shoes and consider how their color and style connect with the rest.");
-  if(accessoryCount)strengths.push("You included an accessory that can help finish the outfit.");
-  else improvements.push("Consider whether one simple accessory would complement the combination.");
-  renderScanResult({score,headline:"Your outfit description review",summary:"This estimate is based on the clothing details you typed—not automatic image recognition. Use it as a starting point for styling ideas.",strengths:strengths.slice(0,3),improvements:improvements.slice(0,3),color_notes:colorCount>=2?"You named more than one color. Check whether one color leads and the others support it.":"Add the main clothing colors to make color coordination easier to review.",occasion_tip:"Think about comfort, weather, and where you plan to wear the outfit."});
-  status.textContent="Review complete. Your photo was not sent to a server.";
- }catch(error){status.textContent="The review could not be completed. Please try again.";console.error(error)}
+  const text=notes.toLowerCase();
+  const colors=["black","white","gray","grey","navy","blue","red","green","brown","beige","cream","tan","orange","pink","purple","yellow"].filter(x=>text.includes(x));
+  const pieces=["hoodie","shirt","tee","t-shirt","top","sweater","jacket","coat","jeans","pants","trousers","shorts","skirt","dress","sneakers","shoes","boots","loafers"].filter(x=>text.includes(x));
+  const layers=["jacket","coat","overshirt","cardigan","vest","hoodie","layer"].filter(x=>text.includes(x));
+  const accessories=["watch","chain","necklace","bracelet","hat","cap","bag","belt","glasses","sunglasses"].filter(x=>text.includes(x));
+  let score=6.5+(colors.length?Math.min(colors.length,3)*0.35:0)+(pieces.length?Math.min(pieces.length,4)*0.25:0)+(layers.length?0.3:0)+(accessories.length?0.2:0)+(notes.length>65?0.2:0);
+  score=Math.min(9.2,Math.max(6.5,score));
+  const strengths=[];const improvements=[];
+  if(colors.length>=2)strengths.push("Your description includes a clear color palette, which can help the outfit feel coordinated.");
+  if(pieces.length>=3)strengths.push("You have described several outfit pieces, giving the look a more complete direction.");
+  if(layers.length)strengths.push("A layer can add depth and make the outfit more interesting.");
+  if(accessories.length)strengths.push("Accessories can help bring the outfit together.");
+  if(!strengths.length)strengths.push("You have a starting point. A few extra details will make it easier to plan the full look.");
+  if(colors.length<2)improvements.push("Try describing or choosing one main color and one complementary color.");
+  if(!text.match(/shoe|sneaker|boot|loafer/))improvements.push("Think about which shoes would suit the outfit and where you are wearing it.");
+  if(!accessories.length)improvements.push("If you like accessories, consider one simple finishing touch such as a watch, bag, or cap.");
+  if(!layers.length)improvements.push("Depending on the weather, a light jacket or overshirt could add another styling option.");
+  const data={score,headline:"Your outfit direction",summary:"This is an estimate based only on the clothing description you entered—not automatic photo recognition. Add details or adjust the pieces to explore different styling ideas.",strengths,improvements,color_notes:colors.length?"Colors mentioned: "+colors.join(", ")+'. Consider repeating one color in a small detail for a connected look.':"Add the colors you can see in your outfit to get more useful coordination ideas.",occasion_tip:document.getElementById("outfitNotes").value.trim().toLowerCase().includes("school")?"For school, keep the outfit comfortable and practical for your day.":"Choose shoes and layers that fit the weather and what you will be doing."};
+  renderScanResult(data);status.textContent="Your description-based styling report is ready. The photo itself was not analyzed.";
+ }catch(error){status.textContent="Could not create the report. Please try again."}
  finally{button.disabled=false;button.textContent="SCAN MY OUTFIT →"}
 }
 async function saveOutfit(){
