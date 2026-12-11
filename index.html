@@ -1,12 +1,10 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>STRIDE 4.0 | Performance</title>
+<title>STRIDE 5.0 | Performance</title>
 <style>
 :root{--bg:#101010;--panel:#191919;--panel2:#222;--orange:#ff642d;--white:#f7f7f7;--muted:#999;--line:#303030;--green:#b7f36b}
 *{box-sizing:border-box}
@@ -74,11 +72,22 @@ input[type=text],textarea{min-width:0;width:100%;background:#101010;border:1px s
 .saved-outfit small{color:var(--muted)}
 footer{text-align:center;color:#666;font-size:9px;letter-spacing:2px;padding:35px 0}
 @media(max-width:620px){.app{padding-left:12px;padding-right:12px}.grid{grid-template-columns:1fr}.tab{font-size:9px}.tabs{gap:2px}.hero{padding:22px}.stat{padding:12px}.stat strong{font-size:23px}}
+
+.scan-result{margin-top:16px;background:#111;border:1px solid #4a3328;border-radius:14px;padding:18px}
+.scan-score{font-size:58px;line-height:1;font-weight:950;color:var(--orange);letter-spacing:-3px}
+.scan-score small{font-size:17px;color:#aaa;letter-spacing:0}
+.scan-result h3{margin:18px 0 8px}
+.scan-result ul{padding-left:20px;color:#ccc;font-size:13px;line-height:1.7}
+.scan-result p{color:#bbb;font-size:13px;line-height:1.65}
+.scan-chip{display:inline-block;background:#30251f;color:#ff9a70;border:1px solid #63402e;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:1px;margin:5px 5px 0 0}
+.scan-loading{display:flex;align-items:center;gap:10px;color:#ff9a70;font-size:13px;font-weight:800;padding:15px 0}
+.scan-loading:before{content:"";width:16px;height:16px;border:2px solid #55301f;border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="logo">STRI<span>DE</span></div><div class="header-tag">PERFORMANCE 4.0</div></header>
+<header><div class="logo">STRI<span>DE</span></div><div class="header-tag">PERFORMANCE 5.0</div></header>
 
 <nav class="tabs">
 <button class="tab active" data-page="home">HOME</button>
@@ -117,7 +126,7 @@ footer{text-align:center;color:#666;font-size:9px;letter-spacing:2px;padding:35p
 
 <!-- FITNESS -->
 <section class="page" id="fitness">
-<div class="section-title"><h2>Training center</h2><span>FITNESS 4.0</span></div>
+<div class="section-title"><h2>Training center</h2><span>FITNESS 5.0</span></div>
 <div class="panel"><div class="eyebrow">TRAIN WITH PURPOSE</div><h2>Choose your session.</h2><p class="muted">Select a workout that suits your equipment and experience. Focus on controlled technique and recovery.</p></div>
 <div class="filters" id="equipmentFilters">
 <button class="filter active" data-value="all">ALL</button>
@@ -146,30 +155,33 @@ footer{text-align:center;color:#666;font-size:9px;letter-spacing:2px;padding:35p
 
 <!-- FIT SCANNER -->
 <section class="page" id="scanner">
-<div class="section-title"><h2>Fit Scanner</h2><span>OUTFIT STUDIO</span></div>
-<div class="hero"><div class="eyebrow">YOUR STYLE. YOUR VISION.</div><h1>CAPTURE<br>YOUR <span>FIT.</span></h1><p>Take a photo or choose one from your gallery. Preview your outfit and save ideas to your personal collection.</p></div>
-<div class="panel">
-<h3>Capture an outfit</h3>
-<p class="muted">Choose your iPhone camera or select an existing photo.</p>
-<div class="photo-tools">
-<label for="cameraInput">OPEN CAMERA</label>
-<input id="cameraInput" type="file" accept="image/*" capture="environment">
-<label for="galleryInput" style="background:#333;color:white">CHOOSE PHOTO</label>
-<input id="galleryInput" type="file" accept="image/*">
-</div>
-<div id="previewArea" class="hidden">
-<img id="photoPreview" class="photo-preview" alt="Outfit preview">
-<input id="outfitName" type="text" maxlength="60" placeholder="Name this outfit" style="margin-top:13px">
-<textarea id="outfitNotes" rows="3" maxlength="300" placeholder="Add notes or clothing details..." style="margin-top:9px;resize:vertical"></textarea>
-<button class="primary" style="margin-top:12px;width:100%" onclick="saveOutfit()">SAVE OUTFIT →</button>
-</div>
-<p class="muted" id="scannerStatus">Your saved outfit photos stay in this browser on this device.</p>
-</div>
-<div class="section-title"><h2>Saved outfits</h2><span id="outfitCount">0 SAVED</span></div>
-<div class="panel" id="savedOutfits"><p class="muted">Your saved outfit ideas will appear here.</p></div>
-</section>
+ <div class="section-title"><h2>AI Fit Scanner</h2><span>STYLE ANALYSIS</span></div>
+ <div class="hero"><div class="eyebrow">YOUR STYLE. YOUR VISION.</div><h1>SCAN YOUR<br><span>FIT.</span></h1><p>Get an AI styling score out of 10, see what works, and get practical ideas to level up your outfit.</p></div>
+ <div class="panel">
+ <h3>1. Capture your outfit</h3>
+ <p class="muted">Choose a photo from your camera or gallery. Use a clear photo where the clothes and outfit details are visible.</p>
+ <div class="photo-tools">
+ <label for="cameraInput">OPEN CAMERA</label>
+ <input id="cameraInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+ <label for="galleryInput" style="background:#333;color:white">CHOOSE PHOTO</label>
+ <input id="galleryInput" type="file" accept="image/jpeg,image/png,image/webp">
+ </div>
+ <div id="previewArea" class="hidden">
+ <img id="photoPreview" class="photo-preview" alt="Outfit preview">
+ <input id="outfitName" type="text" maxlength="60" placeholder="Name this outfit" style="margin-top:13px">
+ <textarea id="outfitNotes" rows="3" maxlength="300" placeholder="Optional: where are you wearing it? (e.g. casual day, party, school)" style="margin-top:9px;resize:vertical"></textarea>
+ <button class="primary" id="scanButton" style="margin-top:12px;width:100%" onclick="scanOutfit()">SCAN MY OUTFIT →</button>
+ <button class="secondary" style="margin-top:9px;width:100%" onclick="saveOutfit()">SAVE PHOTO TO MY OUTFITS</button>
+ </div>
+ <div id="scanStatus" class="muted" aria-live="polite" style="margin-top:12px">Choose a photo to begin. Your photo is sent to Stride's secure scan endpoint only when you tap Scan.</div>
+ <div id="scanResult" class="hidden" aria-live="polite"></div>
+ </div>
+ <div class="section-title"><h2>Saved outfits</h2><span id="outfitCount">0 SAVED</span></div>
+ <div class="panel" id="savedOutfits"><p class="muted">Your saved outfit ideas will appear here.</p></div>
+ <p class="muted">Style feedback focuses on clothing, color coordination, and styling choices—not your body, weight, or attractiveness. AI feedback can make mistakes; treat the score as a fun styling opinion, not a judgment.</p>
+ </section>
 
-<!-- MORE: PROFILE, HISTORY, ACHIEVEMENTS, QUESTS -->
+ <!-- MORE: PROFILE, HISTORY, ACHIEVEMENTS, QUESTS -->
 <section class="page" id="more">
 <div class="section-title"><h2>Your player profile</h2><span>STRIDE ID</span></div>
 <div class="panel profile-top">
@@ -344,7 +356,7 @@ if(checked&&!done){questsData.completed.push(id);fitness.xp+=q.xp}
 else if(!checked&&done){questsData.completed=questsData.completed.filter(x=>x!==id);fitness.xp=Math.max(0,fitness.xp-q.xp)}
 saveQuests();saveFitness();renderQuests();updateDashboard();
 }
-function renderQuests(){
+ function renderQuests(){
 prepareQuests();document.getElementById("questProgress").textContent=questsData.completed.length+" / 4 COMPLETE";
 let list=document.getElementById("questList");list.innerHTML="";
 dailyQuests.forEach(q=>{
@@ -358,63 +370,120 @@ row.append(check,info,xp);list.append(row);
 });
 }
 
-/* FIT SCANNER PHOTO STORAGE - INDEXEDDB */
-let db=null,selectedPhoto=null;
+/* FIT SCANNER + PHOTO STORAGE - INDEXEDDB */
+let db=null,selectedPhoto=null,previewURL=null;
 function openPhotoDB(){
-return new Promise((resolve,reject)=>{
-if(!("indexedDB" in window)){reject(new Error("Photo storage is not available in this browser."));return}
-let request=indexedDB.open("StrideOutfitStudio",1);
-request.onupgradeneeded=()=>{let database=request.result;if(!database.objectStoreNames.contains("outfits"))database.createObjectStore("outfits",{keyPath:"id"})};
-request.onsuccess=()=>{db=request.result;resolve(db)};
-request.onerror=()=>reject(request.error);
-});
+ return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("Photo storage is not available in this browser."));return}
+  let request=indexedDB.open("StrideOutfitStudio",1);
+  request.onupgradeneeded=()=>{let database=request.result;if(!database.objectStoreNames.contains("outfits"))database.createObjectStore("outfits",{keyPath:"id"})};
+  request.onsuccess=()=>{db=request.result;resolve(db)};
+  request.onerror=()=>reject(request.error);
+ });
 }
 function photoStore(mode){return db.transaction("outfits",mode).objectStore("outfits")}
 function getPhotos(){return new Promise((resolve,reject)=>{let r=photoStore("readonly").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
 function savePhotoRecord(record){return new Promise((resolve,reject)=>{let r=photoStore("readwrite").put(record);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
 function deletePhotoRecord(id){return new Promise((resolve,reject)=>{let r=photoStore("readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
 function handlePhoto(file){
-if(!file)return;
-if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
-if(file.size>12*1024*1024){alert("Please choose an image smaller than 12 MB.");return}
-selectedPhoto=file;
-let url=URL.createObjectURL(file);
-document.getElementById("photoPreview").src=url;
-document.getElementById("previewArea").classList.remove("hidden");
-document.getElementById("scannerStatus").textContent="Photo ready. Add a name and save your outfit.";
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Please choose a JPG, PNG, or WEBP image.");return}
+ if(file.size>20*1024*1024){alert("Please choose an image smaller than 20 MB.");return}
+ selectedPhoto=file;
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ previewURL=URL.createObjectURL(file);
+ document.getElementById("photoPreview").src=previewURL;
+ document.getElementById("previewArea").classList.remove("hidden");
+ document.getElementById("scanResult").classList.add("hidden");
+ document.getElementById("scanResult").innerHTML="";
+ document.getElementById("scanStatus").textContent="Photo ready. Tap SCAN MY OUTFIT for AI styling feedback, or save it to your collection.";
 }
 document.getElementById("cameraInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
 document.getElementById("galleryInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
+
+function imageToDataURL(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   try{
+    const max=1280,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    URL.revokeObjectURL(url);
+    resolve(canvas.toDataURL("image/jpeg",0.82));
+   }catch(err){URL.revokeObjectURL(url);reject(err)}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("This image could not be opened. Try another photo."))};
+  img.src=url;
+ });
+}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderScanResult(data){
+ const area=document.getElementById("scanResult");
+ const score=Math.max(0,Math.min(10,Number(data.score)||0));
+ const list=items=>Array.isArray(items)&&items.length?items.map(x=>`<li>${safeText(x)}</li>`).join(""):"<li>No extra notes this time.</li>";
+ area.innerHTML=`<div class="scan-result">
+  <div class="eyebrow">STRIDE AI STYLE REPORT</div>
+  <div class="scan-score">${score.toFixed(1)}<small> / 10</small></div>
+  <h2 style="margin:8px 0 4px">${safeText(data.headline||"Your outfit report")}</h2>
+  <p>${safeText(data.summary||"Here is your outfit feedback.")}</p>
+  <h3>WHAT'S WORKING</h3><ul>${list(data.strengths)}</ul>
+  <h3>LEVEL-UP IDEAS</h3><ul>${list(data.improvements)}</ul>
+  <h3>COLOR & COORDINATION</h3><p>${safeText(data.color_notes||"No color notes available.")}</p>
+  <h3>OCCASION TIP</h3><p>${safeText(data.occasion_tip||"Choose accessories and shoes that suit where you're going.")}</p>
+  <span class="scan-chip">OUTFIT-ONLY FEEDBACK</span><span class="scan-chip">AI STYLE OPINION</span>
+ </div>`;
+ area.classList.remove("hidden");
+}
+async function scanOutfit(){
+ if(!selectedPhoto){alert("Choose an outfit photo first.");return}
+ const button=document.getElementById("scanButton"),status=document.getElementById("scanStatus"),result=document.getElementById("scanResult");
+ button.disabled=true;button.textContent="SCANNING...";
+ result.classList.add("hidden");
+ status.innerHTML='<div class="scan-loading">Analyzing colors, coordination, and styling...</div>';
+ try{
+  const imageData=await imageToDataURL(selectedPhoto);
+  const response=await fetch("/api/scan-outfit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({imageData,occasion:document.getElementById("outfitNotes").value.trim()})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||"The scan could not be completed. Please try again.");
+  if(!payload.result)throw new Error("The scanner returned an incomplete result. Please try again.");
+  renderScanResult(payload.result);
+  status.textContent="Scan complete. Your report is ready below.";
+ }catch(error){
+  status.textContent=error.message||"Could not connect to the AI scanner. Make sure the Vercel backend is deployed and configured.";
+ }finally{button.disabled=false;button.textContent="SCAN MY OUTFIT →"}
+}
 async function saveOutfit(){
-if(!selectedPhoto){alert("Choose a photo first.");return}
-let name=document.getElementById("outfitName").value.trim()||"My outfit";
-let notes=document.getElementById("outfitNotes").value.trim();
-try{
-await openPhotoDB();
-await savePhotoRecord({id:Date.now(),name,notes,photo:selectedPhoto,date:new Date().toLocaleDateString()});
-selectedPhoto=null;document.getElementById("previewArea").classList.add("hidden");
-document.getElementById("cameraInput").value="";document.getElementById("galleryInput").value="";
-document.getElementById("outfitName").value="";document.getElementById("outfitNotes").value="";
-document.getElementById("scannerStatus").textContent="Outfit saved on this device.";
-await renderOutfits();
-}catch(e){alert("Could not save this photo. Check your browser storage and try a smaller image.");}
+ if(!selectedPhoto){alert("Choose a photo first.");return}
+ let name=document.getElementById("outfitName").value.trim()||"My outfit";
+ let notes=document.getElementById("outfitNotes").value.trim();
+ try{
+  await openPhotoDB();
+  await savePhotoRecord({id:Date.now(),name,notes,photo:selectedPhoto,date:new Date().toLocaleDateString()});
+  document.getElementById("scanStatus").textContent="Outfit saved on this device. Your scan report can stay open too.";
+  await renderOutfits();
+ }catch(e){alert("Could not save this photo. Check your browser storage and try a smaller image.")}
 }
 async function renderOutfits(){
-let area=document.getElementById("savedOutfits");
-try{
-await openPhotoDB();let items=await getPhotos();
-document.getElementById("outfitCount").textContent=items.length+" SAVED";
-area.innerHTML="";
-if(!items.length){area.innerHTML='<p class="muted">Your saved outfit ideas will appear here.</p>';return}
-items.sort((a,b)=>b.id-a.id);
-items.forEach(item=>{
-let row=document.createElement("div");row.className="saved-outfit";
-let img=document.createElement("img");img.src=URL.createObjectURL(item.photo);img.alt="Saved outfit";
-let info=document.createElement("div");let title=document.createElement("strong");title.textContent=item.name;let notes=document.createElement("small");notes.textContent=(item.notes||"No notes")+" · "+item.date;info.append(title,notes);
-let del=document.createElement("button");del.className="secondary";del.textContent="DELETE";del.onclick=async()=>{if(confirm("Delete this saved outfit?")){await deletePhotoRecord(item.id);renderOutfits()}};
-row.append(img,info,del);area.append(row);
-});
-}catch(e){area.innerHTML='<p class="muted">Photo storage is not available in this browser.</p>'}
+ let area=document.getElementById("savedOutfits");
+ try{
+  await openPhotoDB();let items=await getPhotos();
+  document.getElementById("outfitCount").textContent=items.length+" SAVED";
+  area.innerHTML="";
+  if(!items.length){area.innerHTML='<p class="muted">Your saved outfit ideas will appear here.</p>';return}
+  items.sort((a,b)=>b.id-a.id);
+  items.forEach(item=>{
+   let row=document.createElement("div");row.className="saved-outfit";
+   let img=document.createElement("img");img.src=URL.createObjectURL(item.photo);img.alt="Saved outfit";
+   let info=document.createElement("div"),title=document.createElement("strong"),notes=document.createElement("small");
+   title.textContent=item.name;notes.textContent=(item.notes||"No notes")+" · "+item.date;info.append(title,notes);
+   let del=document.createElement("button");del.className="secondary";del.textContent="DELETE";
+   del.onclick=async()=>{if(confirm("Delete this saved outfit?")){await deletePhotoRecord(item.id);renderOutfits()}};
+   row.append(img,info,del);area.append(row);
+  });
+ }catch(e){area.innerHTML='<p class="muted">Photo storage is not available in this browser.</p>'}
 }
 
 /* STARTUP */
@@ -425,4 +494,4 @@ updateDashboard();
 renderOutfits();
 </script>
 </body>
-</html>
+</html> 
