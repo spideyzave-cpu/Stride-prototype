@@ -4,1433 +4,425 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>STRIDE | Performance</title>
-
+<title>STRIDE 4.0 | Performance</title>
 <style>
-:root {
-  --bg: #101010;
-  --panel: #191919;
-  --panel2: #202020;
-  --orange: #ff642d;
-  --orange2: #ff8757;
-  --white: #f7f7f7;
-  --muted: #929292;
-  --line: #303030;
-  --green: #b7f36b;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--white);
-  font-family: Inter, Arial, Helvetica, sans-serif;
-  min-height: 100vh;
-}
-
-button, input { font: inherit; }
-
-button { cursor: pointer; }
-
-.app {
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 20px 110px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 950;
-  letter-spacing: 5px;
-}
-
-.logo span { color: var(--orange); }
-
-.header-right {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.hero {
-  margin-top: 28px;
-  padding: 30px;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(255,100,45,.22), transparent 35%),
-    linear-gradient(135deg, #252525, #151515 70%);
-  border: 1px solid #383838;
-  position: relative;
-  overflow: hidden;
-}
-
-.eyebrow {
-  color: var(--orange);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: clamp(36px, 7vw, 66px);
-  line-height: .98;
-  letter-spacing: -3px;
-  margin: 17px 0;
-  max-width: 650px;
-  font-weight: 950;
-}
-
-.hero h1 span { color: var(--orange); }
-
-.hero p {
-  color: #b6b6b6;
-  max-width: 470px;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.primary-btn {
-  background: var(--orange);
-  border: 0;
-  color: #111;
-  font-weight: 950;
-  padding: 15px 22px;
-  border-radius: 10px;
-  margin-top: 12px;
-  transition: .2s;
-}
-
-.primary-btn:hover {
-  background: var(--orange2);
-  transform: translateY(-2px);
-}
-
-.secondary-btn {
-  background: #292929;
-  color: white;
-  border: 1px solid #414141;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-weight: 800;
-}
-
-.section-title {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin: 35px 0 17px;
-}
-
-.section-title h2 {
-  margin: 0;
-  font-size: 23px;
-  letter-spacing: -.8px;
-}
-
-.section-title span {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  margin-top: 20px;
-}
-
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 19px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 6px;
-}
-
-.stat small {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: 900;
-}
-
-.stat .orange { color: var(--orange); }
-
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 7px;
-  padding: 8px;
-  background: #191919;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  margin-top: 24px;
-  position: sticky;
-  top: 8px;
-  z-index: 10;
-}
-
-.tab {
-  background: transparent;
-  border: 0;
-  color: #999;
-  border-radius: 9px;
-  padding: 13px 5px;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.tab.active {
-  color: #111;
-  background: var(--orange);
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 20px;
-  margin-bottom: 14px;
-}
-
-.panel h3 {
-  margin: 0 0 9px;
-  font-size: 18px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.workout-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-}
-
-.workout-card {
-  background: linear-gradient(145deg, #242424, #171717);
-  border: 1px solid #383838;
-  border-radius: 16px;
-  padding: 19px;
-  display: flex;
-  flex-direction: column;
-  min-height: 190px;
-}
-
-.workout-card .tag {
-  color: var(--orange);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-}
-
-.workout-card h3 {
-  font-size: 19px;
-  margin: 13px 0 8px;
-}
-
-.workout-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 15px;
-}
-
-.workout-card button {
-  margin-top: auto;
-  width: 100%;
-  background: #303030;
-  border: 1px solid #484848;
-  color: white;
-  border-radius: 9px;
-  padding: 12px;
-  font-weight: 850;
-}
-
-.workout-card button:hover {
-  background: var(--orange);
-  color: #111;
-}
-
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.filter {
-  border: 1px solid #414141;
-  background: #202020;
-  color: #aaa;
-  border-radius: 30px;
-  padding: 9px 15px;
-  font-size: 11px;
-  font-weight: 850;
-}
-
-.filter.active {
-  background: var(--orange);
-  color: #111;
-  border-color: var(--orange);
-}
-
-.progress-track {
-  height: 8px;
-  border-radius: 20px;
-  background: #353535;
-  overflow: hidden;
-  margin: 14px 0;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--orange);
-  width: 0%;
-  transition: width .3s;
-}
-
-.session {
-  background: linear-gradient(145deg, #252525, #151515);
-  border: 1px solid #444;
-  border-radius: 20px;
-  padding: 23px;
-  margin-top: 18px;
-}
-
-.session-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.session h2 {
-  font-size: 27px;
-  margin: 18px 0 8px;
-}
-
-.exercise-count {
-  color: var(--orange);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-}
-
-.exercise-detail {
-  background: #111;
-  border: 1px solid #333;
-  padding: 18px;
-  border-radius: 12px;
-  margin: 20px 0;
-}
-
-.exercise-detail h3 {
-  font-size: 22px;
-  margin: 0 0 10px;
-}
-
-.exercise-detail p {
-  color: #aaa;
-  line-height: 1.6;
-  font-size: 13px;
-}
-
-.session-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.session-actions button { flex: 1; }
-
-.timer {
-  font-size: 46px;
-  font-weight: 950;
-  color: var(--orange);
-  text-align: center;
-  margin: 18px 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.wardrobe-input {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-.wardrobe-input input {
-  min-width: 0;
-  flex: 1;
-  background: #111;
-  border: 1px solid #444;
-  border-radius: 9px;
-  padding: 13px;
-  color: white;
-  outline: none;
-}
-
-.wardrobe-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 13px 0;
-  border-bottom: 1px solid #333;
-  font-size: 13px;
-}
-
-.wardrobe-item button {
-  background: transparent;
-  border: 0;
-  color: var(--orange);
-  font-weight: 900;
-}
-
-.quest {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.quest-check {
-  width: 24px;
-  height: 24px;
-  accent-color: var(--orange);
-}
-
-.quest-info { flex: 1; }
-
-.quest-info strong {
-  display: block;
-  font-size: 14px;
-}
-
-.quest-info small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.xp-label {
-  color: var(--orange);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 35px 15px;
-  color: var(--muted);
-}
-
-footer {
-  text-align: center;
-  color: #666;
-  font-size: 10px;
-  letter-spacing: 2px;
-  padding: 35px 0 10px;
-}
-
-.hidden { display: none !important; }
-
-@media(max-width:650px) {
-  .app { padding-left: 14px; padding-right: 14px; }
-  .hero { padding: 23px; }
-  .hero h1 { letter-spacing: -2px; }
-  .stats { gap: 8px; }
-  .stat { padding: 13px; }
-  .stat strong { font-size: 23px; }
-  .workout-grid { grid-template-columns: 1fr; }
-  .tab { font-size: 10px; padding: 12px 2px; }
-  .tabs { gap: 3px; }
-}
+:root{--bg:#101010;--panel:#191919;--panel2:#222;--orange:#ff642d;--white:#f7f7f7;--muted:#999;--line:#303030;--green:#b7f36b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:0 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;padding:23px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:27px;font-weight:950;letter-spacing:5px}.logo span{color:var(--orange)}
+.header-tag{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:bold}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:18px 0;position:sticky;top:5px;z-index:10}
+.tab{border:0;background:transparent;color:#999;padding:12px 3px;border-radius:8px;font-size:10px;font-weight:900}
+.tab.active{background:var(--orange);color:#111}
+.page{display:none}.page.active{display:block}
+.hero{padding:28px;border-radius:20px;background:radial-gradient(circle at 90% 5%,#71341e66,transparent 38%),linear-gradient(135deg,#292929,#151515);border:1px solid #393939;margin:20px 0}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--orange);font-weight:900;text-transform:uppercase}
+.hero h1{font-size:clamp(37px,8vw,65px);line-height:.98;letter-spacing:-3px;margin:17px 0;font-weight:950}
+.hero h1 span{color:var(--orange)}
+.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.primary{border:0;background:var(--orange);color:#111;padding:14px 19px;border-radius:9px;font-weight:950}
+.secondary{border:1px solid #444;background:#292929;color:white;padding:12px 15px;border-radius:9px;font-weight:850}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:30px 0 15px;gap:10px}
+.section-title h2{font-size:22px;margin:0}.section-title span{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.stat strong{font-size:27px;display:block;margin-bottom:5px}.stat small{font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:bold}
+.orange{color:var(--orange)}
+.progress{height:8px;background:#353535;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress div{height:100%;background:var(--orange);width:0%;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.workout-card{background:linear-gradient(145deg,#272727,#171717);border:1px solid #393939;border-radius:15px;padding:18px;display:flex;flex-direction:column;min-height:180px}
+.workout-card h3{font-size:18px;margin:13px 0 8px}
+.workout-card p{font-size:12px;line-height:1.5;color:var(--muted)}
+.workout-card button{margin-top:auto;background:#303030;color:white;border:1px solid #494949;border-radius:8px;padding:12px;font-weight:900}
+.workout-card button:hover{background:var(--orange);color:#111}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.filter{border:1px solid #444;background:#222;color:#aaa;border-radius:30px;padding:9px 13px;font-size:10px;font-weight:900}
+.filter.active{background:var(--orange);color:#111;border-color:var(--orange)}
+.session{background:#1d1d1d;border:1px solid #444;border-radius:17px;padding:20px;margin:15px 0}
+.exercise{background:#111;border:1px solid #333;border-radius:12px;padding:18px;margin:17px 0}
+.exercise h3{font-size:22px;margin:10px 0}
+.exercise p{font-size:13px;color:#aaa;line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.timer{font-size:43px;text-align:center;color:var(--orange);font-weight:950;margin:15px}
+.hidden{display:none!important}
+.wardrobe-item,.history-item,.achievement,.saved-outfit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #333}
+.wardrobe-item:last-child,.history-item:last-child,.achievement:last-child{border:0}
+.wardrobe-input{display:flex;gap:8px;margin-top:13px}
+input[type=text],textarea{min-width:0;width:100%;background:#101010;border:1px solid #444;border-radius:9px;padding:13px;color:white;outline:none}
+.quest{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #333}
+.quest input{width:22px;height:22px;accent-color:var(--orange)}
+.quest-info{flex:1}.quest-info strong{display:block;font-size:13px}.quest-info small{font-size:11px;color:var(--muted)}
+.xp{font-size:11px;color:var(--orange);font-weight:bold}
+.badge-icon{width:43px;height:43px;border-radius:12px;background:#30251f;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.locked{opacity:.38;filter:grayscale(1)}
+.profile-top{text-align:center;padding:25px}
+.avatar{width:82px;height:82px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:#332219;border:2px solid var(--orange);font-size:32px}
+.photo-preview{width:100%;max-height:440px;object-fit:contain;background:#090909;border-radius:12px;margin-top:15px}
+.photo-tools{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.photo-tools label{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#111;padding:13px 16px;border-radius:9px;font-weight:900;cursor:pointer}
+.photo-tools input{display:none}
+.saved-outfit img{width:65px;height:65px;object-fit:cover;border-radius:9px}
+.saved-outfit div{flex:1;min-width:0}
+.saved-outfit strong{display:block;font-size:13px}
+.saved-outfit small{color:var(--muted)}
+footer{text-align:center;color:#666;font-size:9px;letter-spacing:2px;padding:35px 0}
+@media(max-width:620px){.app{padding-left:12px;padding-right:12px}.grid{grid-template-columns:1fr}.tab{font-size:9px}.tabs{gap:2px}.hero{padding:22px}.stat{padding:12px}.stat strong{font-size:23px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<header>
-  <div class="logo">STRI<span>DE</span></div>
-  <div class="header-right">PERFORMANCE SYSTEM</div>
-</header>
+<header><div class="logo">STRI<span>DE</span></div><div class="header-tag">PERFORMANCE 4.0</div></header>
 
 <nav class="tabs">
-  <button class="tab active" data-page="home">HOME</button>
-  <button class="tab" data-page="fitness">FITNESS</button>
-  <button class="tab" data-page="style">STYLE</button>
-  <button class="tab" data-page="scanner">SCANNER</button>
-  <button class="tab" data-page="quests">QUESTS</button>
+<button class="tab active" data-page="home">HOME</button>
+<button class="tab" data-page="fitness">FITNESS</button>
+<button class="tab" data-page="style">STYLE</button>
+<button class="tab" data-page="scanner">SCANNER</button>
+<button class="tab" data-page="more">PROFILE +</button>
 </nav>
 
 <!-- HOME -->
 <section class="page active" id="home">
-
-  <div class="hero">
-    <div class="eyebrow">Your next chapter starts now</div>
-    <h1>BUILT BY<br>YOUR <span>EFFORT.</span></h1>
-    <p>
-      Train with purpose. Find your style. Complete your quests.
-      Make progress one day at a time.
-    </p>
-    <button class="primary-btn" onclick="showPage('fitness')">
-      START TRAINING →
-    </button>
-  </div>
-
-  <div class="section-title">
-    <h2>Your progress</h2>
-    <span>STRIDE PROFILE</span>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <strong class="orange" id="levelStat">1</strong>
-      <small>LEVEL</small>
-    </div>
-    <div class="stat">
-      <strong id="xpStat">0</strong>
-      <small>TOTAL XP</small>
-    </div>
-    <div class="stat">
-      <strong id="workoutStat">0</strong>
-      <small>WORKOUTS</small>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:14px">
-    <div class="section-title" style="margin:0">
-      <h3>Level progression</h3>
-      <span id="levelProgressText">0 / 100 XP</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="levelProgress"></div>
-    </div>
-    <p class="muted">Keep showing up. Every completed session adds experience.</p>
-  </div>
-
-  <div class="section-title">
-    <h2>Quick access</h2>
-    <span>YOUR SYSTEM</span>
-  </div>
-
-  <div class="workout-grid">
-    <div class="workout-card">
-      <div class="tag">01 / Training</div>
-      <h3>Fitness</h3>
-      <p>Explore workouts and build consistent training habits.</p>
-      <button onclick="showPage('fitness')">OPEN FITNESS →</button>
-    </div>
-    <div class="workout-card">
-      <div class="tag">02 / Wardrobe</div>
-      <h3>Your Style</h3>
-      <p>Organize your wardrobe and keep track of your fits.</p>
-      <button onclick="showPage('style')">OPEN STYLE →</button>
-    </div>
-  </div>
+<div class="hero">
+<div class="eyebrow">STRIDE PERFORMANCE SYSTEM</div>
+<h1>BUILT BY<br>YOUR <span>EFFORT.</span></h1>
+<p>Train with purpose. Find your style. Complete your quests. Make progress one day at a time.</p>
+<button class="primary" onclick="showPage('fitness')">START TRAINING →</button>
+</div>
+<div class="section-title"><h2>Your progress</h2><span>PLAYER OVERVIEW</span></div>
+<div class="stats">
+<div class="stat"><strong class="orange" id="levelStat">1</strong><small>LEVEL</small></div>
+<div class="stat"><strong id="xpStat">0</strong><small>TOTAL XP</small></div>
+<div class="stat"><strong id="workoutStat">0</strong><small>WORKOUTS</small></div>
+</div>
+<div class="panel" style="margin-top:12px">
+<div class="section-title" style="margin:0"><h3>Level progression</h3><span id="levelText">0 / 100 XP</span></div>
+<div class="progress"><div id="levelBar"></div></div>
+<p class="muted">Every completed session and daily quest adds experience.</p>
+</div>
+<div class="section-title"><h2>Latest activity</h2><span>RECENT HISTORY</span></div>
+<div class="panel" id="homeHistory"></div>
+<div class="grid">
+<div class="workout-card"><div class="eyebrow">TRAINING</div><h3>Fitness</h3><p>Explore workouts and track your sessions.</p><button onclick="showPage('fitness')">OPEN FITNESS →</button></div>
+<div class="workout-card"><div class="eyebrow">PERSONAL STYLE</div><h3>Fit Scanner</h3><p>Save outfit inspiration and ideas.</p><button onclick="showPage('scanner')">OPEN SCANNER →</button></div>
+</div>
 </section>
 
 <!-- FITNESS -->
 <section class="page" id="fitness">
-
-  <div class="section-title">
-    <h2>Training center</h2>
-    <span>FITNESS 3.1</span>
-  </div>
-
-  <div class="panel">
-    <div class="eyebrow">TRAIN WITH PURPOSE</div>
-    <h2 style="font-size:28px;margin:12px 0">Your next session.</h2>
-    <p class="muted">
-      Choose a workout that matches your equipment and goals.
-      Focus on good technique, controlled movement, and recovery.
-    </p>
-  </div>
-
-  <div class="filters" id="equipmentFilters">
-    <button class="filter active" data-value="all">ALL</button>
-    <button class="filter" data-value="home">HOME</button>
-    <button class="filter" data-value="gym">GYM</button>
-    <button class="filter" data-value="recovery">RECOVERY</button>
-  </div>
-
-  <div class="filters" id="typeFilters">
-    <button class="filter active" data-value="all">ALL TYPES</button>
-    <button class="filter" data-value="strength">STRENGTH</button>
-    <button class="filter" data-value="cardio">CONDITIONING</button>
-    <button class="filter" data-value="mobility">MOBILITY</button>
-  </div>
-
-  <div class="workout-grid" id="workoutGrid"></div>
-
-  <div id="sessionArea" class="hidden">
-    <div class="session">
-      <div class="session-top">
-        <span class="eyebrow">ACTIVE SESSION</span>
-        <button class="secondary-btn" onclick="exitSession()">EXIT</button>
-      </div>
-      <h2 id="sessionTitle">Workout</h2>
-      <p class="muted" id="sessionDescription"></p>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="sessionProgress"></div>
-      </div>
-
-      <div class="exercise-count" id="exerciseCount"></div>
-
-      <div class="exercise-detail">
-        <div class="eyebrow" id="stepType">WARM-UP</div>
-        <h3 id="exerciseName"></h3>
-        <p id="exerciseInstructions"></p>
-        <h3 id="exerciseTarget" style="color:var(--orange)"></h3>
-      </div>
-
-      <div id="timerArea" class="hidden">
-        <div class="eyebrow" style="text-align:center">REST TIMER</div>
-        <div class="timer" id="timerDisplay">00:45</div>
-        <div class="session-actions">
-          <button class="secondary-btn" onclick="startTimer()">START TIMER</button>
-          <button class="secondary-btn" onclick="stopTimer()">STOP</button>
-          <button class="secondary-btn" onclick="resetTimer()">RESET</button>
-        </div>
-      </div>
-
-      <div class="session-actions" style="margin-top:20px">
-        <button class="secondary-btn" onclick="previousStep()">← BACK</button>
-        <button class="primary-btn" style="margin:0" onclick="nextStep()" id="nextStepBtn">NEXT →</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:20px">
-    <h3>Training reminders</h3>
-    <p class="muted">
-      Warm up before training. Use a load and difficulty you can control.
-      Stop if something hurts, and give yourself time to recover.
-      Ask a qualified coach to help with unfamiliar gym equipment.
-    </p>
-  </div>
+<div class="section-title"><h2>Training center</h2><span>FITNESS 4.0</span></div>
+<div class="panel"><div class="eyebrow">TRAIN WITH PURPOSE</div><h2>Choose your session.</h2><p class="muted">Select a workout that suits your equipment and experience. Focus on controlled technique and recovery.</p></div>
+<div class="filters" id="equipmentFilters">
+<button class="filter active" data-value="all">ALL</button>
+<button class="filter" data-value="home">HOME</button>
+<button class="filter" data-value="gym">GYM</button>
+<button class="filter" data-value="recovery">RECOVERY</button>
+</div>
+<div class="filters" id="typeFilters">
+<button class="filter active" data-value="all">ALL TYPES</button>
+<button class="filter" data-value="strength">STRENGTH</button>
+<button class="filter" data-value="cardio">CONDITIONING</button>
+<button class="filter" data-value="mobility">MOBILITY</button>
+</div>
+<div class="grid" id="workoutGrid"></div>
+<div id="sessionArea" class="hidden"></div>
+<div class="panel" style="margin-top:18px"><h3>Training reminders</h3><p class="muted">Warm up first. Use manageable resistance and controlled technique. Stop if something hurts. Ask a qualified coach for help with unfamiliar gym equipment.</p></div>
 </section>
 
 <!-- STYLE -->
 <section class="page" id="style">
-  <div class="section-title">
-    <h2>Your wardrobe</h2>
-    <span>STYLE SYSTEM</span>
-  </div>
-
-  <div class="hero">
-    <div class="eyebrow">YOUR PERSONAL STYLE</div>
-    <h1>MAKE YOUR<br><span>FIT.</span></h1>
-    <p>Build your digital wardrobe and keep your outfit ideas organized.</p>
-  </div>
-
-  <div class="panel" style="margin-top:18px">
-    <h3>Add to your wardrobe</h3>
-    <p class="muted">Enter a clothing item to save it to your collection.</p>
-    <div class="wardrobe-input">
-      <input id="wardrobeInput" placeholder="Example: Black hoodie" maxlength="60">
-      <button class="primary-btn" style="margin:0" onclick="addWardrobeItem()">ADD +</button>
-    </div>
-  </div>
-
-  <div class="section-title">
-    <h2>Your items</h2>
-    <span id="wardrobeCount">0 ITEMS</span>
-  </div>
-
-  <div class="panel" id="wardrobeList"></div>
+<div class="hero"><div class="eyebrow">YOUR PERSONAL STYLE</div><h1>MAKE YOUR<br><span>FIT.</span></h1><p>Build your digital wardrobe and organize your outfit ideas.</p></div>
+<div class="panel"><h3>Add to your wardrobe</h3><p class="muted">Save a clothing item to your collection.</p><div class="wardrobe-input"><input id="wardrobeInput" type="text" maxlength="60" placeholder="Example: Black hoodie"><button class="primary" onclick="addWardrobe()">ADD +</button></div></div>
+<div class="section-title"><h2>Your wardrobe</h2><span id="wardrobeCount">0 ITEMS</span></div>
+<div class="panel" id="wardrobeList"></div>
 </section>
 
-<!-- SCANNER -->
+<!-- FIT SCANNER -->
 <section class="page" id="scanner">
-  <div class="section-title">
-    <h2>Fit scanner</h2>
-    <span>STYLE TOOLS</span>
-  </div>
-
-  <div class="hero">
-    <div class="eyebrow">COMING SOON</div>
-    <h1>YOUR STYLE.<br><span>YOUR VISION.</span></h1>
-    <p>
-      The Fit Scanner is planned as a tool for organizing outfit ideas
-      and exploring different clothing combinations.
-    </p>
-  </div>
-
-  <div class="panel" style="margin-top:18px">
-    <h3>What's planned</h3>
-    <p class="muted">01 — Outfit inspiration</p>
-    <p class="muted">02 — Wardrobe combinations</p>
-    <p class="muted">03 — Personal style collections</p>
-    <p class="muted">04 — Outfit planning</p>
-  </div>
+<div class="section-title"><h2>Fit Scanner</h2><span>OUTFIT STUDIO</span></div>
+<div class="hero"><div class="eyebrow">YOUR STYLE. YOUR VISION.</div><h1>CAPTURE<br>YOUR <span>FIT.</span></h1><p>Take a photo or choose one from your gallery. Preview your outfit and save ideas to your personal collection.</p></div>
+<div class="panel">
+<h3>Capture an outfit</h3>
+<p class="muted">Choose your iPhone camera or select an existing photo.</p>
+<div class="photo-tools">
+<label for="cameraInput">OPEN CAMERA</label>
+<input id="cameraInput" type="file" accept="image/*" capture="environment">
+<label for="galleryInput" style="background:#333;color:white">CHOOSE PHOTO</label>
+<input id="galleryInput" type="file" accept="image/*">
+</div>
+<div id="previewArea" class="hidden">
+<img id="photoPreview" class="photo-preview" alt="Outfit preview">
+<input id="outfitName" type="text" maxlength="60" placeholder="Name this outfit" style="margin-top:13px">
+<textarea id="outfitNotes" rows="3" maxlength="300" placeholder="Add notes or clothing details..." style="margin-top:9px;resize:vertical"></textarea>
+<button class="primary" style="margin-top:12px;width:100%" onclick="saveOutfit()">SAVE OUTFIT →</button>
+</div>
+<p class="muted" id="scannerStatus">Your saved outfit photos stay in this browser on this device.</p>
+</div>
+<div class="section-title"><h2>Saved outfits</h2><span id="outfitCount">0 SAVED</span></div>
+<div class="panel" id="savedOutfits"><p class="muted">Your saved outfit ideas will appear here.</p></div>
 </section>
 
-<!-- QUESTS -->
-<section class="page" id="quests">
-  <div class="section-title">
-    <h2>Daily quests</h2>
-    <span>LEVEL UP YOUR LIFE</span>
-  </div>
-
-  <div class="hero">
-    <div class="eyebrow">CONSISTENCY BUILDS PROGRESS</div>
-    <h1>OWN YOUR<br><span>DAY.</span></h1>
-    <p>Small goals. Consistent effort. Progress that adds up.</p>
-  </div>
-
-  <div class="section-title">
-    <h2>Today's objectives</h2>
-    <span id="questProgressText">0 / 4 COMPLETE</span>
-  </div>
-
-  <div class="panel" id="questList"></div>
-
-  <div class="panel">
-    <h3>Quest XP</h3>
-    <p class="muted">Complete daily habits to earn experience. Quests reset each day.</p>
-  </div>
+<!-- MORE: PROFILE, HISTORY, ACHIEVEMENTS, QUESTS -->
+<section class="page" id="more">
+<div class="section-title"><h2>Your player profile</h2><span>STRIDE ID</span></div>
+<div class="panel profile-top">
+<div class="avatar">S</div>
+<div class="eyebrow">STRIDE PLAYER</div>
+<h2 id="profileName">STRIDE ATHLETE</h2>
+<input id="nameInput" type="text" maxlength="24" placeholder="Enter your player name">
+<button class="primary" style="margin-top:10px" onclick="saveName()">SAVE NAME</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="profileLevel">1</strong><small>LEVEL</small></div>
+<div class="stat"><strong id="profileXP">0</strong><small>XP EARNED</small></div>
+<div class="stat"><strong id="profileWorkouts">0</strong><small>SESSIONS</small></div>
+</div>
+<div class="section-title"><h2>Achievements</h2><span>UNLOCK YOUR MILESTONES</span></div>
+<div class="panel" id="achievementList"></div>
+<div class="section-title"><h2>Workout history</h2><span>YOUR JOURNEY</span></div>
+<div class="panel" id="historyList"></div>
+<div class="section-title"><h2>Daily quests</h2><span id="questProgress">0 / 4 COMPLETE</span></div>
+<div class="panel" id="questList"></div>
 </section>
-
 <footer>STRIDE PERFORMANCE SYSTEM · KEEP MOVING FORWARD</footer>
 </div>
 
 <script>
-/* ---------------------------------
-   STRIDE DATA
----------------------------------- */
-
-const workouts = [
-  {
-    id:"home-full-a",
-    name:"Athletic Full Body A",
-    equipment:"home",
-    type:"strength",
-    description:"A balanced full-body session focused on controlled strength and movement.",
-    warmup:"5 minutes of easy movement, arm circles, hip hinges and gentle squats.",
-    exercises:[
-      ["Tempo Squat","3 sets × 10 reps","Lower with control, pause briefly, then stand smoothly.",60],
-      ["Push-Up","3 sets × 8–12 reps","Keep your body in a straight line. Use an incline variation if needed.",60],
-      ["Reverse Lunge","3 sets × 8 each side","Step back carefully and keep your balance.",60],
-      ["Single-Leg Glute Bridge","2 sets × 10 each side","Keep your hips level and move with control.",45],
-      ["Plank Shoulder Tap","2 sets × 10 each side","Keep your hips steady while alternating taps.",45]
-    ],
-    cooldown:"Walk gently and do comfortable stretches for your legs, chest and shoulders."
-  },
-  {
-    id:"home-full-b",
-    name:"Athletic Full Body B",
-    equipment:"home",
-    type:"strength",
-    description:"A second full-body workout with different movement patterns.",
-    warmup:"5 minutes of easy movement, marching, shoulder circles and hip mobility.",
-    exercises:[
-      ["Step-Up","3 sets × 10 each side","Use a stable, low step and move without rushing.",60],
-      ["Incline Push-Up","3 sets × 10–12 reps","Keep your body aligned and lower with control.",60],
-      ["Hip Hinge","3 sets × 12 reps","Push your hips back while keeping your back neutral.",60],
-      ["Supported Split Squat","2 sets × 8 each side","Hold a stable support if needed and use a comfortable range.",60],
-      ["Dead Bug","2 sets × 10 each side","Keep your lower back comfortably supported.",45]
-    ],
-    cooldown:"Finish with easy walking and relaxed mobility."
-  },
-  {
-    id:"home-lower",
-    name:"Lower Body Athletic",
-    equipment:"home",
-    type:"strength",
-    description:"Build lower-body coordination, control and strength.",
-    warmup:"5 minutes of easy walking, leg swings and gentle bodyweight squats.",
-    exercises:[
-      ["Bodyweight Squat","3 sets × 12 reps","Keep your feet planted and use a comfortable depth.",60],
-      ["Reverse Lunge","3 sets × 8 each side","Keep your movement smooth and controlled.",60],
-      ["Glute Bridge","3 sets × 12 reps","Pause briefly at the top without arching your back.",45],
-      ["Supported Single-Leg Hinge","2 sets × 8 each side","Use a wall or chair for balance.",45],
-      ["Calf Raise","2 sets × 15 reps","Rise smoothly and lower slowly.",45]
-    ],
-    cooldown:"Walk gently and stretch your legs comfortably."
-  },
-  {
-    id:"home-upper",
-    name:"Upper Body Athletic",
-    equipment:"home",
-    type:"strength",
-    description:"A balanced upper-body session with bodyweight movements.",
-    warmup:"5 minutes of arm circles, shoulder mobility and easy movement.",
-    exercises:[
-      ["Push-Up Variation","3 sets × 8–12 reps","Choose a variation that allows steady, controlled form.",60],
-      ["Pike Push-Up Variation","2 sets × 6–8 reps","Use a comfortable range and avoid forcing your shoulders.",60],
-      ["Prone Y Raise","2 sets × 10 reps","Lie comfortably and lift your arms gently into a Y shape.",45],
-      ["Bear Hold","3 sets × 20 seconds","Keep your back steady and breathe normally.",45],
-      ["Plank","2 sets × 20–30 seconds","Maintain a comfortable position without holding your breath.",45]
-    ],
-    cooldown:"Relax your shoulders and stretch your chest and arms gently."
-  },
-  {
-    id:"home-conditioning",
-    name:"Athletic Conditioning",
-    equipment:"home",
-    type:"cardio",
-    description:"A moderate conditioning session with space to adjust your pace.",
-    warmup:"5 minutes of easy walking or marching and gentle dynamic movement.",
-    exercises:[
-      ["Marching in Place","3 sets × 45 seconds","Move at a pace where you can maintain control.",30],
-      ["Step Jacks","3 sets × 30 seconds","Step side to side while moving your arms.",30],
-      ["Skater Steps","3 sets × 30 seconds","Use small side steps and focus on balance.",45],
-      ["Mountain Climbers","2 sets × 20 seconds","Use a slower pace or elevated hands if needed.",45],
-      ["Easy Walk","1 set × 2 minutes","Let your breathing settle gradually.",30]
-    ],
-    cooldown:"Walk gently until your breathing feels comfortable."
-  },
-  {
-    id:"home-core",
-    name:"Core & Stability",
-    equipment:"home",
-    type:"strength",
-    description:"Develop trunk control, balance and coordination.",
-    warmup:"5 minutes of gentle movement and comfortable mobility.",
-    exercises:[
-      ["Dead Bug","3 sets × 10 each side","Move slowly and keep your trunk steady.",45],
-      ["Bird Dog","3 sets × 8 each side","Reach opposite arm and leg without twisting.",45],
-      ["Side Plank","2 sets × 15–25 seconds each side","Use a bent-knee version if that feels more controlled.",45],
-      ["Glute Bridge","2 sets × 12 reps","Keep your movement smooth.",45],
-      ["Bear Hold","2 sets × 20 seconds","Breathe normally and keep your position steady.",45]
-    ],
-    cooldown:"Finish with gentle back, hip and shoulder mobility."
-  },
-  {
-    id:"gym-full-a",
-    name:"Gym Full Body A",
-    equipment:"gym",
-    type:"strength",
-    description:"A balanced gym session using familiar machine and free-weight patterns.",
-    warmup:"5–8 minutes of easy cardio and light practice movements.",
-    exercises:[
-      ["Goblet Squat","3 sets × 10 reps","Use a manageable weight and ask a qualified coach to check your setup.",75],
-      ["Machine Chest Press","3 sets × 10 reps","Adjust the machine with coach guidance and use controlled movement.",75],
-      ["Seated Cable Row","3 sets × 10 reps","Keep your torso steady and avoid jerking the handle.",75],
-      ["Dumbbell Romanian Deadlift","2 sets × 10 reps","Practice the hip hinge with light resistance and supervision.",75],
-      ["Dead Bug","2 sets × 10 each side","Keep the movement slow and controlled.",45]
-    ],
-    cooldown:"Walk gently and do relaxed full-body mobility."
-  },
-  {
-    id:"gym-full-b",
-    name:"Gym Full Body B",
-    equipment:"gym",
-    type:"strength",
-    description:"A second gym session with a balanced selection of movements.",
-    warmup:"5–8 minutes of easy cardio and comfortable mobility.",
-    exercises:[
-      ["Leg Press","3 sets × 10 reps","Ask a qualified coach to set up the machine and show you the range.",75],
-      ["Lat Pulldown","3 sets × 10 reps","Use a comfortable grip and avoid leaning far backward.",75],
-      ["Dumbbell Bench Press","2 sets × 10 reps","Use light, manageable resistance with appropriate supervision.",75],
-      ["Seated Leg Curl","2 sets × 12 reps","Adjust the machine with coach guidance.",60],
-      ["Plank","2 sets × 20–30 seconds","Keep breathing and maintain a comfortable position.",45]
-    ],
-    cooldown:"Walk gently and stretch comfortably."
-  },
-  {
-    id:"gym-lower",
-    name:"Gym Lower Body",
-    equipment:"gym",
-    type:"strength",
-    description:"A controlled lower-body session using gym equipment.",
-    warmup:"5–8 minutes of easy cardio and gentle lower-body mobility.",
-    exercises:[
-      ["Goblet Squat","3 sets × 10 reps","Use a manageable load and get a coach to check your technique.",75],
-      ["Leg Press","2 sets × 10 reps","Use a comfortable range and coach-guided setup.",75],
-      ["Seated Leg Curl","2 sets × 12 reps","Move smoothly without rushing.",60],
-      ["Glute Bridge","2 sets × 12 reps","Keep your hips level and move steadily.",45],
-      ["Calf Raise","2 sets × 12 reps","Use a stable setup and controlled movement.",45]
-    ],
-    cooldown:"Walk gently and do comfortable leg mobility."
-  },
-  {
-    id:"gym-upper",
-    name:"Gym Upper Body",
-    equipment:"gym",
-    type:"strength",
-    description:"A balanced upper-body gym session.",
-    warmup:"5–8 minutes of easy cardio and shoulder mobility.",
-    exercises:[
-      ["Machine Chest Press","3 sets × 10 reps","Use coach-guided machine setup and controlled movement.",75],
-      ["Lat Pulldown","3 sets × 10 reps","Keep your torso steady and avoid pulling behind your neck.",75],
-      ["Seated Cable Row","2 sets × 12 reps","Keep your shoulders relaxed and movement smooth.",60],
-      ["Dumbbell Shoulder Press","2 sets × 8 reps","Use light resistance and get guidance on technique.",60],
-      ["Cable Face Pull","2 sets × 12 reps","Use a light setting and avoid pulling too hard.",45]
-    ],
-    cooldown:"Relax your shoulders and stretch comfortably."
-  },
-  {
-    id:"gym-conditioning",
-    name:"Gym Conditioning",
-    equipment:"gym",
-    type:"cardio",
-    description:"A steady cardio session with a gradual warm-up and cool-down.",
-    warmup:"5 minutes of easy walking or cycling.",
-    exercises:[
-      ["Treadmill Walk","1 set × 5 minutes","Choose a comfortable pace.",30],
-      ["Stationary Bike","1 set × 5 minutes","Keep the resistance comfortable.",30],
-      ["Elliptical","1 set × 5 minutes","Use a steady pace and relaxed posture.",30],
-      ["Easy Walk","1 set × 3 minutes","Gradually slow down.",30]
-    ],
-    cooldown:"Finish with relaxed walking and comfortable stretching."
-  },
-  {
-    id:"mobility",
-    name:"Mobility & Recovery",
-    equipment:"recovery",
-    type:"mobility",
-    description:"A gentle session for movement, flexibility and recovery.",
-    warmup:"Start with easy walking and comfortable breathing.",
-    exercises:[
-      ["Cat-Cow","2 sets × 8 reps","Move gently through a comfortable range.",20],
-      ["Hip Flexor Stretch","2 sets × 20 seconds each side","Keep the stretch gentle and avoid forcing it.",20],
-      ["Thoracic Rotation","2 sets × 8 each side","Rotate comfortably without forcing your range.",20],
-      ["Shoulder Circles","2 sets × 10 reps","Use slow, comfortable circles.",20],
-      ["Easy Walk","1 set × 3 minutes","Finish with relaxed movement.",20]
-    ],
-    cooldown:"Take a few relaxed breaths and finish when comfortable."
-  }
+/* DATA */
+const workouts=[
+{id:"home-full-a",name:"Athletic Full Body A",equipment:"home",type:"strength",description:"Balanced full-body strength and movement.",warmup:"5 minutes of easy movement, arm circles, hip hinges and gentle squats.",exercises:[["Tempo Squat","3 sets × 10 reps","Lower with control, pause briefly, then stand smoothly.",60],["Push-Up","3 sets × 8–12 reps","Keep your body aligned. Use an incline variation if needed.",60],["Reverse Lunge","3 sets × 8 each side","Step back carefully and keep your balance.",60],["Single-Leg Glute Bridge","2 sets × 10 each side","Keep your hips level and move with control.",45],["Plank Shoulder Tap","2 sets × 10 each side","Keep your hips steady.",45]],cooldown:"Walk gently and stretch comfortably."},
+{id:"home-full-b",name:"Athletic Full Body B",equipment:"home",type:"strength",description:"A second full-body workout with different movement patterns.",warmup:"5 minutes of easy movement and mobility.",exercises:[["Step-Up","3 sets × 10 each side","Use a stable low step and move without rushing.",60],["Incline Push-Up","3 sets × 10–12 reps","Keep your body aligned.",60],["Hip Hinge","3 sets × 12 reps","Push your hips back while keeping your back neutral.",60],["Supported Split Squat","2 sets × 8 each side","Hold stable support if needed.",60],["Dead Bug","2 sets × 10 each side","Keep your trunk steady.",45]],cooldown:"Easy walking and relaxed mobility."},
+{id:"home-lower",name:"Lower Body Athletic",equipment:"home",type:"strength",description:"Lower-body coordination, control and strength.",warmup:"5 minutes of walking and gentle mobility.",exercises:[["Bodyweight Squat","3 sets × 12 reps","Use a comfortable depth.",60],["Reverse Lunge","3 sets × 8 each side","Keep your movement smooth.",60],["Glute Bridge","3 sets × 12 reps","Pause briefly at the top.",45],["Supported Single-Leg Hinge","2 sets × 8 each side","Use a wall or chair for balance.",45],["Calf Raise","2 sets × 15 reps","Rise smoothly and lower slowly.",45]],cooldown:"Gentle walking and leg mobility."},
+{id:"home-upper",name:"Upper Body Athletic",equipment:"home",type:"strength",description:"Upper-body bodyweight movements and stability.",warmup:"5 minutes of shoulder mobility and easy movement.",exercises:[["Push-Up Variation","3 sets × 8–12 reps","Choose a variation that allows controlled form.",60],["Pike Push-Up Variation","2 sets × 6–8 reps","Use a comfortable range.",60],["Prone Y Raise","2 sets × 10 reps","Lie comfortably and lift your arms gently.",45],["Bear Hold","3 sets × 20 seconds","Keep your back steady and breathe normally.",45],["Plank","2 sets × 20–30 seconds","Maintain a comfortable position.",45]],cooldown:"Relax shoulders and stretch gently."},
+{id:"home-conditioning",name:"Athletic Conditioning",equipment:"home",type:"cardio",description:"Moderate conditioning with adjustable pace.",warmup:"5 minutes of easy walking or marching.",exercises:[["Marching in Place","3 sets × 45 seconds","Move at a controlled pace.",30],["Step Jacks","3 sets × 30 seconds","Step side to side while moving your arms.",30],["Skater Steps","3 sets × 30 seconds","Use small side steps and focus on balance.",45],["Mountain Climbers","2 sets × 20 seconds","Use a slower pace or elevated hands if needed.",45],["Easy Walk","1 set × 2 minutes","Let your breathing settle.",30]],cooldown:"Walk gently until breathing feels comfortable."},
+{id:"home-core",name:"Core & Stability",equipment:"home",type:"strength",description:"Trunk control, balance and coordination.",warmup:"5 minutes of gentle movement.",exercises:[["Dead Bug","3 sets × 10 each side","Move slowly and keep your trunk steady.",45],["Bird Dog","3 sets × 8 each side","Reach opposite arm and leg without twisting.",45],["Side Plank","2 sets × 15–25 seconds","Use a bent-knee version if needed.",45],["Glute Bridge","2 sets × 12 reps","Move smoothly.",45],["Bear Hold","2 sets × 20 seconds","Breathe normally.",45]],cooldown:"Gentle back, hip and shoulder mobility."},
+{id:"gym-full-a",name:"Gym Full Body A",equipment:"gym",type:"strength",description:"Balanced machine and free-weight movement patterns.",warmup:"5–8 minutes of easy cardio and practice movements.",exercises:[["Goblet Squat","3 sets × 10 reps","Use manageable resistance and ask a qualified coach to check setup.",75],["Machine Chest Press","3 sets × 10 reps","Adjust with coach guidance.",75],["Seated Cable Row","3 sets × 10 reps","Keep your torso steady.",75],["Dumbbell Romanian Deadlift","2 sets × 10 reps","Practice the hip hinge with light resistance and supervision.",75],["Dead Bug","2 sets × 10 each side","Move slowly and steadily.",45]],cooldown:"Gentle walking and relaxed mobility."},
+{id:"gym-full-b",name:"Gym Full Body B",equipment:"gym",type:"strength",description:"A second balanced gym session.",warmup:"5–8 minutes of easy cardio and mobility.",exercises:[["Leg Press","3 sets × 10 reps","Ask a qualified coach to set up the machine.",75],["Lat Pulldown","3 sets × 10 reps","Use a comfortable grip.",75],["Dumbbell Bench Press","2 sets × 10 reps","Use manageable resistance with supervision.",75],["Seated Leg Curl","2 sets × 12 reps","Adjust with coach guidance.",60],["Plank","2 sets × 20–30 seconds","Keep breathing.",45]],cooldown:"Walk gently and stretch comfortably."},
+{id:"gym-lower",name:"Gym Lower Body",equipment:"gym",type:"strength",description:"Controlled lower-body gym session.",warmup:"5–8 minutes of easy cardio.",exercises:[["Goblet Squat","3 sets × 10 reps","Use manageable resistance and coach guidance.",75],["Leg Press","2 sets × 10 reps","Use a comfortable range and supervised setup.",75],["Seated Leg Curl","2 sets × 12 reps","Move smoothly.",60],["Glute Bridge","2 sets × 12 reps","Keep your hips level.",45],["Calf Raise","2 sets × 12 reps","Use a stable setup.",45]],cooldown:"Gentle walking and leg mobility."},
+{id:"gym-upper",name:"Gym Upper Body",equipment:"gym",type:"strength",description:"Balanced upper-body gym movements.",warmup:"5–8 minutes of easy cardio and shoulder mobility.",exercises:[["Machine Chest Press","3 sets × 10 reps","Use coach-guided setup.",75],["Lat Pulldown","3 sets × 10 reps","Keep your torso steady.",75],["Seated Cable Row","2 sets × 12 reps","Keep your shoulders relaxed.",60],["Dumbbell Shoulder Press","2 sets × 8 reps","Use light resistance and technique guidance.",60],["Cable Face Pull","2 sets × 12 reps","Use a light setting.",45]],cooldown:"Relax your shoulders and stretch comfortably."},
+{id:"gym-conditioning",name:"Gym Conditioning",equipment:"gym",type:"cardio",description:"Steady cardio with gradual warm-up and cool-down.",warmup:"5 minutes of easy walking or cycling.",exercises:[["Treadmill Walk","1 set × 5 minutes","Choose a comfortable pace.",30],["Stationary Bike","1 set × 5 minutes","Keep resistance comfortable.",30],["Elliptical","1 set × 5 minutes","Use a steady pace.",30],["Easy Walk","1 set × 3 minutes","Gradually slow down.",30]],cooldown:"Relaxed walking and comfortable stretching."},
+{id:"mobility",name:"Mobility & Recovery",equipment:"recovery",type:"mobility",description:"Gentle movement, flexibility and recovery.",warmup:"Start with easy walking.",exercises:[["Cat-Cow","2 sets × 8 reps","Move gently through a comfortable range.",20],["Hip Flexor Stretch","2 sets × 20 seconds each side","Keep the stretch gentle.",20],["Thoracic Rotation","2 sets × 8 each side","Rotate comfortably.",20],["Shoulder Circles","2 sets × 10 reps","Use slow, comfortable circles.",20],["Easy Walk","1 set × 3 minutes","Finish with relaxed movement.",20]],cooldown:"Take relaxed breaths and finish comfortably."}
 ];
 
-/* ---------------------------------
-   SAVED DATA
----------------------------------- */
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
+let fitness=load("strideFitness",{xp:0,workouts:0,history:[]});
+let questsData=load("strideQuests",{date:"",completed:[]});
+let wardrobe=load("strideWardrobe",[]);
+let player=load("strideProfile",{name:"STRIDE ATHLETE"});
+if(!fitness||typeof fitness!=="object")fitness={xp:0,workouts:0,history:[]};
+if(!Array.isArray(fitness.history))fitness.history=[];
+if(!Number.isFinite(fitness.xp))fitness.xp=0;
+if(!Number.isFinite(fitness.workouts))fitness.workouts=0;
+if(!Array.isArray(wardrobe))wardrobe=[];
+if(!questsData||typeof questsData!=="object")questsData={date:"",completed:[]};
+if(!Array.isArray(questsData.completed))questsData.completed=[];
+if(!player||typeof player!=="object")player={name:"STRIDE ATHLETE"};
 
-function loadData(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  } catch {
-    return fallback;
-  }
+function saveFitness(){localStorage.setItem("strideFitness",JSON.stringify(fitness))}
+function saveQuests(){localStorage.setItem("strideQuests",JSON.stringify(questsData))}
+function saveWardrobe(){localStorage.setItem("strideWardrobe",JSON.stringify(wardrobe))}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelector('[data-page="'+id+'"]').classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+/* DASHBOARD */
+function updateDashboard(){
+let level=Math.floor(fitness.xp/100)+1,within=fitness.xp%100;
+document.getElementById("levelStat").textContent=level;
+document.getElementById("xpStat").textContent=fitness.xp;
+document.getElementById("workoutStat").textContent=fitness.workouts;
+document.getElementById("levelText").textContent=within+" / 100 XP";
+document.getElementById("levelBar").style.width=within+"%";
+document.getElementById("profileLevel").textContent=level;
+document.getElementById("profileXP").textContent=fitness.xp;
+document.getElementById("profileWorkouts").textContent=fitness.workouts;
+document.getElementById("profileName").textContent=player.name||"STRIDE ATHLETE";
+document.getElementById("nameInput").value=player.name||"";
+renderHistory();
+renderAchievements();
+}
+function saveName(){let n=document.getElementById("nameInput").value.trim();if(!n)return;player.name=n.toUpperCase();localStorage.setItem("strideProfile",JSON.stringify(player));updateDashboard()}
+
+/* WORKOUT FILTERS */
+let equipment="all",type="all";
+function filters(selector,callback){document.querySelectorAll(selector+" .filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(selector+" .filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");callback(b.dataset.value)}))}
+filters("#equipmentFilters",v=>{equipment=v;renderWorkouts()});
+filters("#typeFilters",v=>{type=v;renderWorkouts()});
+function renderWorkouts(){
+let items=workouts.filter(w=>(equipment==="all"||w.equipment===equipment)&&(type==="all"||w.type===type));
+document.getElementById("workoutGrid").innerHTML=items.map(w=>`<div class="workout-card"><div class="eyebrow">${w.equipment} / ${w.type}</div><h3>${w.name}</h3><p>${w.description}</p><button onclick="startWorkout('${w.id}')">START WORKOUT →</button></div>`).join("")||'<p class="muted">No workouts match those filters.</p>';
 }
 
-let fitnessData = loadData("strideFitness", {
-  xp:0,
-  workouts:0,
-  history:[]
-});
-
-let questData = loadData("strideQuests", {
-  date:"",
-  completed:[]
-});
-
-let wardrobe = loadData("strideWardrobe", []);
-
-if (typeof fitnessData !== "object" || fitnessData === null) {
-  fitnessData = {xp:0,workouts:0,history:[]};
+/* WORKOUT SESSION */
+let current=null,steps=[],stepIndex=0,timer=null,seconds=45;
+function startWorkout(id){
+current=workouts.find(w=>w.id===id);if(!current)return;
+steps=[{type:"WARM-UP",name:"Prepare your body",target:"5–8 minutes",instructions:current.warmup},...current.exercises.map(e=>({type:"EXERCISE",name:e[0],target:e[1],instructions:e[2],rest:e[3]})),{type:"COOL-DOWN",name:"Recover and reset",target:"3–5 minutes",instructions:current.cooldown}];
+stepIndex=0;stopTimer();
+document.getElementById("workoutGrid").classList.add("hidden");
+document.getElementById("equipmentFilters").classList.add("hidden");
+document.getElementById("typeFilters").classList.add("hidden");
+document.getElementById("sessionArea").classList.remove("hidden");
+drawStep();document.getElementById("sessionArea").scrollIntoView({behavior:"smooth"});
 }
-if (!Array.isArray(fitnessData.history)) fitnessData.history = [];
-if (!Number.isFinite(fitnessData.xp)) fitnessData.xp = 0;
-if (!Number.isFinite(fitnessData.workouts)) fitnessData.workouts = 0;
-if (!Array.isArray(wardrobe)) wardrobe = [];
-
-function saveFitness() {
-  localStorage.setItem("strideFitness", JSON.stringify(fitnessData));
+function drawStep(){
+let s=steps[stepIndex];
+document.getElementById("sessionArea").innerHTML=`
+<div class="session">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">ACTIVE SESSION</span><button class="secondary" onclick="exitWorkout()">EXIT</button></div>
+<h2>${current.name}</h2><p class="muted">${current.description}</p>
+<div class="progress"><div style="width:${(stepIndex+1)/steps.length*100}%"></div></div>
+<div class="eyebrow">STEP ${stepIndex+1} OF ${steps.length} · ${s.type}</div>
+<div class="exercise"><h3>${s.name}</h3><p>${s.instructions}</p><h3 class="orange">${s.target}</h3></div>
+${s.rest?`<div class="eyebrow" style="text-align:center">REST TIMER</div><div class="timer" id="timerDisplay">${formatTime(s.rest)}</div><div class="actions"><button class="secondary" onclick="startTimer()">START</button><button class="secondary" onclick="stopTimer()">STOP</button><button class="secondary" onclick="resetTimer()">RESET</button></div>`:""}
+<div class="actions" style="margin-top:18px"><button class="secondary" onclick="previousStep()">← BACK</button><button class="primary" onclick="nextStep()">${stepIndex===steps.length-1?"COMPLETE SESSION ✓":"NEXT →"}</button></div>
+</div>`;
+if(s.rest)seconds=s.rest;
 }
-function saveQuests() {
-  localStorage.setItem("strideQuests", JSON.stringify(questData));
+function nextStep(){stopTimer();if(stepIndex<steps.length-1){stepIndex++;drawStep()}else completeWorkout()}
+function previousStep(){stopTimer();if(stepIndex>0){stepIndex--;drawStep()}}
+function exitWorkout(){if(confirm("Exit this session? It will not be counted as completed.")){stopTimer();endWorkout()}}
+function completeWorkout(){
+let name=current.name;
+fitness.xp+=50;fitness.workouts++;
+fitness.history.unshift({name,date:new Date().toLocaleDateString(),timestamp:Date.now()});
+fitness.history=fitness.history.slice(0,100);saveFitness();updateDashboard();
+document.getElementById("sessionArea").innerHTML=`<div class="session" style="text-align:center;padding:35px"><div class="eyebrow">SESSION COMPLETE</div><h2 style="font-size:35px">WORK DONE.</h2><p class="muted">${name}</p><h1 class="orange">+50 XP</h1><p class="muted">Take time to recover and be proud of your effort.</p><button class="primary" onclick="endWorkout()">BACK TO FITNESS →</button></div>`;
+current=null;
 }
-function saveWardrobe() {
-  localStorage.setItem("strideWardrobe", JSON.stringify(wardrobe));
+function endWorkout(){stopTimer();document.getElementById("sessionArea").classList.add("hidden");document.getElementById("workoutGrid").classList.remove("hidden");document.getElementById("equipmentFilters").classList.remove("hidden");document.getElementById("typeFilters").classList.remove("hidden");current=null;window.scrollTo({top:0,behavior:"smooth"})}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function startTimer(){if(timer)return;timer=setInterval(()=>{if(seconds>0){seconds--;let el=document.getElementById("timerDisplay");if(el)el.textContent=formatTime(seconds)}else{stopTimer();let el=document.getElementById("timerDisplay");if(el)el.textContent="DONE"}},1000)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function resetTimer(){stopTimer();seconds=steps[stepIndex]?.rest||45;let el=document.getElementById("timerDisplay");if(el)el.textContent=formatTime(seconds)}
+
+/* HISTORY */
+function renderHistory(){
+let html=fitness.history.length?fitness.history.map(h=>`<div class="history-item"><div><strong>${escapeHTML(h.name)}</strong><div class="muted">${escapeHTML(h.date||"Completed")}</div></div><span class="xp">+50 XP</span></div>`).join(""):'<p class="muted">No completed workouts yet. Your sessions will appear here.</p>';
+document.getElementById("historyList").innerHTML=html;
+document.getElementById("homeHistory").innerHTML=fitness.history.length?fitness.history.slice(0,3).map(h=>`<div class="history-item"><strong>${escapeHTML(h.name)}</strong><span class="muted">${escapeHTML(h.date||"")}</span></div>`).join(""):'<p class="muted">Your first completed workout will show up here.</p>';
 }
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-/* ---------------------------------
-   NAVIGATION
----------------------------------- */
-
-function showPage(page) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-
-  const selectedPage = document.getElementById(page);
-  if (selectedPage) selectedPage.classList.add("active");
-
-  const selectedTab = document.querySelector('[data-page="' + page + '"]');
-  if (selectedTab) selectedTab.classList.add("active");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-/* ---------------------------------
-   HOME / PROGRESS
----------------------------------- */
-
-function updateDashboard() {
-  const xp = Math.max(0, fitnessData.xp);
-  const level = Math.floor(xp / 100) + 1;
-  const levelXP = xp % 100;
-
-  document.getElementById("levelStat").textContent = level;
-  document.getElementById("xpStat").textContent = xp;
-  document.getElementById("workoutStat").textContent = fitnessData.workouts;
-  document.getElementById("levelProgressText").textContent = levelXP + " / 100 XP";
-  document.getElementById("levelProgress").style.width = levelXP + "%";
-}
-
-/* ---------------------------------
-   WORKOUT FILTERS
----------------------------------- */
-
-let equipmentFilter = "all";
-let typeFilter = "all";
-
-document.querySelectorAll("#equipmentFilters .filter").forEach(button => {
-  button.addEventListener("click", () => {
-    equipmentFilter = button.dataset.value;
-    setActiveFilter("#equipmentFilters", button);
-    renderWorkouts();
-  });
-});
-
-document.querySelectorAll("#typeFilters .filter").forEach(button => {
-  button.addEventListener("click", () => {
-    typeFilter = button.dataset.value;
-    setActiveFilter("#typeFilters", button);
-    renderWorkouts();
-  });
-});
-
-function setActiveFilter(selector, selected) {
-  document.querySelectorAll(selector + " .filter").forEach(button => {
-    button.classList.remove("active");
-  });
-  selected.classList.add("active");
-}
-
-function renderWorkouts() {
-  const grid = document.getElementById("workoutGrid");
-  const filtered = workouts.filter(workout => {
-    const equipmentMatch = equipmentFilter === "all" || workout.equipment === equipmentFilter;
-    const typeMatch = typeFilter === "all" || workout.type === typeFilter;
-    return equipmentMatch && typeMatch;
-  });
-
-  if (!filtered.length) {
-    grid.innerHTML = '<div class="empty-state">No workouts found for these filters.</div>';
-    return;
-  }
-
-  grid.innerHTML = filtered.map(workout => `
-    <div class="workout-card">
-      <div class="tag">${workout.equipment} / ${workout.type}</div>
-      <h3>${workout.name}</h3>
-      <p>${workout.description}</p>
-      <button onclick="startWorkout('${workout.id}')">START WORKOUT →</button>
-    </div>
-  `).join("");
-}
-
-/* ---------------------------------
-   WORKOUT SESSION
----------------------------------- */
-
-let currentWorkout = null;
-let sessionSteps = [];
-let currentStep = 0;
-let timerInterval = null;
-let timerSeconds = 45;
-
-function startWorkout(id) {
-  currentWorkout = workouts.find(workout => workout.id === id);
-  if (!currentWorkout) return;
-
-  sessionSteps = [
-    {
-      type:"WARM-UP",
-      name:"Prepare your body",
-      instructions:currentWorkout.warmup,
-      target:"5–8 minutes"
-    },
-    ...currentWorkout.exercises.map(exercise => ({
-      type:"EXERCISE",
-      name:exercise[0],
-      target:exercise[1],
-      instructions:exercise[2],
-      rest:exercise[3]
-    })),
-    {
-      type:"COOL-DOWN",
-      name:"Recover and reset",
-      instructions:currentWorkout.cooldown,
-      target:"3–5 minutes"
-    }
-  ];
-
-  currentStep = 0;
-  stopTimer();
-
-  document.getElementById("workoutGrid").classList.add("hidden");
-  document.getElementById("equipmentFilters").classList.add("hidden");
-  document.getElementById("typeFilters").classList.add("hidden");
-  document.getElementById("sessionArea").classList.remove("hidden");
-
-  document.getElementById("sessionTitle").textContent = currentWorkout.name;
-  document.getElementById("sessionDescription").textContent = currentWorkout.description;
-
-  renderStep();
-  document.getElementById("sessionArea").scrollIntoView({behavior:"smooth"});
-}
-
-function renderStep() {
-  const step = sessionSteps[currentStep];
-  const total = sessionSteps.length;
-
-  document.getElementById("exerciseCount").textContent =
-    "STEP " + (currentStep + 1) + " OF " + total;
-
-  document.getElementById("stepType").textContent = step.type;
-  document.getElementById("exerciseName").textContent = step.name;
-  document.getElementById("exerciseInstructions").textContent = step.instructions;
-  document.getElementById("exerciseTarget").textContent = step.target;
-
-  document.getElementById("sessionProgress").style.width =
-    ((currentStep + 1) / total * 100) + "%";
-
-  const timerArea = document.getElementById("timerArea");
-  if (step.rest) {
-    timerArea.classList.remove("hidden");
-    timerSeconds = step.rest;
-    updateTimerDisplay();
-  } else {
-    timerArea.classList.add("hidden");
-  }
-
-  document.getElementById("nextStepBtn").textContent =
-    currentStep === total - 1 ? "COMPLETE SESSION ✓" : "NEXT →";
-}
-
-function nextStep() {
-  stopTimer();
-
-  if (currentStep < sessionSteps.length - 1) {
-    currentStep++;
-    renderStep();
-  } else {
-    completeWorkout();
-  }
-}
-
-function previousStep() {
-  stopTimer();
-  if (currentStep > 0) {
-    currentStep--;
-    renderStep();
-  }
-}
-
-function completeWorkout() {
-  const completedName = currentWorkout.name;
-
-  fitnessData.xp += 50;
-  fitnessData.workouts += 1;
-  fitnessData.history.unshift({
-    name:completedName,
-    date:new Date().toLocaleDateString()
-  });
-
-  fitnessData.history = fitnessData.history.slice(0,20);
-  saveFitness();
-  updateDashboard();
-
-  document.getElementById("sessionArea").innerHTML = `
-    <div class="session" style="text-align:center;padding:35px 20px">
-      <div class="eyebrow">SESSION COMPLETE</div>
-      <h2 style="font-size:34px">WORK DONE.</h2>
-      <p class="muted">${completedName}</p>
-      <h2 style="color:var(--orange);font-size:40px">+50 XP</h2>
-      <p class="muted">You completed your session. Take time to recover and be proud of your effort.</p>
-      <button class="primary-btn" onclick="finishSession()">BACK TO FITNESS →</button>
-    </div>
-  `;
-
-  currentWorkout = null;
-}
-
-function finishSession() {
-  document.getElementById("sessionArea").classList.add("hidden");
-  document.getElementById("sessionArea").innerHTML = `
-    <div class="session">
-      <div class="session-top">
-        <span class="eyebrow">ACTIVE SESSION</span>
-        <button class="secondary-btn" onclick="exitSession()">EXIT</button>
-      </div>
-      <h2 id="sessionTitle">Workout</h2>
-      <p class="muted" id="sessionDescription"></p>
-      <div class="progress-track"><div class="progress-fill" id="sessionProgress"></div></div>
-      <div class="exercise-count" id="exerciseCount"></div>
-      <div class="exercise-detail">
-        <div class="eyebrow" id="stepType"></div>
-        <h3 id="exerciseName"></h3>
-        <p id="exerciseInstructions"></p>
-        <h3 id="exerciseTarget" style="color:var(--orange)"></h3>
-      </div>
-      <div id="timerArea" class="hidden">
-        <div class="eyebrow" style="text-align:center">REST TIMER</div>
-        <div class="timer" id="timerDisplay">00:45</div>
-        <div class="session-actions">
-          <button class="secondary-btn" onclick="startTimer()">START TIMER</button>
-          <button class="secondary-btn" onclick="stopTimer()">STOP</button>
-          <button class="secondary-btn" onclick="resetTimer()">RESET</button>
-        </div>
-      </div>
-      <div class="session-actions" style="margin-top:20px">
-        <button class="secondary-btn" onclick="previousStep()">← BACK</button>
-        <button class="primary-btn" style="margin:0" onclick="nextStep()" id="nextStepBtn">NEXT →</button>
-      </div>
-    </div>
-  `;
-  document.getElementById("workoutGrid").classList.remove("hidden");
-  document.getElementById("equipmentFilters").classList.remove("hidden");
-  document.getElementById("typeFilters").classList.remove("hidden");
-  currentWorkout = null;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function exitSession() {
-  if (!confirm("Exit this workout session? Your session will not be marked complete.")) return;
-  stopTimer();
-  finishSession();
-}
-
-function updateTimerDisplay() {
-  const minutes = Math.floor(timerSeconds / 60);
-  const seconds = timerSeconds % 60;
-  const display = document.getElementById("timerDisplay");
-  if (display) {
-    display.textContent =
-      String(minutes).padStart(2,"0") + ":" +
-      String(seconds).padStart(2,"0");
-  }
-}
-
-function startTimer() {
-  if (timerInterval) return;
-
-  timerInterval = setInterval(() => {
-    if (timerSeconds > 0) {
-      timerSeconds--;
-      updateTimerDisplay();
-    } else {
-      stopTimer();
-      const display = document.getElementById("timerDisplay");
-      if (display) display.textContent = "DONE";
-    }
-  },1000);
-}
-
-function stopTimer() {
-  if (timerInterval) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-}
-
-function resetTimer() {
-  stopTimer();
-  const step = sessionSteps[currentStep];
-  timerSeconds = step && step.rest ? step.rest : 45;
-  updateTimerDisplay();
-}
-
-/* ---------------------------------
-   WARDROBE
----------------------------------- */
-
-function addWardrobeItem() {
-  const input = document.getElementById("wardrobeInput");
-  const item = input.value.trim();
-
-  if (!item) {
-    input.focus();
-    return;
-  }
-
-  wardrobe.push({
-    id:Date.now(),
-    name:item
-  });
-
-  saveWardrobe();
-  input.value = "";
-  renderWardrobe();
-}
-
-function renderWardrobe() {
-  const list = document.getElementById("wardrobeList");
-  document.getElementById("wardrobeCount").textContent =
-    wardrobe.length + " ITEMS";
-
-  if (!wardrobe.length) {
-    list.innerHTML = '<div class="empty-state">Your wardrobe is empty.<br>Add your first item above.</div>';
-    return;
-  }
-
-  list.innerHTML = "";
-
-  wardrobe.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "wardrobe-item";
-
-    const name = document.createElement("span");
-    name.textContent = item.name;
-
-    const remove = document.createElement("button");
-    remove.textContent = "REMOVE";
-    remove.addEventListener("click", () => {
-      wardrobe = wardrobe.filter(entry => entry.id !== item.id);
-      saveWardrobe();
-      renderWardrobe();
-    });
-
-    row.appendChild(name);
-    row.appendChild(remove);
-    list.appendChild(row);
-  });
-}
-
-document.getElementById("wardrobeInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") addWardrobeItem();
-});
-
-/* ---------------------------------
-   DAILY QUESTS
----------------------------------- */
-
-const quests = [
-  {id:"move",name:"Get some movement",description:"Take a walk or enjoy an activity.",xp:15},
-  {id:"water",name:"Stay hydrated",description:"Remember to drink water throughout the day.",xp:10},
-  {id:"learn",name:"Learn something new",description:"Spend time learning or practicing a skill.",xp:15},
-  {id:"rest",name:"Make time to recover",description:"Take a break and get enough rest.",xp:10}
+/* ACHIEVEMENTS */
+const achievements=[
+{id:"first",icon:"🏁",name:"First Steps",desc:"Complete your first workout.",test:()=>fitness.workouts>=1},
+{id:"five",icon:"🔥",name:"Getting Consistent",desc:"Complete 5 workouts.",test:()=>fitness.workouts>=5},
+{id:"ten",icon:"⚡",name:"Momentum",desc:"Complete 10 workouts.",test:()=>fitness.workouts>=10},
+{id:"level5",icon:"⭐",name:"Rising Level",desc:"Reach level 5.",test:()=>fitness.xp>=400},
+{id:"level10",icon:"🏆",name:"Stride Elite",desc:"Reach level 10.",test:()=>fitness.xp>=900},
+{id:"quests",icon:"🎯",name:"Quest Starter",desc:"Complete all four daily quests in one day.",test:()=>questsData.completed.length===4}
 ];
-
-function todayString() {
-  const now = new Date();
-  return now.getFullYear() + "-" +
-    String(now.getMonth()+1).padStart(2,"0") + "-" +
-    String(now.getDate()).padStart(2,"0");
+function renderAchievements(){
+document.getElementById("achievementList").innerHTML=achievements.map(a=>`<div class="achievement ${a.test()?"":"locked"}"><div class="badge-icon">${a.icon}</div><div style="flex:1"><strong>${a.name}</strong><div class="muted">${a.desc}</div></div><span class="xp">${a.test()?"UNLOCKED":"LOCKED"}</span></div>`).join("");
 }
 
-function prepareQuests() {
-  if (questData.date !== todayString()) {
-    questData.date = todayString();
-    questData.completed = [];
-    saveQuests();
-  }
+/* WARDROBE */
+function addWardrobe(){let input=document.getElementById("wardrobeInput"),name=input.value.trim();if(!name)return;wardrobe.push({id:Date.now(),name});saveWardrobe();input.value="";renderWardrobe()}
+function renderWardrobe(){
+document.getElementById("wardrobeCount").textContent=wardrobe.length+" ITEMS";
+let list=document.getElementById("wardrobeList");list.innerHTML="";
+if(!wardrobe.length){list.innerHTML='<p class="muted">Your wardrobe is empty. Add your first item above.</p>';return}
+wardrobe.forEach(item=>{let row=document.createElement("div");row.className="wardrobe-item";let label=document.createElement("span");label.textContent=item.name;let del=document.createElement("button");del.textContent="REMOVE";del.className="secondary";del.onclick=()=>{wardrobe=wardrobe.filter(x=>x.id!==item.id);saveWardrobe();renderWardrobe()};row.append(label,del);list.append(row)});
+}
+document.getElementById("wardrobeInput").addEventListener("keydown",e=>{if(e.key==="Enter")addWardrobe()});
+
+/* DAILY QUESTS */
+const dailyQuests=[{id:"move",name:"Get some movement",desc:"Take a walk or enjoy an activity.",xp:15},{id:"water",name:"Stay hydrated",desc:"Remember to drink water throughout the day.",xp:10},{id:"learn",name:"Learn something new",desc:"Spend time learning or practicing a skill.",xp:15},{id:"rest",name:"Make time to recover",desc:"Take a break and get enough rest.",xp:10}];
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function prepareQuests(){if(questsData.date!==today()){questsData.date=today();questsData.completed=[];saveQuests()}}
+function toggleQuest(id,checked){
+let q=dailyQuests.find(x=>x.id===id);if(!q)return;
+let done=questsData.completed.includes(id);
+if(checked&&!done){questsData.completed.push(id);fitness.xp+=q.xp}
+else if(!checked&&done){questsData.completed=questsData.completed.filter(x=>x!==id);fitness.xp=Math.max(0,fitness.xp-q.xp)}
+saveQuests();saveFitness();renderQuests();updateDashboard();
+}
+function renderQuests(){
+prepareQuests();document.getElementById("questProgress").textContent=questsData.completed.length+" / 4 COMPLETE";
+let list=document.getElementById("questList");list.innerHTML="";
+dailyQuests.forEach(q=>{
+let row=document.createElement("div");row.className="quest";
+let check=document.createElement("input");check.type="checkbox";check.checked=questsData.completed.includes(q.id);check.onchange=()=>toggleQuest(q.id,check.checked);
+let info=document.createElement("div");info.className="quest-info";
+let title=document.createElement("strong");title.textContent=q.name;
+let desc=document.createElement("small");desc.textContent=q.desc;info.append(title,desc);
+let xp=document.createElement("span");xp.className="xp";xp.textContent="+"+q.xp+" XP";
+row.append(check,info,xp);list.append(row);
+});
 }
 
-function toggleQuest(id, checked) {
-  const quest = quests.find(q => q.id === id);
-  if (!quest) return;
-
-  const alreadyDone = questData.completed.includes(id);
-
-  if (checked && !alreadyDone) {
-    questData.completed.push(id);
-    fitnessData.xp += quest.xp;
-  } else if (!checked && alreadyDone) {
-    questData.completed = questData.completed.filter(q => q !== id);
-    fitnessData.xp = Math.max(0, fitnessData.xp - quest.xp);
-  }
-
-  saveQuests();
-  saveFitness();
-  renderQuests();
-  updateDashboard();
+/* FIT SCANNER PHOTO STORAGE - INDEXEDDB */
+let db=null,selectedPhoto=null;
+function openPhotoDB(){
+return new Promise((resolve,reject)=>{
+if(!("indexedDB" in window)){reject(new Error("Photo storage is not available in this browser."));return}
+let request=indexedDB.open("StrideOutfitStudio",1);
+request.onupgradeneeded=()=>{let database=request.result;if(!database.objectStoreNames.contains("outfits"))database.createObjectStore("outfits",{keyPath:"id"})};
+request.onsuccess=()=>{db=request.result;resolve(db)};
+request.onerror=()=>reject(request.error);
+});
+}
+function photoStore(mode){return db.transaction("outfits",mode).objectStore("outfits")}
+function getPhotos(){return new Promise((resolve,reject)=>{let r=photoStore("readonly").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function savePhotoRecord(record){return new Promise((resolve,reject)=>{let r=photoStore("readwrite").put(record);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function deletePhotoRecord(id){return new Promise((resolve,reject)=>{let r=photoStore("readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function handlePhoto(file){
+if(!file)return;
+if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
+if(file.size>12*1024*1024){alert("Please choose an image smaller than 12 MB.");return}
+selectedPhoto=file;
+let url=URL.createObjectURL(file);
+document.getElementById("photoPreview").src=url;
+document.getElementById("previewArea").classList.remove("hidden");
+document.getElementById("scannerStatus").textContent="Photo ready. Add a name and save your outfit.";
+}
+document.getElementById("cameraInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
+document.getElementById("galleryInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
+async function saveOutfit(){
+if(!selectedPhoto){alert("Choose a photo first.");return}
+let name=document.getElementById("outfitName").value.trim()||"My outfit";
+let notes=document.getElementById("outfitNotes").value.trim();
+try{
+await openPhotoDB();
+await savePhotoRecord({id:Date.now(),name,notes,photo:selectedPhoto,date:new Date().toLocaleDateString()});
+selectedPhoto=null;document.getElementById("previewArea").classList.add("hidden");
+document.getElementById("cameraInput").value="";document.getElementById("galleryInput").value="";
+document.getElementById("outfitName").value="";document.getElementById("outfitNotes").value="";
+document.getElementById("scannerStatus").textContent="Outfit saved on this device.";
+await renderOutfits();
+}catch(e){alert("Could not save this photo. Check your browser storage and try a smaller image.");}
+}
+async function renderOutfits(){
+let area=document.getElementById("savedOutfits");
+try{
+await openPhotoDB();let items=await getPhotos();
+document.getElementById("outfitCount").textContent=items.length+" SAVED";
+area.innerHTML="";
+if(!items.length){area.innerHTML='<p class="muted">Your saved outfit ideas will appear here.</p>';return}
+items.sort((a,b)=>b.id-a.id);
+items.forEach(item=>{
+let row=document.createElement("div");row.className="saved-outfit";
+let img=document.createElement("img");img.src=URL.createObjectURL(item.photo);img.alt="Saved outfit";
+let info=document.createElement("div");let title=document.createElement("strong");title.textContent=item.name;let notes=document.createElement("small");notes.textContent=(item.notes||"No notes")+" · "+item.date;info.append(title,notes);
+let del=document.createElement("button");del.className="secondary";del.textContent="DELETE";del.onclick=async()=>{if(confirm("Delete this saved outfit?")){await deletePhotoRecord(item.id);renderOutfits()}};
+row.append(img,info,del);area.append(row);
+});
+}catch(e){area.innerHTML='<p class="muted">Photo storage is not available in this browser.</p>'}
 }
 
-function renderQuests() {
-  prepareQuests();
-
-  const list = document.getElementById("questList");
-  const completed = questData.completed.length;
-
-  document.getElementById("questProgressText").textContent =
-    completed + " / " + quests.length + " COMPLETE";
-
-  list.innerHTML = "";
-
-  quests.forEach(quest => {
-    const row = document.createElement("div");
-    row.className = "quest";
-    row.style.padding = "14px 0";
-    row.style.borderBottom = "1px solid #333";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.className = "quest-check";
-    checkbox.checked = questData.completed.includes(quest.id);
-    checkbox.addEventListener("change", () => {
-      toggleQuest(quest.id, checkbox.checked);
-    });
-
-    const info = document.createElement("div");
-    info.className = "quest-info";
-
-    const title = document.createElement("strong");
-    title.textContent = quest.name;
-
-    const description = document.createElement("small");
-    description.textContent = quest.description;
-
-    info.appendChild(title);
-    info.appendChild(description);
-
-    const xp = document.createElement("span");
-    xp.className = "xp-label";
-    xp.textContent = "+" + quest.xp + " XP";
-
-    row.appendChild(checkbox);
-    row.appendChild(info);
-    row.appendChild(xp);
-
-    list.appendChild(row);
-  });
-}
-
-/* ---------------------------------
-   INITIALIZE APP
----------------------------------- */
-
+/* STARTUP */
 renderWorkouts();
 renderWardrobe();
 renderQuests();
 updateDashboard();
+renderOutfits();
 </script>
 </body>
 </html>
