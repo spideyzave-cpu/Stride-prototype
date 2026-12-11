@@ -1,701 +1,453 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>STRIDE 6.3 | Premium Experience</title>
+
 <style>
-:root{--bg:#11100f;--panel:#1b1917;--panel2:#24211e;--orange:#ff8752;--orange2:#ffb17d;--white:#fffaf5;--muted:#b6aaa1;--line:#39332e;--green:#c9e8ad;--shadow:0 18px 50px #0005}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 85% -10%,#60351f55,transparent 38%),var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.1px}
-button,input,textarea{font:inherit}button{cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--orange2);outline-offset:3px}
-.app{max-width:1100px;margin:auto;padding:0 20px 64px}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px;border-bottom:1px solid #ffffff13}
-.logo{font-size:27px;font-weight:1000;letter-spacing:5px}.logo span{color:var(--orange)}.header-tag{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px;background:#1a1816eF;border:1px solid #ffffff16;border-radius:16px;margin:16px 0 22px;position:sticky;top:6px;z-index:10;backdrop-filter:blur(16px);box-shadow:0 8px 30px #0004}
-.tab{border:0;background:transparent;color:#b7aaa0;padding:13px 4px;border-radius:11px;font-size:10px;font-weight:900;letter-spacing:.7px}.tab.active{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#24140d;box-shadow:0 5px 18px #ff875244}
-.page{display:none}.page.active{display:block;animation:pageIn .32s ease both}@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.hero{position:relative;overflow:hidden;padding:clamp(23px,5vw,42px);border-radius:25px;background:radial-gradient(circle at 88% 12%,#ff985333,transparent 31%),linear-gradient(135deg,#30251f,#211d1a 55%,#171513);border:1px solid #ffffff1c;margin:20px 0;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-80px;bottom:-115px;border:1px solid #ffad7c30;box-shadow:0 0 0 22px #ffad7c09,0 0 0 46px #ffad7c06;pointer-events:none}
-.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--orange2);font-weight:950;text-transform:uppercase}.hero h1{font-size:clamp(38px,8vw,68px);line-height:.98;letter-spacing:-3px;margin:17px 0;font-weight:1000}.hero h1 span{color:var(--orange2)}.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.7;max-width:680px}
-.primary{border:0;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#24140d;padding:14px 20px;border-radius:11px;font-weight:950;box-shadow:0 7px 20px #ff87522b}.primary:hover{box-shadow:0 9px 26px #ff875255;transform:translateY(-1px)}.secondary{border:1px solid #ffffff24;background:#2a2622;color:var(--white);padding:12px 15px;border-radius:10px;font-weight:850}.secondary:hover{border-color:#ffab7a88;background:#342a24}
-.section-title{display:flex;justify-content:space-between;align-items:end;margin:30px 0 15px;gap:10px}.section-title h2{font-size:22px;margin:0;letter-spacing:-.5px}.section-title span{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:850;text-align:right}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.stat,.panel{background:linear-gradient(145deg,#211e1b,#191715);border:1px solid #ffffff16;border-radius:17px;padding:18px;box-shadow:0 10px 30px #0002}.stat strong{font-size:28px;display:block;margin-bottom:5px}.stat small{font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:900}.orange{color:var(--orange2)}
-.progress{height:9px;background:#403a35;border-radius:20px;overflow:hidden;margin:13px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));width:0%;transition:width .5s ease;border-radius:20px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.workout-card{background:linear-gradient(145deg,#29231f,#1b1917);border:1px solid #ffffff18;border-radius:18px;padding:19px;display:flex;flex-direction:column;min-height:185px;transition:transform .2s,border-color .2s,box-shadow .2s}.workout-card:hover{transform:translateY(-3px);border-color:#ff9b6a66;box-shadow:var(--shadow)}.workout-card h3{font-size:19px;margin:13px 0 8px}.workout-card p{font-size:12px;line-height:1.6;color:var(--muted)}.workout-card button{margin-top:auto;background:#302923;color:#fff5ed;border:1px solid #ffffff20;border-radius:10px;padding:12px;font-weight:900}.workout-card button:hover{background:var(--orange);color:#24140d}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.filter{border:1px solid #ffffff22;background:#25211e;color:#c5b8ae;border-radius:30px;padding:9px 14px;font-size:10px;font-weight:900}.filter.active{background:var(--orange);color:#24140d;border-color:var(--orange)}
-.session{background:linear-gradient(145deg,#211e1b,#171513);border:1px solid #ffffff24;border-radius:19px;padding:20px;margin:15px 0;box-shadow:var(--shadow)}.exercise{background:#141210;border:1px solid #ffffff16;border-radius:14px;padding:18px;margin:17px 0}.exercise h3{font-size:22px;margin:10px 0}.exercise p{font-size:13px;color:var(--muted);line-height:1.7}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.timer{font-size:43px;text-align:center;color:var(--orange2);font-weight:950;margin:15px}
-.hidden{display:none!important}.wardrobe-item,.history-item,.achievement,.saved-outfit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff14}.wardrobe-item:last-child,.history-item:last-child,.achievement:last-child{border:0}.wardrobe-input{display:flex;gap:8px;margin-top:13px}input[type=text],textarea{min-width:0;width:100%;background:#141210;border:1px solid #ffffff24;border-radius:10px;padding:13px;color:var(--white);outline:none}input[type=text]::placeholder,textarea::placeholder{color:#81766e}textarea{resize:vertical}
-.quest{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff14}.quest input{width:22px;height:22px;accent-color:var(--orange)}.quest-info{flex:1}.quest-info strong{display:block;font-size:13px}.quest-info small{font-size:11px;color:var(--muted)}.xp{font-size:11px;color:var(--orange2);font-weight:900}.badge-icon{width:43px;height:43px;border-radius:13px;background:#3b2b21;display:grid;place-items:center;font-size:21px;flex-shrink:0}.locked{opacity:.38;filter:grayscale(1)}
-.profile-top{text-align:center;padding:27px}.avatar{width:82px;height:82px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#5b3826,#2a201a);border:2px solid var(--orange2);font-size:32px;box-shadow:0 0 28px #ff875222}.photo-preview{width:100%;max-height:440px;object-fit:contain;background:#0c0b0a;border-radius:13px;margin-top:15px}.photo-tools{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.photo-tools label{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#24140d;padding:13px 16px;border-radius:10px;font-weight:950;cursor:pointer}.photo-tools input{display:none}.saved-outfit img{width:65px;height:65px;object-fit:cover;border-radius:10px}.saved-outfit div{flex:1;min-width:0}.saved-outfit strong{display:block;font-size:13px}.saved-outfit small{color:var(--muted)}
-.scan-result{margin-top:16px;background:#141210;border:1px solid #8a573c66;border-radius:15px;padding:18px}.scan-score{font-size:58px;line-height:1;font-weight:950;color:var(--orange2);letter-spacing:-3px}.scan-score small{font-size:17px;color:#b6aaa1;letter-spacing:0}.scan-result h3{margin:18px 0 8px}.scan-result ul{padding-left:20px;color:#e0d6cf;font-size:13px;line-height:1.7}.scan-result p{color:#b6aaa1;font-size:13px;line-height:1.65}.scan-chip{display:inline-block;background:#38271e;color:#ffc19b;border:1px solid #805238;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:1px;margin:5px 5px 0 0}.scan-loading{display:flex;align-items:center;gap:10px;color:var(--orange2);font-size:13px;font-weight:800;padding:15px 0}.scan-loading:before{content:"";width:16px;height:16px;border:2px solid #55301f;border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-footer{text-align:center;color:#897d74;font-size:9px;letter-spacing:2px;padding:35px 0}
-@media(max-width:620px){.app{padding-left:13px;padding-right:13px}.grid{grid-template-columns:1fr}.tab{font-size:9px;padding:12px 2px;letter-spacing:0}.tabs{gap:3px}.hero{padding:23px}.hero h1{letter-spacing:-2px}.stat{padding:13px}.stat strong{font-size:24px}.section-title h2{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-/* STRIDE 6.1 — FRIENDLIER, CLEARER EXPERIENCE */
-:root{--bg:#100f0e;--panel:#1d1a18;--panel2:#28231f;--orange:#ff925f;--orange2:#ffc09a;--muted:#c1b5ac;--line:#453a33;--shadow:0 16px 42px #0006}
-body{background:radial-gradient(ellipse at 90% 0%,#874a2c44,transparent 34%),radial-gradient(ellipse at 0% 65%,#34241c30,transparent 35%),var(--bg);line-height:1.55}
-.app{max-width:1080px;padding-bottom:80px}
-header{padding:25px 4px 20px}.logo{font-size:30px;letter-spacing:5px}.header-tag{padding:8px 12px;border:1px solid #ffffff20;border-radius:30px;background:#ffffff08}
-.tabs{padding:7px;margin:17px 0 25px;border-radius:18px;background:#201c19ed;border-color:#ffffff20}
-.tab{min-height:44px;font-size:11px;letter-spacing:.8px;color:#d0c4bb}.tab.active{background:linear-gradient(135deg,#ffd0b1,#ff925f);box-shadow:0 5px 22px #ff925f35}
-.hero{padding:clamp(25px,5vw,48px);border-radius:27px;background:radial-gradient(circle at 92% 12%,#ffad783d,transparent 33%),linear-gradient(135deg,#392a22,#241f1b 60%,#191614);border-color:#ffcfad25;box-shadow:0 20px 55px #0005}
-.hero h1{line-height:1.02}.hero p,.muted{font-size:14px;line-height:1.75;color:#c5b9b0}
-.primary,.secondary,.workout-card button,.filter{min-height:44px}.primary{border-radius:13px;background:linear-gradient(135deg,#ffd0ae,#ff925f);box-shadow:0 8px 24px #ff925f30}.secondary{border-radius:12px;background:#302923;border-color:#ffffff2b}
-.section-title{margin:32px 0 16px}.section-title h2{font-size:23px}.section-title span{font-size:10px;letter-spacing:1.1px}
-.stat,.panel,.workout-card,.session{border-radius:19px;border-color:#ffffff1e;box-shadow:0 12px 32px #0003}.stat{padding:20px}.stat small{font-size:10px}.panel{padding:21px}.workout-card{padding:22px;min-height:205px}.workout-card p{font-size:13px;line-height:1.7}.workout-card button{border-radius:12px}
-input[type=text],textarea{font-size:16px;min-height:48px;border-radius:12px;background:#12100f;border-color:#ffffff2c;padding:14px}textarea{min-height:96px}
-.wardrobe-input{align-items:stretch}.wardrobe-input .primary{flex-shrink:0}
-.filters{gap:9px}.filter{font-size:11px;padding:10px 16px}.filter.active{box-shadow:0 4px 15px #ff925f30}
-.quest{padding:17px 2px}.quest input{width:24px;height:24px}.quest-info strong{font-size:14px}.quest-info small{font-size:12px;line-height:1.5}
-.photo-tools label{min-height:46px;border-radius:12px}.photo-preview{max-height:520px;border:1px solid #ffffff1c}.scan-result{border-radius:18px;padding:22px}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd0ae;outline-offset:3px}
-button:disabled{opacity:.6;cursor:wait}
-@media(max-width:620px){
- .app{padding-left:15px;padding-right:15px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
- header{padding:18px 2px 15px}.logo{font-size:25px}.header-tag{font-size:9px;letter-spacing:1px;padding:7px 9px}
- .tabs{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;z-index:30;margin:0;padding:6px;gap:3px;border-radius:17px;background:#211d1bf2;box-shadow:0 10px 35px #000a;border:1px solid #ffffff25;backdrop-filter:blur(18px)}
- .tab{font-size:9px;letter-spacing:0;padding:12px 2px;min-height:46px;border-radius:12px;font-weight:900}
- .hero{margin:14px 0;padding:25px 21px;border-radius:22px}.hero h1{font-size:clamp(37px,10vw,53px);letter-spacing:-2px}.hero p,.muted{font-size:13px}
- .section-title{align-items:center;margin:26px 0 13px}.section-title h2{font-size:20px}.section-title span{font-size:9px}
- .stats{gap:8px}.stat{padding:14px 10px;border-radius:15px}.stat strong{font-size:25px}.stat small{font-size:8px;letter-spacing:1px}
- .panel{padding:17px;border-radius:16px}.grid{grid-template-columns:1fr;gap:10px}.workout-card{min-height:unset;padding:18px}.workout-card h3{margin:9px 0 5px}
- .wardrobe-input{flex-direction:column}.wardrobe-input .primary{width:100%}
- .photo-tools{display:grid;grid-template-columns:1fr 1fr}.photo-tools label{font-size:11px;padding:12px 8px;text-align:center}
- .saved-outfit{align-items:flex-start;flex-wrap:wrap}.saved-outfit div{min-width:calc(100% - 90px)}
-}
-
-
-/* STRIDE 6.3 — PREMIUM EXPERIENCE DESIGN SYSTEM */
+/* STRIDE PERSONALIZATION */
 :root{
- --bg:#0b0b0c;--panel:#171719;--panel2:#202024;--orange:#ff8957;--orange2:#ffc09a;
- --white:#fffaf6;--muted:#c2b8b1;--line:#393438;--green:#c9e8ad;
- --shadow:0 22px 60px #0009;
+ --personal-accent:#ff925f;
+ --personal-glow:#ffc09a;
 }
-html{scroll-padding-top:90px}
-body{
- background:
-  radial-gradient(ellipse at 88% 2%,#ff89571c,transparent 30%),
-  radial-gradient(ellipse at 5% 45%,#a34d2912,transparent 34%),
-  linear-gradient(180deg,#0b0b0c 0%,#111012 55%,#0b0b0c 100%);
- color:var(--white);font-feature-settings:"ss01" on;
+body.theme-ocean{
+ --orange:#66baff;
+ --orange2:#a6dcff;
+ --personal-accent:#66baff;
+ --personal-glow:#a6dcff;
 }
-.app{max-width:1160px;padding-left:clamp(15px,3vw,30px);padding-right:clamp(15px,3vw,30px)}
-header{border-bottom:1px solid #ffffff17;padding:25px 4px 21px}
-.logo{font-size:clamp(26px,4vw,34px);letter-spacing:6px;text-shadow:0 0 28px #ff89572a}
-.logo span{color:var(--orange2)}
-.header-tag{font-size:9px;letter-spacing:1.8px;color:#e2c7b8;background:linear-gradient(135deg,#ffffff0c,#ff89570b);border:1px solid #ffbd982b;border-radius:999px;padding:9px 13px}
-.tabs{border:1px solid #ffffff1d;background:#171619eF;box-shadow:0 15px 42px #0008;backdrop-filter:blur(22px);border-radius:19px;padding:7px}
-.tab{font-size:10px;letter-spacing:1.1px;color:#c8bdb7;border-radius:13px;min-height:46px}
-.tab.active{background:linear-gradient(135deg,#ffd5ba 0%,#ff9a68 52%,#f47743 100%);color:#24140d;box-shadow:0 7px 24px #ff895744,inset 0 1px #fff8}
-.page.active{animation:premiumEnter .38s cubic-bezier(.2,.75,.25,1) both}
-@keyframes premiumEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.hero{isolation:isolate;border:1px solid #ffbc9630;border-radius:30px;background:radial-gradient(circle at 84% 14%,#ff9a6840,transparent 27%),radial-gradient(circle at 10% 100%,#ff89571b,transparent 36%),linear-gradient(125deg,#38271f 0%,#211b19 47%,#151416 100%);box-shadow:0 26px 75px #0008,inset 0 1px #ffffff13}
-.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff05 50%,transparent 65%);pointer-events:none}
-.hero:after{width:230px;height:230px;right:-100px;bottom:-135px;border-color:#ffc09a35;box-shadow:0 0 0 28px #ffad7c0b,0 0 0 58px #ffad7c08,0 0 65px #ff87521b}
-.hero h1{letter-spacing:-3.5px;text-wrap:balance;text-shadow:0 8px 35px #0005}
-.hero h1 span{background:linear-gradient(90deg,#ffe0ca,#ff9d6e 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:590px;color:#d6c9c0}
-.eyebrow{letter-spacing:2.2px;color:#ffc09a}
-.primary{background:linear-gradient(135deg,#ffd7bf,#ff9b6a 58%,#f47b49);color:#24130d;border-radius:14px;box-shadow:0 9px 28px #ff895738,inset 0 1px #fff9;font-weight:950;letter-spacing:.3px}
-.primary:hover{transform:translateY(-2px);box-shadow:0 13px 34px #ff89575a,inset 0 1px #fff9}
-.secondary{border-radius:13px;background:linear-gradient(145deg,#2c2728,#201e20);border-color:#ffffff26}
-.secondary:hover{border-color:#ffbd9877;background:#342a27}
-.section-title{margin:34px 0 16px;align-items:center}
-.section-title h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.8px;font-weight:900}
-.section-title span{color:#bcaea5;letter-spacing:1.4px}
-.stat,.panel,.workout-card,.session{background:linear-gradient(145deg,#1c1a1d 0%,#151416 100%);border:1px solid #ffffff19;box-shadow:0 16px 38px #0005,inset 0 1px #ffffff08}
-.stat{position:relative;overflow:hidden;border-radius:19px}
-.stat:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#ff9a68aa,transparent);opacity:.65}
-.stat strong{font-size:clamp(25px,4vw,34px);letter-spacing:-1.2px}
-.stat small{letter-spacing:1.6px;color:#bfb2aa}
-.panel{border-radius:21px}
-.progress{height:10px;background:#393237;border:1px solid #ffffff0c}
-.progress div{background:linear-gradient(90deg,#f47743,#ffc09a);box-shadow:0 0 18px #ff895766}
-.grid{gap:15px}
-.workout-card{position:relative;overflow:hidden;border-radius:21px;background:radial-gradient(circle at 100% 0%,#ff895715,transparent 42%),linear-gradient(145deg,#242023,#171518);padding:23px}
-.workout-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#ffc09a,#f47743);opacity:.8}
-.workout-card:hover{transform:translateY(-4px);border-color:#ffad7b66;box-shadow:0 22px 48px #0008,0 0 25px #ff895710}
-.workout-card h3{font-size:21px;letter-spacing:-.5px}
-.workout-card button{border-radius:13px;background:#30282a;border-color:#ffffff1c;min-height:46px}
-.workout-card button:hover{background:linear-gradient(135deg,#ffd0b1,#ff925f);color:#24140d}
-.filter{border-radius:999px;background:#211e20;border-color:#ffffff20;color:#d3c6be;padding:10px 16px}
-.filter.active{background:linear-gradient(135deg,#ffd0b1,#ff925f);color:#24140d;box-shadow:0 5px 17px #ff89572b}
-input[type=text],textarea,select{background:#111012!important;border:1px solid #ffffff24!important;color:var(--white)!important;border-radius:13px!important}
-input[type=text]:focus,textarea:focus,select:focus{border-color:#ffad7b!important;box-shadow:0 0 0 3px #ff89571c}
-input::placeholder,textarea::placeholder{color:#92857e!important}
-.photo-tools label{background:linear-gradient(135deg,#ffd0b1,#ff925f);border-radius:13px;box-shadow:0 7px 20px #ff89572b}
-.saved-outfit,.history-item,.achievement,.quest{border-color:#ffffff14}
-.badge-icon{background:linear-gradient(145deg,#533321,#2c211e);border:1px solid #ffbd982a;box-shadow:inset 0 1px #ffffff12}
-.avatar{background:radial-gradient(circle at 35% 25%,#805037,#30201b 70%);border-color:#ffc09a;box-shadow:0 0 0 7px #ff895710,0 0 36px #ff895733}
-.scan-result{background:linear-gradient(145deg,#1d1919,#131214);border-color:#ffad7b55;box-shadow:0 16px 40px #0005}
-.scan-score{background:linear-gradient(90deg,#ffe0ca,#ff925f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.scan-chip{background:#38251f;color:#ffd0b1;border-color:#9b6245}
-footer{color:#a99a91;letter-spacing:2.5px}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffd0b1;outline-offset:3px}
-@media(min-width:800px){.tabs{max-width:760px;margin-left:auto;margin-right:auto}.hero{padding:clamp(38px,6vw,62px)}.hero h1{font-size:clamp(58px,7vw,82px)}.stats{gap:15px}.stat{padding:24px}}
-@media(max-width:620px){
- .app{padding-left:15px;padding-right:15px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
- header{padding:18px 2px 16px}.logo{font-size:25px;letter-spacing:5px}.header-tag{font-size:8px;letter-spacing:1px;padding:8px 10px}
- .tabs{left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:19px;padding:6px;background:#191719f5;border-color:#ffffff28;box-shadow:0 14px 42px #000b}
- .tab{min-height:48px;font-size:9px;letter-spacing:.2px}
- .hero{margin:15px 0 20px;padding:27px 22px;border-radius:24px}.hero h1{font-size:clamp(38px,10vw,54px);letter-spacing:-2.2px}.hero p{font-size:13px}
- .section-title{margin:27px 0 13px}.stats{gap:8px}.stat{padding:15px 10px;border-radius:16px}.stat strong{font-size:25px}.stat small{font-size:8px;letter-spacing:1px}
- .panel{padding:17px;border-radius:18px}.grid{gap:11px}.workout-card{padding:19px;border-radius:18px}
+body.theme-forest{
+ --orange:#79d6a0;
+ --orange2:#b4edc6;
+ --personal-accent:#79d6a0;
+ --personal-glow:#b4edc6;
 }
-@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
-
+body.theme-purple{
+ --orange:#bd9aff;
+ --orange2:#dfcaff;
+ --personal-accent:#bd9aff;
+ --personal-glow:#dfcaff;
+}
+body.theme-sunset{
+ --orange:#ff925f;
+ --orange2:#ffc09a;
+ --personal-accent:#ff925f;
+ --personal-glow:#ffc09a;
+}
+body.large-text{
+ font-size:18px;
+}
+body.compact-mode .panel,
+body.compact-mode .stat,
+body.compact-mode .workout-card{
+ padding:11px;
+}
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+.personalization-panel{
+ margin-top:18px;
+ padding:20px;
+ border:1px solid #ffffff20;
+ border-radius:18px;
+ background:linear-gradient(145deg,#29231f,#191715);
+}
+.personalization-panel h3{
+ margin:0 0 8px;
+}
+.personalization-section{
+ padding:17px 0;
+ border-bottom:1px solid #ffffff18;
+}
+.personalization-section:last-child{
+ border-bottom:0;
+}
+.personalization-label{
+ display:block;
+ color:var(--orange2);
+ font-size:10px;
+ font-weight:950;
+ letter-spacing:1.5px;
+ margin-bottom:9px;
+}
+.personalization-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+}
+.personal-choice{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:12px;
+ background:#171513;
+ border:1px solid #ffffff22;
+ border-radius:12px;
+ color:#fffaf5;
+ font-size:12px;
+}
+.personal-choice:has(input:checked){
+ border-color:var(--orange);
+ background:#38271f;
+}
+.personal-choice input{
+ accent-color:var(--orange);
+}
+.avatar-choice{
+ font-size:23px;
+ text-align:center;
+ padding:12px;
+ border:1px solid #ffffff25;
+ border-radius:12px;
+ background:#171513;
+ color:white;
+}
+.avatar-choice.active{
+ border:2px solid var(--orange);
+ background:#38271f;
+}
+.personal-save-message{
+ color:#b4edc6;
+ font-size:12px;
+ min-height:20px;
+ margin-top:10px;
+}
+@media(max-width:450px){
+ .personalization-grid{grid-template-columns:1fr 1fr}
+}
 </style>
-</head>
-<body>
-<div class="app">
-<header><div class="logo">STRI<span>DE</span></div><div class="header-tag">PREMIUM EXPERIENCE · 6.3</div></header>
-
-<nav class="tabs">
-<button class="tab active" data-page="home">HOME</button>
-<button class="tab" data-page="fitness">FITNESS</button>
-<button class="tab" data-page="style">STYLE</button>
-<button class="tab" data-page="scanner">SCANNER</button>
-<button class="tab" data-page="more">PROFILE +</button>
-</nav>
-
-<!-- HOME -->
-<section class="page active" id="home">
-<div class="hero">
-<div class="eyebrow">WELCOME TO YOUR NEXT CHAPTER</div>
-<h1>YOUR JOURNEY.<br><span>YOUR PACE.</span></h1>
-<p>Build your fitness, explore your style, and celebrate every bit of progress. There is no perfect starting point—just your next step.</p>
-<button class="primary" onclick="showPage('fitness')">START TRAINING →</button>
-</div>
-<div class="section-title"><h2>Your progress</h2><span>PLAYER OVERVIEW</span></div>
-<div class="stats">
-<div class="stat"><strong class="orange" id="levelStat">1</strong><small>LEVEL</small></div>
-<div class="stat"><strong id="xpStat">0</strong><small>TOTAL XP</small></div>
-<div class="stat"><strong id="workoutStat">0</strong><small>WORKOUTS</small></div>
-</div>
-<div class="panel" style="margin-top:12px">
-<div class="section-title" style="margin:0"><h3>Level progression</h3><span id="levelText">0 / 100 XP</span></div>
-<div class="progress"><div id="levelBar"></div></div>
-<p class="muted">Every completed session and daily quest adds experience.</p>
-</div>
-<div class="section-title"><h2>Latest activity</h2><span>RECENT HISTORY</span></div>
-<div class="panel" id="homeHistory"></div>
-<div class="grid">
-<div class="workout-card"><div class="eyebrow">TRAINING</div><h3>Fitness</h3><p>Explore workouts and track your sessions.</p><button onclick="showPage('fitness')">OPEN FITNESS →</button></div>
-<div class="workout-card"><div class="eyebrow">PERSONAL STYLE</div><h3>Fit Scanner</h3><p>Save outfit inspiration and ideas.</p><button onclick="showPage('scanner')">OPEN SCANNER →</button></div>
-</div>
-</section>
-
-<!-- FITNESS -->
-<section class="page" id="fitness">
-<div class="section-title"><h2>Training center</h2><span>TRAINING MADE SIMPLE</span></div>
-<div class="panel"><div class="eyebrow">TRAIN WITH PURPOSE</div><h2>Pick a workout for today.</h2><p class="muted">Choose Home, Gym, or Recovery, then pick a workout. Go at a pace that feels comfortable and focus on good form.</p></div>
-<div class="filters" id="equipmentFilters">
-<button class="filter active" data-value="all">ALL</button>
-<button class="filter" data-value="home">HOME</button>
-<button class="filter" data-value="gym">GYM</button>
-<button class="filter" data-value="recovery">RECOVERY</button>
-</div>
-<div class="filters" id="typeFilters">
-<button class="filter active" data-value="all">ALL TYPES</button>
-<button class="filter" data-value="strength">STRENGTH</button>
-<button class="filter" data-value="cardio">CONDITIONING</button>
-<button class="filter" data-value="mobility">MOBILITY</button>
-</div>
-<div class="grid" id="workoutGrid"></div>
-<div id="sessionArea" class="hidden"></div>
-<div class="panel" style="margin-top:18px"><h3>Training reminders</h3><p class="muted">Warm up first. Use manageable resistance and controlled technique. Stop if something hurts. Ask a qualified coach for help with unfamiliar gym equipment.</p></div>
-</section>
-
-<!-- STYLE -->
-<section class="page" id="style">
-<div class="hero"><div class="eyebrow">YOUR PERSONAL STYLE</div><h1>MAKE YOUR<br><span>FIT.</span></h1><p>Build your digital wardrobe and organize your outfit ideas.</p></div>
-<div class="panel"><h3>Add your first wardrobe item</h3><p class="muted">Save a clothing item to your collection.</p><div class="wardrobe-input"><input id="wardrobeInput" type="text" maxlength="60" placeholder="Try: Black hoodie"><button class="primary" onclick="addWardrobe()">ADD +</button></div></div>
-<div class="section-title"><h2>Your wardrobe</h2><span id="wardrobeCount">0 ITEMS</span></div>
-<div class="panel" id="wardrobeList"></div>
-
- <div class="section-title"><h2>Digital wardrobe</h2><span>YOUR CLOTHING COLLECTION</span></div>
- <div class="panel">
-  <h3>Add a clothing piece</h3>
-  <p class="muted">Add a photo and choose its category. Your wardrobe is saved on this device.</p>
-  <input id="clothingName" type="text" maxlength="60" placeholder="Item name · e.g. Cream hoodie">
-  <select id="clothingCategory" style="width:100%;margin-top:9px;background:#141210;color:var(--white);border:1px solid #ffffff2c;border-radius:12px;padding:14px;min-height:48px;font:inherit">
-   <option value="tops">Tops</option><option value="bottoms">Bottoms</option><option value="shoes">Shoes</option><option value="outerwear">Outerwear</option><option value="accessories">Accessories</option>
-  </select>
-  <div class="photo-tools"><label for="clothingPhoto">CHOOSE ITEM PHOTO</label><input id="clothingPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
-  <button class="primary" id="addClothingButton" onclick="addClothingItem()" style="width:100%">ADD TO WARDROBE +</button>
-  <p id="clothingStatus" class="muted" aria-live="polite">You can start with a few favorite pieces.</p>
- </div>
- <div class="section-title"><h2>My clothing pieces</h2><span id="clothingCount">0 ITEMS</span></div>
- <div class="grid" id="clothingGrid"></div>
- <div class="section-title"><h2>Outfit builder</h2><span>MAKE A COMBINATION</span></div>
- <div class="panel">
-  <p class="muted">Tap pieces in your wardrobe to add or remove them from your outfit. Try combinations that feel like you.</p>
-  <input id="lookName" type="text" maxlength="60" placeholder="Name your outfit · e.g. Weekend layers">
-  <div id="selectedClothing" class="muted" style="margin:12px 0">No pieces selected yet.</div>
-  <button class="primary" onclick="saveBuiltLook()" style="width:100%">SAVE THIS OUTFIT ★</button>
- </div>
- <div class="section-title"><h2>Saved combinations</h2><span id="savedLookCount">0 SAVED</span></div>
- <div class="panel" id="savedLooks"><p class="muted">Your outfit combinations will appear here.</p></div>
-
-</section>
-
-<!-- FIT SCANNER -->
-<section class="page" id="scanner">
- <div class="section-title"><h2>Fit Scanner</h2><span>STYLE ANALYSIS</span></div>
- <div class="hero"><div class="eyebrow">YOUR STYLE. YOUR VISION.</div><h1>SCAN YOUR<br><span>FIT.</span></h1><p>Explore your outfit, note what you love, and get thoughtful styling ideas to try.</p></div>
- <div class="panel">
- <h3>Step 1 · Add an outfit photo</h3>
- <p class="muted">Take a new photo or choose one from your library. A clear, well-lit photo makes outfit details easier to review.</p>
- <div class="photo-tools">
- <label for="cameraInput">TAKE PHOTO</label>
- <input id="cameraInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
- <label for="galleryInput" style="background:#333;color:white">PHOTO LIBRARY</label>
- <input id="galleryInput" type="file" accept="image/jpeg,image/png,image/webp">
- </div>
- <div id="previewArea" class="hidden">
- <img id="photoPreview" class="photo-preview" alt="Outfit preview">
- <input id="outfitName" type="text" maxlength="60" placeholder="Name this outfit" style="margin-top:13px">
- <textarea id="outfitNotes" rows="3" maxlength="300" placeholder="Describe the clothes you can see: colors, top, pants, shoes, layers, and accessories." style="margin-top:9px;resize:vertical"></textarea>
- <button class="primary" id="scanButton" style="margin-top:12px;width:100%" onclick="scanOutfit()">SCAN MY OUTFIT →</button>
- <button class="secondary" style="margin-top:9px;width:100%" onclick="saveOutfit()">SAVE TO MY OUTFITS</button>
- </div>
- <div id="scanStatus" class="muted" aria-live="polite" style="margin-top:12px">Your photo is previewed here. Choose a photo to get started.</div>
- <div id="scanResult" class="hidden" aria-live="polite"></div>
- </div>
- <div class="section-title"><h2>Saved outfits</h2><span id="outfitCount">0 SAVED</span></div>
- <div class="panel" id="savedOutfits"><p class="muted">Your saved outfit ideas will appear here.</p></div>
- <p class="muted">This version creates a styling estimate from the clothing description you write. It does not automatically recognize the photo or use AI vision. Feedback is about clothing and styling—not your body or appearance.</p>
- </section>
-
- <!-- MORE: PROFILE, HISTORY, ACHIEVEMENTS, QUESTS -->
-<section class="page" id="more">
-<div class="section-title"><h2>Your player profile</h2><span>STRIDE ID</span></div>
-<div class="panel profile-top">
-<div class="avatar">S</div>
-<div class="eyebrow">STRIDE PLAYER</div>
-<h2 id="profileName">STRIDE ATHLETE</h2>
-<input id="nameInput" type="text" maxlength="24" placeholder="What should we call you?">
-<button class="primary" style="margin-top:10px" onclick="saveName()">SAVE NAME</button>
-</div>
-<div class="stats">
-<div class="stat"><strong id="profileLevel">1</strong><small>LEVEL</small></div>
-<div class="stat"><strong id="profileXP">0</strong><small>XP EARNED</small></div>
-<div class="stat"><strong id="profileWorkouts">0</strong><small>SESSIONS</small></div>
-</div>
-<div class="section-title"><h2>Achievements</h2><span>UNLOCK YOUR MILESTONES</span></div>
-<div class="panel" id="achievementList"></div>
-<div class="section-title"><h2>Workout history</h2><span>YOUR JOURNEY</span></div>
-<div class="panel" id="historyList"></div>
-<div class="section-title"><h2>Daily quests</h2><span id="questProgress">0 / 4 COMPLETE</span></div>
-<div class="panel" id="questList"></div>
-</section>
-<footer>STRIDE 6.2 · YOUR JOURNEY. YOUR PACE. YOUR PROGRESS.</footer>
-</div>
 
 <script>
-/* DATA */
-const workouts=[
-{id:"home-full-a",name:"Athletic Full Body A",equipment:"home",type:"strength",description:"Balanced full-body strength and movement.",warmup:"5 minutes of easy movement, arm circles, hip hinges and gentle squats.",exercises:[["Tempo Squat","3 sets × 10 reps","Lower with control, pause briefly, then stand smoothly.",60],["Push-Up","3 sets × 8–12 reps","Keep your body aligned. Use an incline variation if needed.",60],["Reverse Lunge","3 sets × 8 each side","Step back carefully and keep your balance.",60],["Single-Leg Glute Bridge","2 sets × 10 each side","Keep your hips level and move with control.",45],["Plank Shoulder Tap","2 sets × 10 each side","Keep your hips steady.",45]],cooldown:"Walk gently and stretch comfortably."},
-{id:"home-full-b",name:"Athletic Full Body B",equipment:"home",type:"strength",description:"A second full-body workout with different movement patterns.",warmup:"5 minutes of easy movement and mobility.",exercises:[["Step-Up","3 sets × 10 each side","Use a stable low step and move without rushing.",60],["Incline Push-Up","3 sets × 10–12 reps","Keep your body aligned.",60],["Hip Hinge","3 sets × 12 reps","Push your hips back while keeping your back neutral.",60],["Supported Split Squat","2 sets × 8 each side","Hold stable support if needed.",60],["Dead Bug","2 sets × 10 each side","Keep your trunk steady.",45]],cooldown:"Easy walking and relaxed mobility."},
-{id:"home-lower",name:"Lower Body Athletic",equipment:"home",type:"strength",description:"Lower-body coordination, control and strength.",warmup:"5 minutes of walking and gentle mobility.",exercises:[["Bodyweight Squat","3 sets × 12 reps","Use a comfortable depth.",60],["Reverse Lunge","3 sets × 8 each side","Keep your movement smooth.",60],["Glute Bridge","3 sets × 12 reps","Pause briefly at the top.",45],["Supported Single-Leg Hinge","2 sets × 8 each side","Use a wall or chair for balance.",45],["Calf Raise","2 sets × 15 reps","Rise smoothly and lower slowly.",45]],cooldown:"Gentle walking and leg mobility."},
-{id:"home-upper",name:"Upper Body Athletic",equipment:"home",type:"strength",description:"Upper-body bodyweight movements and stability.",warmup:"5 minutes of shoulder mobility and easy movement.",exercises:[["Push-Up Variation","3 sets × 8–12 reps","Choose a variation that allows controlled form.",60],["Pike Push-Up Variation","2 sets × 6–8 reps","Use a comfortable range.",60],["Prone Y Raise","2 sets × 10 reps","Lie comfortably and lift your arms gently.",45],["Bear Hold","3 sets × 20 seconds","Keep your back steady and breathe normally.",45],["Plank","2 sets × 20–30 seconds","Maintain a comfortable position.",45]],cooldown:"Relax shoulders and stretch gently."},
-{id:"home-conditioning",name:"Athletic Conditioning",equipment:"home",type:"cardio",description:"Moderate conditioning with adjustable pace.",warmup:"5 minutes of easy walking or marching.",exercises:[["Marching in Place","3 sets × 45 seconds","Move at a controlled pace.",30],["Step Jacks","3 sets × 30 seconds","Step side to side while moving your arms.",30],["Skater Steps","3 sets × 30 seconds","Use small side steps and focus on balance.",45],["Mountain Climbers","2 sets × 20 seconds","Use a slower pace or elevated hands if needed.",45],["Easy Walk","1 set × 2 minutes","Let your breathing settle.",30]],cooldown:"Walk gently until breathing feels comfortable."},
-{id:"home-core",name:"Core & Stability",equipment:"home",type:"strength",description:"Core balance and coordination.",warmup:"5 minutes of gentle movement.",exercises:[["Dead Bug","3 sets × 10 each side","Move slowly and keep your trunk steady.",45],["Bird Dog","3 sets × 8 each side","Reach opposite arm and leg without twisting.",45],["Side Plank","2 sets × 15–25 seconds","Use a bent-knee version if needed.",45],["Glute Bridge","2 sets × 12 reps","Move smoothly.",45],["Bear Hold","2 sets × 20 seconds","Breathe normally.",45]],cooldown:"Gentle back, hip and shoulder mobility."},
-{id:"gym-full-a",name:"Gym Full Body A",equipment:"gym",type:"strength",description:"Balanced machine and free-weight movement patterns.",warmup:"5–8 minutes of easy cardio and practice movements.",exercises:[["Goblet Squat","3 sets × 10 reps","Use manageable resistance and ask a qualified coach to check setup.",75],["Machine Chest Press","3 sets × 10 reps","Adjust with coach guidance.",75],["Seated Cable Row","3 sets × 10 reps","Keep your torso steady.",75],["Dumbbell Romanian Deadlift","2 sets × 10 reps","Practice the hip hinge with light resistance and supervision.",75],["Dead Bug","2 sets × 10 each side","Move slowly and steadily.",45]],cooldown:"Gentle walking and relaxed mobility."},
-{id:"gym-full-b",name:"Gym Full Body B",equipment:"gym",type:"strength",description:"A second balanced gym session.",warmup:"5–8 minutes of easy cardio and mobility.",exercises:[["Leg Press","3 sets × 10 reps","Ask a qualified coach to set up the machine.",75],["Lat Pulldown","3 sets × 10 reps","Use a comfortable grip.",75],["Dumbbell Bench Press","2 sets × 10 reps","Use manageable resistance with supervision.",75],["Seated Leg Curl","2 sets × 12 reps","Adjust with coach guidance.",60],["Plank","2 sets × 20–30 seconds","Keep breathing.",45]],cooldown:"Walk gently and stretch comfortably."},
-{id:"gym-lower",name:"Gym Lower Body",equipment:"gym",type:"strength",description:"Controlled lower-body gym session.",warmup:"5–8 minutes of easy cardio.",exercises:[["Goblet Squat","3 sets × 10 reps","Use manageable resistance and coach guidance.",75],["Leg Press","2 sets × 10 reps","Use a comfortable range and supervised setup.",75],["Seated Leg Curl","2 sets × 12 reps","Move smoothly.",60],["Glute Bridge","2 sets × 12 reps","Keep your hips level.",45],["Calf Raise","2 sets × 12 reps","Use a stable setup.",45]],cooldown:"Gentle walking and leg mobility."},
-{id:"gym-upper",name:"Gym Upper Body",equipment:"gym",type:"strength",description:"Balanced upper-body gym movements.",warmup:"5–8 minutes of easy cardio and shoulder mobility.",exercises:[["Machine Chest Press","3 sets × 10 reps","Use coach-guided setup.",75],["Lat Pulldown","3 sets × 10 reps","Keep your torso steady.",75],["Seated Cable Row","2 sets × 12 reps","Keep your shoulders relaxed.",60],["Dumbbell Shoulder Press","2 sets × 8 reps","Use light resistance and technique guidance.",60],["Cable Face Pull","2 sets × 12 reps","Use a light setting.",45]],cooldown:"Relax your shoulders and stretch comfortably."},
-{id:"gym-conditioning",name:"Gym Conditioning",equipment:"gym",type:"cardio",description:"Steady cardio with gradual warm-up and cool-down.",warmup:"5 minutes of easy walking or cycling.",exercises:[["Treadmill Walk","1 set × 5 minutes","Choose a comfortable pace.",30],["Stationary Bike","1 set × 5 minutes","Keep resistance comfortable.",30],["Elliptical","1 set × 5 minutes","Use a steady pace.",30],["Easy Walk","1 set × 3 minutes","Gradually slow down.",30]],cooldown:"Relaxed walking and comfortable stretching."},
-{id:"mobility",name:"Mobility & Recovery",equipment:"recovery",type:"mobility",description:"Gentle movement, flexibility and recovery.",warmup:"Start with easy walking.",exercises:[["Cat-Cow","2 sets × 8 reps","Move gently through a comfortable range.",20],["Hip Flexor Stretch","2 sets × 20 seconds each side","Keep the stretch gentle.",20],["Thoracic Rotation","2 sets × 8 each side","Rotate comfortably.",20],["Shoulder Circles","2 sets × 10 reps","Use slow, comfortable circles.",20],["Easy Walk","1 set × 3 minutes","Finish with relaxed movement.",20]],cooldown:"Take relaxed breaths and finish comfortably."}
-];
+/* STRIDE PERSONALIZATION SETTINGS */
 
-function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
-let fitness=load("strideFitness",{xp:0,workouts:0,history:[]});
-let questsData=load("strideQuests",{date:"",completed:[]});
-let wardrobe=load("strideWardrobe",[]);
-let player=load("strideProfile",{name:"STRIDE ATHLETE"});
-if(!fitness||typeof fitness!=="object")fitness={xp:0,workouts:0,history:[]};
-if(!Array.isArray(fitness.history))fitness.history=[];
-if(!Number.isFinite(fitness.xp))fitness.xp=0;
-if(!Number.isFinite(fitness.workouts))fitness.workouts=0;
-if(!Array.isArray(wardrobe))wardrobe=[];
-if(!questsData||typeof questsData!=="object")questsData={date:"",completed:[]};
-if(!Array.isArray(questsData.completed))questsData.completed=[];
-if(!player||typeof player!=="object")player={name:"STRIDE ATHLETE"};
+(function(){
 
-function saveFitness(){localStorage.setItem("strideFitness",JSON.stringify(fitness))}
-function saveQuests(){localStorage.setItem("strideQuests",JSON.stringify(questsData))}
-function saveWardrobe(){localStorage.setItem("strideWardrobe",JSON.stringify(wardrobe))}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelector('[data-page="'+id+'"]').classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+ const STORAGE_KEY="stridePersonalization";
 
-/* DASHBOARD */
-function updateDashboard(){
-let level=Math.floor(fitness.xp/100)+1,within=fitness.xp%100;
-document.getElementById("levelStat").textContent=level;
-document.getElementById("xpStat").textContent=fitness.xp;
-document.getElementById("workoutStat").textContent=fitness.workouts;
-document.getElementById("levelText").textContent=within+" / 100 XP";
-document.getElementById("levelBar").style.width=within+"%";
-document.getElementById("profileLevel").textContent=level;
-document.getElementById("profileXP").textContent=fitness.xp;
-document.getElementById("profileWorkouts").textContent=fitness.workouts;
-document.getElementById("profileName").textContent=player.name||"STRIDE ATHLETE";
-document.getElementById("nameInput").value=player.name||"";
-renderHistory();
-renderAchievements();
-}
-function saveName(){let n=document.getElementById("nameInput").value.trim();if(!n)return;player.name=n.toUpperCase();localStorage.setItem("strideProfile",JSON.stringify(player));updateDashboard()}
+ const defaults={
+  theme:"sunset",
+  avatar:"⚡",
+  tagline:"Making progress at my own pace.",
+  activities:["fitness","style"],
+  largeText:false,
+  compact:false,
+  reducedMotion:false
+ };
 
-/* WORKOUT FILTERS */
-let equipment="all",type="all";
-function filters(selector,callback){document.querySelectorAll(selector+" .filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(selector+" .filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");callback(b.dataset.value)}))}
-filters("#equipmentFilters",v=>{equipment=v;renderWorkouts()});
-filters("#typeFilters",v=>{type=v;renderWorkouts()});
-function renderWorkouts(){
-let items=workouts.filter(w=>(equipment==="all"||w.equipment===equipment)&&(type==="all"||w.type===type));
-document.getElementById("workoutGrid").innerHTML=items.map(w=>`<div class="workout-card"><div class="eyebrow">${w.equipment} / ${w.type}</div><h3>${w.name}</h3><p>${w.description}</p><button onclick="startWorkout('${w.id}')">START WORKOUT →</button></div>`).join("")||'<p class="muted">No workouts match those filters.</p>';
-}
+ let settings;
 
-/* WORKOUT SESSION */
-let current=null,steps=[],stepIndex=0,timer=null,seconds=45;
-function startWorkout(id){
-current=workouts.find(w=>w.id===id);if(!current)return;
-steps=[{type:"WARM-UP",name:"Prepare your body",target:"5–8 minutes",instructions:current.warmup},...current.exercises.map(e=>({type:"EXERCISE",name:e[0],target:e[1],instructions:e[2],rest:e[3]})),{type:"COOL-DOWN",name:"Recover and reset",target:"3–5 minutes",instructions:current.cooldown}];
-stepIndex=0;stopTimer();
-document.getElementById("workoutGrid").classList.add("hidden");
-document.getElementById("equipmentFilters").classList.add("hidden");
-document.getElementById("typeFilters").classList.add("hidden");
-document.getElementById("sessionArea").classList.remove("hidden");
-drawStep();document.getElementById("sessionArea").scrollIntoView({behavior:"smooth"});
-}
-function drawStep(){
-let s=steps[stepIndex];
-document.getElementById("sessionArea").innerHTML=`
-<div class="session">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">ACTIVE SESSION</span><button class="secondary" onclick="exitWorkout()">EXIT</button></div>
-<h2>${current.name}</h2><p class="muted">${current.description}</p>
-<div class="progress"><div style="width:${(stepIndex+1)/steps.length*100}%"></div></div>
-<div class="eyebrow">STEP ${stepIndex+1} OF ${steps.length} · ${s.type}</div>
-<div class="exercise"><h3>${s.name}</h3><p>${s.instructions}</p><h3 class="orange">${s.target}</h3></div>
-${s.rest?`<div class="eyebrow" style="text-align:center">REST TIMER</div><div class="timer" id="timerDisplay">${formatTime(s.rest)}</div><div class="actions"><button class="secondary" onclick="startTimer()">START</button><button class="secondary" onclick="stopTimer()">STOP</button><button class="secondary" onclick="resetTimer()">RESET</button></div>`:""}
-<div class="actions" style="margin-top:18px"><button class="secondary" onclick="previousStep()">← BACK</button><button class="primary" onclick="nextStep()">${stepIndex===steps.length-1?"COMPLETE SESSION ✓":"NEXT →"}</button></div>
-</div>`;
-if(s.rest)seconds=s.rest;
-}
-function nextStep(){stopTimer();if(stepIndex<steps.length-1){stepIndex++;drawStep()}else completeWorkout()}
-function previousStep(){stopTimer();if(stepIndex>0){stepIndex--;drawStep()}}
-function exitWorkout(){if(confirm("Exit this session? It will not be counted as completed.")){stopTimer();endWorkout()}}
-function completeWorkout(){
-let name=current.name;
-fitness.xp+=50;fitness.workouts++;
-fitness.history.unshift({name,date:new Date().toLocaleDateString(),timestamp:Date.now()});
-fitness.history=fitness.history.slice(0,100);saveFitness();updateDashboard();
-document.getElementById("sessionArea").innerHTML=`<div class="session" style="text-align:center;padding:35px"><div class="eyebrow">SESSION COMPLETE</div><h2 style="font-size:35px">WORK DONE.</h2><p class="muted">${name}</p><h1 class="orange">+50 XP</h1><p class="muted">Take time to recover and be proud of your effort.</p><button class="primary" onclick="endWorkout()">BACK TO FITNESS →</button></div>`;
-current=null;
-}
-function endWorkout(){stopTimer();document.getElementById("sessionArea").classList.add("hidden");document.getElementById("workoutGrid").classList.remove("hidden");document.getElementById("equipmentFilters").classList.remove("hidden");document.getElementById("typeFilters").classList.remove("hidden");current=null;window.scrollTo({top:0,behavior:"smooth"})}
-function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function startTimer(){if(timer)return;timer=setInterval(()=>{if(seconds>0){seconds--;let el=document.getElementById("timerDisplay");if(el)el.textContent=formatTime(seconds)}else{stopTimer();let el=document.getElementById("timerDisplay");if(el)el.textContent="DONE"}},1000)}
-function stopTimer(){if(timer){clearInterval(timer);timer=null}}
-function resetTimer(){stopTimer();seconds=steps[stepIndex]?.rest||45;let el=document.getElementById("timerDisplay");if(el)el.textContent=formatTime(seconds)}
-
-/* HISTORY */
-function renderHistory(){
-let html=fitness.history.length?fitness.history.map(h=>`<div class="history-item"><div><strong>${escapeHTML(h.name)}</strong><div class="muted">${escapeHTML(h.date||"Completed")}</div></div><span class="xp">+50 XP</span></div>`).join(""):'<p class="muted">No completed workouts yet. Your sessions will appear here.</p>';
-document.getElementById("historyList").innerHTML=html;
-document.getElementById("homeHistory").innerHTML=fitness.history.length?fitness.history.slice(0,3).map(h=>`<div class="history-item"><strong>${escapeHTML(h.name)}</strong><span class="muted">${escapeHTML(h.date||"")}</span></div>`).join(""):'<p class="muted">Your first completed workout will show up here.</p>';
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-/* ACHIEVEMENTS */
-const achievements=[
-{id:"first",icon:"🏁",name:"First Steps",desc:"Complete your first workout.",test:()=>fitness.workouts>=1},
-{id:"five",icon:"🔥",name:"Getting Consistent",desc:"Complete 5 workouts.",test:()=>fitness.workouts>=5},
-{id:"ten",icon:"⚡",name:"Momentum",desc:"Complete 10 workouts.",test:()=>fitness.workouts>=10},
-{id:"level5",icon:"⭐",name:"Rising Level",desc:"Reach level 5.",test:()=>fitness.xp>=400},
-{id:"level10",icon:"🏆",name:"Stride Elite",desc:"Reach level 10.",test:()=>fitness.xp>=900},
-{id:"quests",icon:"🎯",name:"Quest Starter",desc:"Complete all four daily quests in one day.",test:()=>questsData.completed.length===4}
-];
-function renderAchievements(){
-document.getElementById("achievementList").innerHTML=achievements.map(a=>`<div class="achievement ${a.test()?"":"locked"}"><div class="badge-icon">${a.icon}</div><div style="flex:1"><strong>${a.name}</strong><div class="muted">${a.desc}</div></div><span class="xp">${a.test()?"UNLOCKED":"LOCKED"}</span></div>`).join("");
-}
-
-/* WARDROBE */
-function addWardrobe(){let input=document.getElementById("wardrobeInput"),name=input.value.trim();if(!name)return;wardrobe.push({id:Date.now(),name});saveWardrobe();input.value="";renderWardrobe()}
-function renderWardrobe(){
-document.getElementById("wardrobeCount").textContent=wardrobe.length+" ITEMS";
-let list=document.getElementById("wardrobeList");list.innerHTML="";
-if(!wardrobe.length){list.innerHTML='<p class="muted">Your wardrobe is ready for its first item. Add a favorite piece above to start building your collection.</p>';return}
-wardrobe.forEach(item=>{let row=document.createElement("div");row.className="wardrobe-item";let label=document.createElement("span");label.textContent=item.name;let del=document.createElement("button");del.textContent="REMOVE";del.className="secondary";del.onclick=()=>{wardrobe=wardrobe.filter(x=>x.id!==item.id);saveWardrobe();renderWardrobe()};row.append(label,del);list.append(row)});
-}
-document.getElementById("wardrobeInput").addEventListener("keydown",e=>{if(e.key==="Enter")addWardrobe()});
-
-
-/* PHOTO WARDROBE + OUTFIT BUILDER */
-let clothingItems=[],selectedClothingIds=[];
-function clothingStore(mode){return db.transaction("clothingItems",mode).objectStore("clothingItems")}
-function looksStore(mode){return db.transaction("savedLooks",mode).objectStore("savedLooks")}
-function getClothingItems(){return new Promise((resolve,reject)=>{let r=clothingStore("readonly").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-function getSavedLooks(){return new Promise((resolve,reject)=>{let r=looksStore("readonly").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-function putClothingItem(item){return new Promise((resolve,reject)=>{let r=clothingStore("readwrite").put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function putSavedLook(item){return new Promise((resolve,reject)=>{let r=looksStore("readwrite").put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function removeClothingItem(id){return new Promise((resolve,reject)=>{let r=clothingStore("readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function removeSavedLook(id){return new Promise((resolve,reject)=>{let r=looksStore("savedLooks","readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-async function addClothingItem(){
- const name=document.getElementById("clothingName").value.trim();
- const file=document.getElementById("clothingPhoto").files[0];
- const status=document.getElementById("clothingStatus");
- const button=document.getElementById("addClothingButton");
- if(!name){status.textContent="Give this clothing piece a name first.";document.getElementById("clothingName").focus();return}
- if(!file){status.textContent="Choose a photo of this clothing piece first.";return}
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="Please use a JPG, PNG, or WEBP image.";return}
- if(file.size>12*1024*1024){status.textContent="Choose an image smaller than 12 MB.";return}
- button.disabled=true;button.textContent="ADDING...";
  try{
-  const photo=await imageToDataURL(file);
-  await openPhotoDB();
-  await putClothingItem({id:Date.now()+Math.floor(Math.random()*1000),name,category:document.getElementById("clothingCategory").value,photo,created:Date.now()});
-  document.getElementById("clothingName").value="";
-  document.getElementById("clothingPhoto").value="";
-  status.textContent="Added to your wardrobe. Tap the piece below to build an outfit.";
-  await renderClothing();
- }catch(e){status.textContent="Could not add that item. Try a different or smaller photo."}
- finally{button.disabled=false;button.textContent="ADD TO WARDROBE +"}
-}
-async function renderClothing(){
- const grid=document.getElementById("clothingGrid");
- try{
-  await openPhotoDB();clothingItems=await getClothingItems();
-  clothingItems.sort((a,b)=>b.created-a.created);
-  document.getElementById("clothingCount").textContent=clothingItems.length+" ITEMS";
-  if(!clothingItems.length){grid.innerHTML='<div class="panel"><p class="muted">Your photo wardrobe is empty. Add a clothing piece above to get started.</p></div>';renderSelectedClothing();return}
-  grid.innerHTML=clothingItems.map(item=>`<div class="workout-card" style="min-height:unset;padding:12px;${selectedClothingIds.includes(item.id)?'border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)':''}">
-   <img src="${item.photo}" alt="${safeText(item.name)}" style="width:100%;height:175px;object-fit:cover;border-radius:12px;background:#111">
-   <div class="eyebrow" style="margin-top:11px">${safeText(item.category)}</div><h3 style="font-size:16px;margin:5px 0 10px">${safeText(item.name)}</h3>
-   <button onclick="toggleClothingItem(${item.id})">${selectedClothingIds.includes(item.id)?"REMOVE FROM OUTFIT ✓":"ADD TO OUTFIT +"}</button>
-   <button class="secondary" style="margin-top:7px" onclick="deleteClothingItem(${item.id})">DELETE ITEM</button>
-  </div>`).join("");
-  renderSelectedClothing();
- }catch(e){grid.innerHTML='<div class="panel"><p class="muted">Your photo wardrobe could not load in this browser.</p></div>'}
-}
-function toggleClothingItem(id){
- if(selectedClothingIds.includes(id))selectedClothingIds=selectedClothingIds.filter(x=>x!==id);
- else selectedClothingIds.push(id);
- renderClothing();
-}
-function renderSelectedClothing(){
- const area=document.getElementById("selectedClothing");
- const chosen=clothingItems.filter(x=>selectedClothingIds.includes(x.id));
- if(!chosen.length){area.textContent="No pieces selected yet. Tap Add to Outfit on any clothing card.";return}
- area.innerHTML=chosen.map(x=>`<span class="scan-chip">${safeText(x.name)}</span>`).join("");
-}
-async function deleteClothingItem(id){
- if(!confirm("Remove this clothing piece from your wardrobe?"))return;
- try{await openPhotoDB();await removeClothingItem(id);selectedClothingIds=selectedClothingIds.filter(x=>x!==id);await renderClothing()}
- catch(e){alert("Could not remove that item. Please try again.")}
-}
-async function saveBuiltLook(){
- const chosen=clothingItems.filter(x=>selectedClothingIds.includes(x.id));
- const name=document.getElementById("lookName").value.trim()||"My outfit";
- if(!chosen.length){alert("Add at least one clothing piece to your outfit first.");return}
- try{
-  await openPhotoDB();
-  await putSavedLook({id:Date.now(),name,items:chosen.map(x=>({id:x.id,name:x.name,category:x.category,photo:x.photo})),date:new Date().toLocaleDateString()});
-  document.getElementById("lookName").value="";
-  selectedClothingIds=[];
-  await renderClothing();await renderSavedLooks();
- }catch(e){alert("Could not save this outfit. Please try again.")}
-}
-async function renderSavedLooks(){
- const area=document.getElementById("savedLooks");
- try{
-  await openPhotoDB();const looks=await getSavedLooks();
-  looks.sort((a,b)=>b.id-a.id);
-  document.getElementById("savedLookCount").textContent=looks.length+" SAVED";
-  if(!looks.length){area.innerHTML='<p class="muted">Your saved combinations will appear here.</p>';return}
-  area.innerHTML=looks.map(look=>`<div style="padding:14px 0;border-bottom:1px solid #ffffff18">
-   <strong>${safeText(look.name)}</strong><div class="muted">${safeText(look.date||"Saved outfit")} · ${look.items.length} pieces</div>
-   <div style="display:flex;gap:7px;overflow-x:auto;margin:10px 0">${look.items.map(item=>`<div style="min-width:82px;width:82px"><img src="${item.photo}" alt="${safeText(item.name)}" style="width:82px;height:92px;object-fit:cover;border-radius:9px"><div class="muted" style="font-size:10px">${safeText(item.name)}</div></div>`).join("")}</div>
-   <button class="secondary" onclick="deleteSavedLook(${look.id})">DELETE OUTFIT</button>
-  </div>`).join("");
- }catch(e){area.innerHTML='<p class="muted">Saved combinations are not available right now.</p>'}
-}
-async function deleteSavedLook(id){
- if(!confirm("Delete this saved outfit combination?"))return;
- try{await openPhotoDB();await removeSavedLook(id);await renderSavedLooks()}
- catch(e){alert("Could not delete this outfit. Please try again.")}
-}
-document.getElementById("clothingName").addEventListener("keydown",e=>{if(e.key==="Enter")addClothingItem()});
-
-/* DAILY QUESTS */
-const dailyQuests=[{id:"move",name:"Get some movement",desc:"Take a walk or enjoy an activity.",xp:15},{id:"water",name:"Stay hydrated",desc:"Remember to drink water throughout the day.",xp:10},{id:"learn",name:"Learn something new",desc:"Spend time learning or practicing a skill.",xp:15},{id:"rest",name:"Make time to recover",desc:"Take a break and get enough rest.",xp:10}];
-function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function prepareQuests(){if(questsData.date!==today()){questsData.date=today();questsData.completed=[];saveQuests()}}
-function toggleQuest(id,checked){
-let q=dailyQuests.find(x=>x.id===id);if(!q)return;
-let done=questsData.completed.includes(id);
-if(checked&&!done){questsData.completed.push(id);fitness.xp+=q.xp}
-else if(!checked&&done){questsData.completed=questsData.completed.filter(x=>x!==id);fitness.xp=Math.max(0,fitness.xp-q.xp)}
-saveQuests();saveFitness();renderQuests();updateDashboard();
-}
-function renderQuests(){
-prepareQuests();document.getElementById("questProgress").textContent=questsData.completed.length+" / 4 COMPLETE";
-let list=document.getElementById("questList");list.innerHTML="";
-dailyQuests.forEach(q=>{
-let row=document.createElement("div");row.className="quest";
-let check=document.createElement("input");check.type="checkbox";check.checked=questsData.completed.includes(q.id);check.onchange=()=>toggleQuest(q.id,check.checked);
-let info=document.createElement("div");info.className="quest-info";
-let title=document.createElement("strong");title.textContent=q.name;
-let desc=document.createElement("small");desc.textContent=q.desc;info.append(title,desc);
-let xp=document.createElement("span");xp.className="xp";xp.textContent="+"+q.xp+" XP";
-row.append(check,info,xp);list.append(row);
-});
-}
-
-/* FIT SCANNER + PHOTO STORAGE - INDEXEDDB */
-let db=null,selectedPhoto=null,previewURL=null;
-function openPhotoDB(){
- return new Promise((resolve,reject)=>{
-  if(!("indexedDB" in window)){reject(new Error("Photo storage is not available in this browser."));return}
-  let request=indexedDB.open("StrideOutfitStudio",2);
-  request.onupgradeneeded=()=>{let database=request.result;
-   if(!database.objectStoreNames.contains("outfits"))database.createObjectStore("outfits",{keyPath:"id"});
-   if(!database.objectStoreNames.contains("clothingItems"))database.createObjectStore("clothingItems",{keyPath:"id"});
-   if(!database.objectStoreNames.contains("savedLooks"))database.createObjectStore("savedLooks",{keyPath:"id"});
+  settings={
+   ...defaults,
+   ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")
   };
-  request.onsuccess=()=>{db=request.result;resolve(db)};
-  request.onerror=()=>reject(request.error);
- });
-}
-function photoStore(mode){return db.transaction("outfits",mode).objectStore("outfits")}
-function getPhotos(){return new Promise((resolve,reject)=>{let r=photoStore("readonly").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-function savePhotoRecord(record){return new Promise((resolve,reject)=>{let r=photoStore("readwrite").put(record);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function deletePhotoRecord(id){return new Promise((resolve,reject)=>{let r=photoStore("readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function handlePhoto(file){
- if(!file)return;
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Please choose a JPG, PNG, or WEBP image.");return}
- if(file.size>20*1024*1024){alert("Please choose an image smaller than 20 MB.");return}
- selectedPhoto=file;
- if(previewURL)URL.revokeObjectURL(previewURL);
- previewURL=URL.createObjectURL(file);
- document.getElementById("photoPreview").src=previewURL;
- document.getElementById("previewArea").classList.remove("hidden");
- document.getElementById("scanResult").classList.add("hidden");
- document.getElementById("scanResult").innerHTML="";
- document.getElementById("scanStatus").textContent="Photo added. Describe the visible clothing below, then tap Scan for styling ideas. Photos stay on this device.";
-}
-document.getElementById("cameraInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
-document.getElementById("galleryInput").addEventListener("change",e=>handlePhoto(e.target.files[0]));
+ }catch(e){
+  settings={...defaults};
+ }
 
-function imageToDataURL(file){
- return new Promise((resolve,reject)=>{
-  const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{
-   try{
-    const max=1280,scale=Math.min(1,max/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-    URL.revokeObjectURL(url);
-    resolve(canvas.toDataURL("image/jpeg",0.82));
-   }catch(err){URL.revokeObjectURL(url);reject(err)}
-  };
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("This image could not be opened. Try another photo."))};
-  img.src=url;
- });
-}
-function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderScanResult(data){
- const area=document.getElementById("scanResult");
- const score=Math.max(0,Math.min(10,Number(data.score)||0));
- const list=items=>Array.isArray(items)&&items.length?items.map(x=>`<li>${safeText(x)}</li>`).join(""):"<li>No extra notes this time.</li>";
- area.innerHTML=`<div class="scan-result">
-  <div class="eyebrow">STRIDE STYLE REPORT</div>
-  <div class="scan-score">${score.toFixed(1)}<small> / 10</small></div>
-  <h2 style="margin:8px 0 4px">${safeText(data.headline||"Your outfit report")}</h2>
-  <p>${safeText(data.summary||"Here is your outfit feedback.")}</p>
-  <h3>WHAT'S WORKING</h3><ul>${list(data.strengths)}</ul>
-  <h3>LEVEL-UP IDEAS</h3><ul>${list(data.improvements)}</ul>
-  <h3>COLOR & COORDINATION</h3><p>${safeText(data.color_notes||"No color notes available.")}</p>
-  <h3>OCCASION TIP</h3><p>${safeText(data.occasion_tip||"Choose accessories and shoes that suit where you're going.")}</p>
-  <span class="scan-chip">OUTFIT-ONLY FEEDBACK</span><span class="scan-chip">DESCRIPTION-BASED ESTIMATE</span>
- </div>`;
- area.classList.remove("hidden");
-}
-async function scanOutfit(){
- if(!selectedPhoto){alert("Choose an outfit photo first.");return}
- const button=document.getElementById("scanButton"),status=document.getElementById("scanStatus"),result=document.getElementById("scanResult");
- const notes=document.getElementById("outfitNotes").value.trim();
- if(notes.length<12){status.textContent="Add a short description of the clothes first—for example: cream hoodie, dark jeans, white sneakers.";document.getElementById("outfitNotes").focus();return}
- button.disabled=true;button.textContent="BUILDING REPORT...";result.classList.add("hidden");
- status.innerHTML='<div class="scan-loading">Putting together your styling notes...</div>';
- try{
-  const text=notes.toLowerCase();
-  const colors=["black","white","gray","grey","navy","blue","red","green","brown","beige","cream","tan","orange","pink","purple","yellow"].filter(x=>text.includes(x));
-  const pieces=["hoodie","shirt","tee","t-shirt","top","sweater","jacket","coat","jeans","pants","trousers","shorts","skirt","dress","sneakers","shoes","boots","loafers"].filter(x=>text.includes(x));
-  const layers=["jacket","coat","overshirt","cardigan","vest","hoodie","layer"].filter(x=>text.includes(x));
-  const accessories=["watch","chain","necklace","bracelet","hat","cap","bag","belt","glasses","sunglasses"].filter(x=>text.includes(x));
-  let score=6.5+(colors.length?Math.min(colors.length,3)*0.35:0)+(pieces.length?Math.min(pieces.length,4)*0.25:0)+(layers.length?0.3:0)+(accessories.length?0.2:0)+(notes.length>65?0.2:0);
-  score=Math.min(9.2,Math.max(6.5,score));
-  const strengths=[];const improvements=[];
-  if(colors.length>=2)strengths.push("Your description includes a clear color palette, which can help the outfit feel coordinated.");
-  if(pieces.length>=3)strengths.push("You have described several outfit pieces, giving the look a more complete direction.");
-  if(layers.length)strengths.push("A layer can add depth and make the outfit more interesting.");
-  if(accessories.length)strengths.push("Accessories can help bring the outfit together.");
-  if(!strengths.length)strengths.push("You have a starting point. A few extra details will make it easier to plan the full look.");
-  if(colors.length<2)improvements.push("Try describing or choosing one main color and one complementary color.");
-  if(!text.match(/shoe|sneaker|boot|loafer/))improvements.push("Think about which shoes would suit the outfit and where you are wearing it.");
-  if(!accessories.length)improvements.push("If you like accessories, consider one simple finishing touch such as a watch, bag, or cap.");
-  if(!layers.length)improvements.push("Depending on the weather, a light jacket or overshirt could add another styling option.");
-  const data={score,headline:"Your outfit direction",summary:"This is an estimate based only on the clothing description you entered—not automatic photo recognition. Add details or adjust the pieces to explore different styling ideas.",strengths,improvements,color_notes:colors.length?"Colors mentioned: "+colors.join(", ")+'. Consider repeating one color in a small detail for a connected look.':"Add the colors you can see in your outfit to get more useful coordination ideas.",occasion_tip:document.getElementById("outfitNotes").value.trim().toLowerCase().includes("school")?"For school, keep the outfit comfortable and practical for your day.":"Choose shoes and layers that fit the weather and what you will be doing."};
-  renderScanResult(data);status.textContent="Your description-based styling report is ready. The photo itself was not analyzed.";
- }catch(error){status.textContent="Could not create the report. Please try again."}
- finally{button.disabled=false;button.textContent="SCAN MY OUTFIT →"}
-}
-async function saveOutfit(){
- if(!selectedPhoto){alert("Choose a photo first.");return}
- let name=document.getElementById("outfitName").value.trim()||"My outfit";
- let notes=document.getElementById("outfitNotes").value.trim();
- try{
-  await openPhotoDB();
-  await savePhotoRecord({id:Date.now(),name,notes,photo:selectedPhoto,date:new Date().toLocaleDateString()});
-  document.getElementById("scanStatus").textContent="Outfit saved on this device. Your scan report can stay open too.";
-  await renderOutfits();
- }catch(e){alert("Could not save this photo. Check your browser storage and try a smaller image.")}
-}
-async function renderOutfits(){
- let area=document.getElementById("savedOutfits");
- try{
-  await openPhotoDB();let items=await getPhotos();
-  document.getElementById("outfitCount").textContent=items.length+" SAVED";
-  area.innerHTML="";
-  if(!items.length){area.innerHTML='<p class="muted">Your saved outfit ideas will appear here.</p>';return}
-  items.sort((a,b)=>b.id-a.id);
-  items.forEach(item=>{
-   let row=document.createElement("div");row.className="saved-outfit";
-   let img=document.createElement("img");img.src=URL.createObjectURL(item.photo);img.alt="Saved outfit";
-   let info=document.createElement("div"),title=document.createElement("strong"),notes=document.createElement("small");
-   title.textContent=item.name;notes.textContent=(item.notes||"No notes")+" · "+item.date;info.append(title,notes);
-   let del=document.createElement("button");del.className="secondary";del.textContent="DELETE";
-   del.onclick=async()=>{if(confirm("Delete this saved outfit?")){await deletePhotoRecord(item.id);renderOutfits()}};
-   row.append(img,info,del);area.append(row);
+ function saveSettings(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+  applySettings();
+  const message=document.getElementById("personalSaveMessage");
+  if(message) message.textContent="✓ Your personalization has been saved.";
+ }
+
+ function applySettings(){
+
+  document.body.classList.remove(
+   "theme-sunset",
+   "theme-ocean",
+   "theme-forest",
+   "theme-purple"
+  );
+
+  document.body.classList.add("theme-"+settings.theme);
+
+  document.body.classList.toggle(
+   "large-text",
+   !!settings.largeText
+  );
+
+  document.body.classList.toggle(
+   "compact-mode",
+   !!settings.compact
+  );
+
+  document.body.classList.toggle(
+   "reduce-motion",
+   !!settings.reducedMotion
+  );
+
+  const avatar=document.getElementById("strideCustomAvatar");
+  if(avatar) avatar.textContent=settings.avatar;
+
+  const tagline=document.getElementById("strideCustomTagline");
+  if(tagline) tagline.textContent=settings.tagline;
+ }
+
+ function createPersonalization(){
+
+  const profile=document.getElementById("more");
+  if(!profile || document.getElementById("stridePersonalization")) return;
+
+  const section=document.createElement("div");
+  section.id="stridePersonalization";
+  section.className="personalization-panel";
+
+  section.innerHTML=`
+
+   <div class="eyebrow">MAKE STRIDE YOURS</div>
+   <h2>Personalization</h2>
+   <p class="muted">
+    Customize your space, choose your interests,
+    and make STRIDE feel like your world.
+   </p>
+
+   <div class="personalization-section">
+    <span class="personalization-label">YOUR PROFILE</span>
+
+    <div style="display:flex;align-items:center;gap:12px">
+     <div id="strideCustomAvatar"
+      class="avatar"
+      style="margin:0;flex-shrink:0">
+      ${settings.avatar}
+     </div>
+     <div style="flex:1">
+      <strong>Choose your avatar</strong>
+      <p class="muted">Pick an icon that represents you.</p>
+     </div>
+    </div>
+
+    <div class="personalization-grid" id="strideAvatarChoices">
+     ${["⚡","🔥","🌟","🎯","🚀","🌊","🎨","🏆"].map(icon=>`
+      <button type="button"
+       class="avatar-choice ${settings.avatar===icon?"active":""}"
+       data-avatar="${icon}">
+       ${icon}
+      </button>
+     `).join("")}
+    </div>
+
+    <label class="personalization-label" style="margin-top:16px">
+     YOUR PERSONAL TAGLINE
+    </label>
+    <input id="strideTaglineInput"
+     type="text"
+     maxlength="70"
+     placeholder="Write your own tagline">
+   </div>
+
+   <div class="personalization-section">
+    <span class="personalization-label">CHOOSE YOUR THEME</span>
+
+    <div class="personalization-grid">
+     <label class="personal-choice">
+      <input type="radio" name="strideTheme"
+       value="sunset">
+      <span>🟠 Sunset Orange</span>
+     </label>
+
+     <label class="personal-choice">
+      <input type="radio" name="strideTheme"
+       value="ocean">
+      <span>🔵 Ocean Blue</span>
+     </label>
+
+     <label class="personal-choice">
+      <input type="radio" name="strideTheme"
+       value="forest">
+      <span>🟢 Forest Green</span>
+     </label>
+
+     <label class="personal-choice">
+      <input type="radio" name="strideTheme"
+       value="purple">
+      <span>🟣 Purple Dream</span>
+     </label>
+    </div>
+   </div>
+
+   <div class="personalization-section">
+    <span class="personalization-label">YOUR PREFERRED ACTIVITIES</span>
+    <p class="muted">
+     Choose the areas you want to focus on.
+    </p>
+
+    <div class="personalization-grid">
+     ${[
+      ["fitness","💪 Fitness"],
+      ["style","👟 Fashion & Style"],
+      ["wellness","🌿 Wellness"],
+      ["learning","📚 Learning"],
+      ["creativity","🎨 Creativity"],
+      ["goals","🎯 Personal Goals"]
+     ].map(([value,label])=>`
+      <label class="personal-choice">
+       <input type="checkbox"
+        class="strideActivity"
+        value="${value}">
+       <span>${label}</span>
+      </label>
+     `).join("")}
+    </div>
+   </div>
+
+   <div class="personalization-section">
+    <span class="personalization-label">APP SETTINGS</span>
+
+    <label class="personal-choice">
+     <input type="checkbox" id="strideLargeText">
+     <span>
+      Larger text
+      <small class="muted">Make text easier to read.</small>
+     </span>
+    </label>
+
+    <label class="personal-choice" style="margin-top:8px">
+     <input type="checkbox" id="strideCompact">
+     <span>
+      Compact layout
+      <small class="muted">Use less space between cards.</small>
+     </span>
+    </label>
+
+    <label class="personal-choice" style="margin-top:8px">
+     <input type="checkbox" id="strideReducedMotion">
+     <span>
+      Reduce animations
+      <small class="muted">Turn off decorative movement.</small>
+     </span>
+    </label>
+   </div>
+
+   <div class="personalization-section">
+    <button type="button"
+     class="primary"
+     id="strideResetSettings"
+     style="width:100%">
+     RESET PERSONALIZATION
+    </button>
+
+    <div id="personalSaveMessage"
+     class="personal-save-message"
+     aria-live="polite">
+     Your settings save automatically.
+    </div>
+   </div>
+  `;
+
+  profile.insertBefore(section,profile.firstChild);
+
+  /* Load saved values */
+
+  document.getElementById("strideTaglineInput").value=settings.tagline;
+
+  document.querySelectorAll('[name="strideTheme"]').forEach(input=>{
+   input.checked=input.value===settings.theme;
   });
- }catch(e){area.innerHTML='<p class="muted">Photo storage is not available in this browser.</p>'}
-}
 
-/* STARTUP */
-renderWorkouts();
-renderWardrobe();
-renderClothing();
-renderSavedLooks();
-renderQuests();
-updateDashboard();
-renderOutfits();
+  document.querySelectorAll(".strideActivity").forEach(input=>{
+   input.checked=settings.activities.includes(input.value);
+  });
+
+  document.getElementById("strideLargeText").checked=settings.largeText;
+  document.getElementById("strideCompact").checked=settings.compact;
+  document.getElementById("strideReducedMotion").checked=settings.reducedMotion;
+
+  /* Avatar selection */
+
+  document.querySelectorAll(".avatar-choice").forEach(button=>{
+   button.addEventListener("click",()=>{
+    settings.avatar=button.dataset.avatar;
+
+    document.querySelectorAll(".avatar-choice").forEach(b=>{
+     b.classList.toggle("active",b===button);
+    });
+
+    saveSettings();
+   });
+  });
+
+  /* Theme selection */
+
+  document.querySelectorAll('[name="strideTheme"]').forEach(input=>{
+   input.addEventListener("change",()=>{
+    settings.theme=input.value;
+    saveSettings();
+   });
+  });
+
+  /* Personal tagline */
+
+  document.getElementById("strideTaglineInput")
+   .addEventListener("input",event=>{
+    settings.tagline=event.target.value;
+    saveSettings();
+   });
+
+  /* Preferred activities */
+
+  document.querySelectorAll(".strideActivity").forEach(input=>{
+   input.addEventListener("change",()=>{
+    settings.activities=[
+     ...document.querySelectorAll(".strideActivity:checked")
+    ].map(x=>x.value);
+
+    saveSettings();
+   });
+  });
+
+  /* Adjustable settings */
+
+  document.getElementById("strideLargeText")
+   .addEventListener("change",event=>{
+    settings.largeText=event.target.checked;
+    saveSettings();
+   });
+
+  document.getElementById("strideCompact")
+   .addEventListener("change",event=>{
+    settings.compact=event.target.checked;
+    saveSettings();
+   });
+
+  document.getElementById("strideReducedMotion")
+   .addEventListener("change",event=>{
+    settings.reducedMotion=event.target.checked;
+    saveSettings();
+   });
+
+  /* Reset */
+
+  document.getElementById("strideResetSettings")
+   .addEventListener("click",()=>{
+    if(!confirm("Reset your personalization settings?")) return;
+
+    settings={...defaults,activities:[...defaults.activities]};
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+
+    section.remove();
+    createPersonalization();
+    applySettings();
+
+    const message=document.getElementById("personalSaveMessage");
+    if(message) message.textContent="✓ Settings reset.";
+   });
+
+  applySettings();
+ }
+
+ /* Apply the theme immediately */
+
+ applySettings();
+
+ /* Add the personalization panel */
+
+ if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",createPersonalization);
+ }else{
+  createPersonalization();
+ }
+
+})();
 </script>
-</body>
-</html>
