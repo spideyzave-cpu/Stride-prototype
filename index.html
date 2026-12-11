@@ -4,583 +4,711 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STRIDE 6.6</title>
+<meta name="theme-color" content="#10111b">
+<title>STRIDE 6.7</title>
+
 <style>
-:root {
-  --bg:#090b12;
-  --panel:#131724;
-  --panel2:#1a2030;
-  --text:#f5f7ff;
-  --muted:#929bb0;
-  --accent:#a78bfa;
-  --cyan:#55d6e8;
-  --line:#293044;
+:root{
+ --bg:#10111b;--panel:#191b29;--panel2:#222538;
+ --text:#f5f5fa;--muted:#999db2;--accent:#a78bfa;
+ --accent2:#65e5c1;--border:#303348;
 }
 *{box-sizing:border-box}
 body{
  margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,system-ui,-apple-system,sans-serif;
- padding-bottom:90px;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-button,input,select{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{
- padding:22px 20px 15px;display:flex;
- align-items:center;justify-content:space-between;
- position:sticky;top:0;background:#090b12ed;
- backdrop-filter:blur(16px);z-index:5;
- border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:10;background:#10111bee;
+ backdrop-filter:blur(18px);border-bottom:1px solid var(--border);
+ padding:15px 20px;display:flex;align-items:center;
+ justify-content:space-between;
 }
-.logo{font-size:25px;font-weight:950;letter-spacing:3px}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
 .logo span{color:var(--accent)}
-.version{font-size:10px;color:var(--muted);letter-spacing:1px}
-.avatar{
- width:40px;height:40px;border-radius:14px;
- background:linear-gradient(135deg,#a78bfa,#55d6e8);
- color:#10121c;font-weight:900;border:0;
+.xp{font-size:12px;color:var(--accent2)}
+nav{
+ display:flex;gap:7px;overflow-x:auto;padding:12px 15px;
+ background:var(--bg);position:sticky;top:58px;z-index:9;
+ scrollbar-width:none;
 }
-main{max-width:850px;margin:auto;padding:20px}
-section{display:none}
-section.active{display:block;animation:appear .25s ease}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-h1{font-size:29px;margin:5px 0 8px}
-h2{font-size:20px;margin:0 0 12px}
-p{color:var(--muted);line-height:1.55}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px}
+nav button{
+ flex-shrink:0;border:1px solid var(--border);
+ color:var(--muted);background:var(--panel);
+ border-radius:12px;padding:10px 14px;font-size:12px;
+}
+nav button.active{background:var(--accent);color:#171324;border-color:var(--accent);font-weight:800}
+main{max-width:1050px;margin:auto;padding:20px 16px 100px}
+.page{display:none}.page.active{display:block}
+h1{font-size:30px;margin:10px 0}
+h2{font-size:20px;margin:0 0 13px}
+h3{font-size:16px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.6}
 .hero{
- padding:25px;border-radius:25px;
- background:linear-gradient(120deg,#252044,#142b3a);
- border:1px solid #454164;margin:15px 0 24px;
+ background:linear-gradient(130deg,#292344,#202e42);
+ border:1px solid #484060;border-radius:24px;padding:27px;
+ margin-bottom:20px;
 }
-.hero h1{font-size:34px;max-width:380px}
-.hero p{max-width:370px}
-.btn{
- border:0;border-radius:12px;padding:12px 17px;
- background:var(--accent);color:#11121b;font-weight:800;
-}
-.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
-.btn.cyan{background:var(--cyan)}
+.hero h1{font-size:34px}
+.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:2px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:18px;padding:17px;min-width:0;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:17px;margin-bottom:13px;
 }
-.card h3{margin:8px 0 5px;font-size:16px}
-.card p{font-size:13px;margin:4px 0 12px}
-.tile{
- min-height:130px;display:flex;flex-direction:column;
- justify-content:flex-end;position:relative;overflow:hidden;
- background:linear-gradient(145deg,#252b46,#141a29);
+.stat{font-size:27px;font-weight:900;margin:7px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{
+ border:0;border-radius:12px;padding:12px 16px;
+ background:var(--accent);color:#171324;font-weight:800;
 }
-.tile .emoji{font-size:32px}
-.tile button{margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 25px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
-.stat strong{display:block;font-size:22px}
-.stat small{color:var(--muted)}
-.tabs{
- position:fixed;bottom:0;left:0;right:0;z-index:10;
- background:#10141ff5;border-top:1px solid var(--line);
- display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.green{background:var(--accent2);color:#10201c}
+.btn.danger{background:#572d3b;color:#ffd5df}
+.btn.small{padding:8px 11px;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+input,textarea,select{
+ width:100%;background:var(--panel2);border:1px solid var(--border);
+ border-radius:11px;padding:12px;color:var(--text);margin:7px 0 14px;
 }
-.tabs button{
- border:0;background:transparent;color:var(--muted);
- display:flex;flex-direction:column;align-items:center;
- gap:4px;font-size:10px;min-width:55px;
-}
-.tabs button span{font-size:20px}
-.tabs button.active{color:var(--accent)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#28233f;color:#c5b5ff;font-size:10px;margin:3px}
-input,select{
- width:100%;padding:12px;border-radius:11px;
- border:1px solid var(--line);background:var(--panel2);
- color:white;margin:7px 0 13px;
-}
+textarea{min-height:85px;resize:vertical}
 label{font-size:12px;color:var(--muted)}
-.workout-step{
- padding:17px;border-radius:16px;background:var(--panel2);
- margin:12px 0;border:1px solid var(--line);
+.photo{
+ width:100%;max-height:330px;object-fit:contain;
+ border-radius:15px;background:#10111b;margin-top:10px;
 }
-.timer{font-size:55px;font-weight:900;text-align:center;margin:22px}
-.progress{height:8px;background:#292f42;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));width:0%}
-.item-image{
- height:115px;border-radius:13px;background:linear-gradient(135deg,#272d42,#151a29);
- display:grid;place-items:center;font-size:45px;
-}
-.outfit-photo{width:100%;max-height:250px;object-fit:cover;border-radius:14px}
-.empty{text-align:center;padding:28px 10px;color:var(--muted)}
-#toast{
- position:fixed;top:75px;left:50%;transform:translateX(-50%);
- background:#242b40;padding:12px 20px;border-radius:12px;
- display:none;z-index:30;border:1px solid var(--line);
-}
-@media(min-width:700px){
- body{padding-bottom:30px}
- main{padding:28px}
- .tabs{position:sticky;top:auto;bottom:0;justify-content:center;gap:45px}
-}
-@media(max-width:390px){
- .grid{gap:9px}.card{padding:12px}
- .hero h1{font-size:29px}
+.progress{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+.workout{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.workout+.workout{border-top:1px solid var(--border);padding-top:13px;margin-top:13px}
+.timer{font-size:48px;font-weight:900;text-align:center;padding:20px;color:var(--accent2)}
+.item-photo{width:100%;height:145px;object-fit:cover;border-radius:12px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:550px){
+ main{padding:15px 12px 90px}
+ .grid{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:27px}
+ .card{padding:14px}
 }
 </style>
 </head>
+
 <body>
 <header>
- <div>
-  <div class="logo">STRIDE<span>.</span></div>
-  <div class="version">VERSION 6.6 · YOUR WORLD</div>
- </div>
- <button class="avatar" onclick="navigate('profile')">S</button>
+ <div class="logo">STRIDE<span>.</span></div>
+ <div class="xp">LEVEL <b id="level">1</b> · <span id="xp">0</span> XP</div>
 </header>
 
-<div id="toast"></div>
+<nav id="nav">
+ <button class="active" data-page="home">Home</button>
+ <button data-page="fitness">Fitness</button>
+ <button data-page="scanner">Outfit Scanner</button>
+ <button data-page="wardrobe">Wardrobe</button>
+ <button data-page="planner">Outfit Planner</button>
+ <button data-page="quests">Quests</button>
+ <button data-page="profile">Profile</button>
+</nav>
+
 <main>
 
-<!-- HOME -->
-<section id="home" class="active">
- <div class="eyebrow">YOUR PERSONAL WORLD</div>
- <h1>Welcome to STRIDE.</h1>
- <p>Build your strength. Find your style. Level up your life.</p>
+<section class="page active" id="home">
  <div class="hero">
-  <div class="eyebrow">STRIDE 6.6</div>
-  <h1>Your next chapter starts here.</h1>
-  <p>Your fitness, fashion and personal progression in one place.</p>
-  <button class="btn" onclick="navigate('workouts')">Explore workouts →</button>
- </div>
- <div class="stats">
-  <div class="stat"><strong id="homeXP">0</strong><small>Total XP</small></div>
-  <div class="stat"><strong id="homeLevel">1</strong><small>Level</small></div>
-  <div class="stat"><strong id="homeDone">0</strong><small>Workouts</small></div>
- </div>
- <h2>Your worlds</h2>
- <div class="grid">
-  <div class="card tile"><div class="emoji">🏋️</div><h3>Fitness</h3><p>Train with guidance.</p><button class="btn" onclick="navigate('workouts')">Explore</button></div>
-  <div class="card tile"><div class="emoji">👟</div><h3>Fashion & Fits</h3><p>Build your own style.</p><button class="btn" onclick="navigate('fashion')">Explore</button></div>
-  <div class="card tile"><div class="emoji">👕</div><h3>Wardrobe</h3><p>Organize your clothes.</p><button class="btn" onclick="navigate('wardrobe')">Open</button></div>
-  <div class="card tile"><div class="emoji">⚡</div><h3>Quests</h3><p>Complete daily goals.</p><button class="btn" onclick="navigate('quests')">View quests</button></div>
- </div>
-</section>
-
-<!-- WORKOUTS -->
-<section id="workouts">
- <div class="eyebrow">FITNESS WORLD</div>
- <h1>Guided Workouts</h1>
- <p>Choose a session and follow each exercise at your own pace.</p>
- <div class="row">
-  <select id="difficulty" onchange="renderWorkouts()" style="max-width:48%">
-   <option value="All">All levels</option>
-   <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
-  </select>
-  <select id="category" onchange="renderWorkouts()" style="max-width:48%">
-   <option value="All">All categories</option>
-   <option>Strength</option><option>Cardio</option><option>Flexibility</option><option>Full Body</option>
-  </select>
- </div>
- <div id="workoutList" class="grid"></div>
-</section>
-
-<!-- ACTIVE WORKOUT -->
-<section id="session">
- <button class="btn secondary" onclick="navigate('workouts')">← Back to workouts</button>
- <div class="eyebrow" style="margin-top:22px">YOUR TRAINING SESSION</div>
- <h1 id="sessionTitle">Workout</h1>
- <p id="sessionDescription"></p>
- <div class="progress"><div id="sessionProgress"></div></div>
- <p id="stepCount">Step 1</p>
- <div class="workout-step">
-  <div class="eyebrow">CURRENT EXERCISE</div>
-  <h2 id="exerciseName"></h2>
-  <p id="exerciseInstructions"></p>
-  <div class="timer" id="timer">00:30</div>
-  <div class="row">
-   <button class="btn secondary" onclick="resetTimer()">Reset</button>
-   <button class="btn cyan" id="timerButton" onclick="toggleTimer()">Start timer</button>
+  <div class="eyebrow">YOUR WORLD. YOUR PROGRESS.</div>
+  <h1>Welcome to STRIDE.</h1>
+  <p>Build your fitness, explore your style, and make progress every day.</p>
+  <div class="actions">
+   <button class="btn" onclick="go('fitness')">Start a workout</button>
+   <button class="btn secondary" onclick="go('scanner')">Scan an outfit</button>
   </div>
  </div>
- <div class="row">
-  <button class="btn secondary" onclick="previousStep()">Previous</button>
-  <button class="btn" onclick="nextStep()">Next exercise →</button>
- </div>
- <p style="text-align:center">Take breaks whenever needed. Stop if you feel pain or unwell.</p>
-</section>
 
-<!-- FASHION -->
-<section id="fashion">
- <div class="eyebrow">STYLE WORLD</div>
- <h1>Fashion & Fits</h1>
- <p>Discover combinations, organize your style and plan your next outfit.</p>
- <div class="hero">
-  <div class="emoji" style="font-size:38px">✨</div>
-  <h1>Your style. Your rules.</h1>
-  <p>Create looks using the clothes in your wardrobe.</p>
-  <button class="btn" onclick="navigate('wardrobe')">Open my wardrobe</button>
- </div>
  <div class="grid">
-  <div class="card"><div class="emoji">📸</div><h3>My wardrobe</h3><p>Add clothing photos and organize your collection.</p><button class="btn secondary" onclick="navigate('wardrobe')">Open</button></div>
-  <div class="card"><div class="emoji">👔</div><h3>Outfit planner</h3><p>Put together and save outfit combinations.</p><button class="btn secondary" onclick="navigate('outfits')">Plan outfits</button></div>
-  <div class="card"><div class="emoji">🎨</div><h3>Style inspiration</h3><p>Explore different outfit aesthetics.</p><button class="btn secondary" onclick="showStyleIdeas()">Explore styles</button></div>
-  <div class="card"><div class="emoji">⭐</div><h3>Saved looks</h3><p>Keep your favorite combinations.</p><button class="btn secondary" onclick="navigate('outfits')">View looks</button></div>
+  <div class="card"><div class="muted">TOTAL XP</div><div class="stat" id="homeXP">0</div></div>
+  <div class="card"><div class="muted">WORKOUTS</div><div class="stat" id="homeWorkouts">0</div></div>
+  <div class="card"><div class="muted">WARDROBE ITEMS</div><div class="stat" id="homeClothes">0</div></div>
+  <div class="card"><div class="muted">COMPLETED QUESTS</div><div class="stat" id="homeQuests">0</div></div>
  </div>
- <div id="styleIdeas" style="margin-top:20px"></div>
+
+ <div class="card">
+  <h2>Your journey</h2>
+  <div class="progress"><div id="homeProgress"></div></div>
+  <p id="progressText">0 / 100 XP to your next level</p>
+ </div>
+
+ <div class="card">
+  <h2>Quick access</h2>
+  <div class="grid">
+   <button class="btn secondary" onclick="go('scanner')">📸 Outfit Scanner</button>
+   <button class="btn secondary" onclick="go('wardrobe')">👕 My Wardrobe</button>
+   <button class="btn secondary" onclick="go('fitness')">🏃 Guided Workouts</button>
+   <button class="btn secondary" onclick="go('quests')">⚡ My Quests</button>
+  </div>
+ </div>
 </section>
 
-<!-- WARDROBE -->
-<section id="wardrobe">
- <div class="eyebrow">YOUR COLLECTION</div>
+<section class="page" id="fitness">
+ <div class="eyebrow">MOVE WITH PURPOSE</div>
+ <h1>Fitness Center</h1>
+ <p>Choose a guided session and work at a pace that feels right for you.</p>
+
+ <div class="grid">
+  <div class="card"><div class="muted">SESSIONS COMPLETED</div><div class="stat" id="fitnessCount">0</div></div>
+  <div class="card"><div class="muted">TOTAL MINUTES</div><div class="stat" id="fitnessMinutes">0</div></div>
+ </div>
+
+ <div class="card">
+  <h2>Guided workouts</h2>
+  <div id="workoutList"></div>
+ </div>
+
+ <div class="card" id="activeWorkout" style="display:none">
+  <div class="eyebrow">YOUR SESSION</div>
+  <h2 id="sessionTitle">Workout</h2>
+  <p id="sessionStep">Get ready.</p>
+  <div class="timer" id="timer">00:30</div>
+  <div class="progress"><div id="timerProgress"></div></div>
+  <div class="actions">
+   <button class="btn" onclick="toggleTimer()" id="timerToggle">Start</button>
+   <button class="btn secondary" onclick="nextExercise()">Next</button>
+   <button class="btn secondary" onclick="endWorkout()">Finish</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Workout history</h2>
+  <div id="workoutHistory" class="muted">No workouts completed yet.</div>
+ </div>
+</section>
+
+<section class="page" id="scanner">
+ <div class="eyebrow">YOUR STYLE, DISCOVERED</div>
+ <h1>Outfit Scanner</h1>
+ <p>Upload or take a photo of an outfit, describe its pieces, and create your personal style review.</p>
+
+ <div class="card">
+  <h2>01 · Add your outfit photo</h2>
+  <label>Take a photo or upload from your gallery</label>
+  <input type="file" id="scanFile" accept="image/*" capture="environment">
+  <img id="scanPreview" class="photo" style="display:none" alt="Outfit preview">
+  <p class="muted">Your photo stays in your browser's local storage. This version does not automatically recognize clothing using AI.</p>
+ </div>
+
+ <div class="card">
+  <h2>02 · Describe your outfit</h2>
+  <label>Outfit name</label>
+  <input id="outfitName" placeholder="e.g. Everyday streetwear">
+
+  <label>What are you wearing?</label>
+  <textarea id="outfitDescription" placeholder="Describe your top, pants, shoes, accessories and colors..."></textarea>
+
+  <label>Style category</label>
+  <select id="outfitCategory">
+   <option>Streetwear</option>
+   <option>Casual</option>
+   <option>Sporty</option>
+   <option>Smart casual</option>
+   <option>Formal</option>
+   <option>Minimalist</option>
+   <option>Other</option>
+  </select>
+
+  <label>Where would you wear this outfit?</label>
+  <select id="outfitOccasion">
+   <option>Everyday</option>
+   <option>School</option>
+   <option>Going out</option>
+   <option>Workout</option>
+   <option>Special occasion</option>
+   <option>Other</option>
+  </select>
+ </div>
+
+ <div class="card">
+  <h2>03 · Your style review</h2>
+  <p>Rate the outfit's styling elements. This evaluates the clothing combination, not your body or appearance.</p>
+
+  <label>Color coordination: <b id="colorValue">5</b>/10</label>
+  <input type="range" id="colorScore" min="1" max="10" value="5" oninput="updateScoreLabels()">
+
+  <label>Outfit coordination: <b id="coordValue">5</b>/10</label>
+  <input type="range" id="coordScore" min="1" max="10" value="5" oninput="updateScoreLabels()">
+
+  <label>Occasion suitability: <b id="occasionValue">5</b>/10</label>
+  <input type="range" id="occasionScore" min="1" max="10" value="5" oninput="updateScoreLabels()">
+
+  <div class="actions">
+   <button class="btn" onclick="reviewOutfit()">Generate style review</button>
+   <button class="btn secondary" onclick="saveScannedOutfit()">Save to wardrobe</button>
+  </div>
+  <div id="scanResult"></div>
+ </div>
+</section>
+
+<section class="page" id="wardrobe">
+ <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
  <h1>Digital Wardrobe</h1>
- <p>Add your clothing pieces and build your personal collection.</p>
+ <p>Keep your clothing organized and build outfits from your collection.</p>
+
  <div class="card">
   <h2>Add clothing</h2>
-  <label>Clothing name</label><input id="clothName" placeholder="e.g. Black hoodie">
+  <label>Clothing photo</label>
+  <input type="file" id="clothingFile" accept="image/*">
+  <label>Item name</label>
+  <input id="clothingName" placeholder="e.g. Black hoodie">
   <label>Category</label>
-  <select id="clothCategory">
-   <option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option><option>Other</option>
+  <select id="clothingCategory">
+   <option>Top</option><option>Bottom</option><option>Shoes</option>
+   <option>Outerwear</option><option>Accessories</option><option>Other</option>
   </select>
-  <label>Upload photo</label><input type="file" id="clothPhoto" accept="image/*">
-  <button class="btn" onclick="addClothing()">Add to wardrobe +</button>
+  <button class="btn" onclick="addClothing()">Add to wardrobe</button>
  </div>
- <div class="row" style="margin-top:25px">
-  <h2>My collection</h2><span class="tag" id="wardrobeCount">0 items</span>
- </div>
- <div id="wardrobeList" class="grid"></div>
+
+ <h2>Your collection</h2>
+ <div class="grid" id="wardrobeGrid"></div>
 </section>
 
-<!-- OUTFITS -->
-<section id="outfits">
- <div class="eyebrow">OUTFIT STUDIO</div>
+<section class="page" id="planner">
+ <div class="eyebrow">PUT YOUR LOOK TOGETHER</div>
  <h1>Outfit Planner</h1>
- <p>Create a look from the clothes you have added.</p>
+ <p>Plan your next outfit and save your ideas.</p>
+
  <div class="card">
-  <label>Outfit name</label><input id="outfitName" placeholder="My everyday look">
-  <label>Choose clothing pieces</label>
-  <div id="outfitChoices"></div>
-  <button class="btn" onclick="saveOutfit()">Save outfit</button>
+  <h2>Create an outfit</h2>
+  <label>Outfit name</label>
+  <input id="planName" placeholder="My next look">
+  <label>Top</label><input id="planTop" placeholder="Top or shirt">
+  <label>Bottom</label><input id="planBottom" placeholder="Pants or shorts">
+  <label>Shoes</label><input id="planShoes" placeholder="Shoes">
+  <label>Accessories</label><input id="planAccessories" placeholder="Optional accessories">
+  <label>Notes</label><textarea id="planNotes" placeholder="Colors, occasion, ideas..."></textarea>
+  <button class="btn" onclick="savePlan()">Save outfit</button>
  </div>
- <h2 style="margin-top:25px">Saved outfits</h2>
- <div id="outfitList" class="grid"></div>
+ <div id="plansList"></div>
 </section>
 
-<!-- QUESTS -->
-<section id="quests">
- <div class="eyebrow">PERSONAL PROGRESSION</div>
- <h1>Daily Quests</h1>
- <p>Small achievements. Big progress.</p>
- <div class="card">
-  <div class="row"><h2>Your progress</h2><strong id="questLevel">Level 1</strong></div>
-  <div class="progress"><div id="xpBar"></div></div>
-  <p id="xpText">0 / 100 XP to next level</p>
- </div>
- <div id="questList" style="margin-top:18px"></div>
+<section class="page" id="quests">
+ <div class="eyebrow">LEVEL UP YOUR LIFE</div>
+ <h1>Quests</h1>
+ <p>Complete challenges to earn XP and build consistency.</p>
+ <div id="questList"></div>
 </section>
 
-<!-- PROFILE -->
-<section id="profile">
- <div class="eyebrow">YOUR ACCOUNT</div>
- <h1>My Profile</h1>
- <div class="card" style="text-align:center">
-  <div class="avatar" style="width:75px;height:75px;border-radius:25px;display:grid;place-items:center;margin:auto;font-size:25px" id="profileAvatar">S</div>
-  <h2 id="profileName">STRIDE Member</h2>
-  <span class="tag" id="profileLevel">LEVEL 1</span>
- </div>
- <div class="stats">
-  <div class="stat"><strong id="profileXP">0</strong><small>XP</small></div>
-  <div class="stat"><strong id="profileDone">0</strong><small>Workouts</small></div>
-  <div class="stat"><strong id="profileClothes">0</strong><small>Clothes</small></div>
- </div>
+<section class="page" id="profile">
+ <div class="eyebrow">YOUR STRIDE IDENTITY</div>
+ <h1>Profile</h1>
  <div class="card">
-  <h2>Personalization</h2>
-  <label>Display name</label><input id="nameInput" placeholder="Your name">
-  <label>Accent color</label>
-  <select id="themeSelect" onchange="changeTheme(this.value)">
-   <option value="#a78bfa">Purple</option><option value="#55d6e8">Cyan</option><option value="#6ee7a0">Green</option><option value="#ff9bba">Pink</option><option value="#ffb45c">Orange</option>
+  <h2>Your profile</h2>
+  <label>Display name</label>
+  <input id="profileName" placeholder="Your name">
+  <label>Favorite activity</label>
+  <select id="favoriteActivity">
+   <option>Walking</option><option>Strength training</option>
+   <option>Running</option><option>Sports</option><option>Mobility</option>
+  </select>
+  <label>Theme</label>
+  <select id="themeSelect">
+   <option value="purple">Purple</option>
+   <option value="blue">Blue</option>
+   <option value="green">Green</option>
   </select>
   <button class="btn" onclick="saveProfile()">Save profile</button>
  </div>
- <div class="card" style="margin-top:14px">
-  <h2>Settings</h2>
-  <p>STRIDE 6.6 · Personal fitness, fashion and lifestyle.</p>
-  <button class="btn secondary" onclick="resetData()">Reset app data</button>
+ <div class="card">
+  <h2>Your statistics</h2>
+  <p id="profileStats"></p>
+ </div>
+ <div class="card">
+  <h2>About STRIDE</h2>
+  <p>STRIDE 6.7 · Fitness, fashion, and personal progression in one place.</p>
  </div>
 </section>
-</main>
 
-<nav class="tabs">
- <button class="active" data-page="home" onclick="navigate('home')"><span>⌂</span>Home</button>
- <button data-page="workouts" onclick="navigate('workouts')"><span>🏋️</span>Fitness</button>
- <button data-page="fashion" onclick="navigate('fashion')"><span>👟</span>Fashion</button>
- <button data-page="wardrobe" onclick="navigate('wardrobe')"><span>👕</span>Wardrobe</button>
- <button data-page="quests" onclick="navigate('quests')"><span>⚡</span>Quests</button>
-</nav>
+</main>
+<footer>STRIDE 6.7 · BUILT FOR YOUR JOURNEY</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{
- try{return JSON.parse(localStorage.getItem('stride66_'+key))??fallback}
- catch{return fallback}
+const KEY="stride67_data";
+const defaults={
+ xp:0,workouts:[],clothes:[],plans:[],scans:[],
+ quests:[],profile:{name:"",activity:"Walking",theme:"purple"}
 };
-const save=(key,value)=>localStorage.setItem('stride66_'+key,JSON.stringify(value));
 
-let data={
- xp:read('xp',0),done:read('done',0),
- clothes:read('clothes',[]),outfits:read('outfits',[]),
- quests:read('quests',[]),name:read('name','STRIDE Member'),
- accent:read('accent','#a78bfa')
-};
-let currentWorkout=null,currentStep=0,timerSeconds=30,timerInterval=null;
-let timerRunning=false;
+let data;
+try{
+ data={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+}catch(e){data={...defaults};}
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+ }catch(e){
+  alert("Storage is full. Try removing some older photos.");
+ }
+ updateDashboard();
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById(page).classList.add("active");
+ window.scrollTo(0,0);
+ if(page==="fitness")renderFitness();
+ if(page==="wardrobe")renderWardrobe();
+ if(page==="planner")renderPlans();
+ if(page==="quests")renderQuests();
+ if(page==="profile")renderProfile();
+}
+
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");
+ if(b)go(b.dataset.page);
+});
+
+function addXP(n){
+ data.xp+=n;
+ save();
+}
+
+function updateDashboard(){
+ const level=Math.floor(data.xp/100)+1;
+ document.getElementById("level").textContent=level;
+ document.getElementById("xp").textContent=data.xp;
+ document.getElementById("homeXP").textContent=data.xp;
+ document.getElementById("homeWorkouts").textContent=data.workouts.length;
+ document.getElementById("homeClothes").textContent=data.clothes.length;
+ document.getElementById("homeQuests").textContent=data.quests.length;
+ document.getElementById("homeProgress").style.width=(data.xp%100)+"%";
+ document.getElementById("progressText").textContent=(data.xp%100)+" / 100 XP to your next level";
+}
 
 const workouts=[
- {name:'Starter Strength',category:'Strength',level:'Beginner',duration:'15 min',description:'A gentle introduction to strength training.',steps:[
-  ['Warm-up','Move comfortably in place and loosen your arms and legs.',30],
-  ['Bodyweight squats','Stand comfortably, bend your knees and hips, then return to standing.',40],
-  ['Wall push-ups','Place your hands against a wall and gently bend and straighten your arms.',40],
-  ['Standing marches','March in place at a comfortable pace.',40],
-  ['Cool down','Slow down and gently stretch your legs and arms.',45]
+ {name:"Morning Mobility",category:"Mobility",minutes:8,exercises:[
+  ["Gentle shoulder rolls",40],["Standing side stretches",40],["Hip circles",40],["Easy marching",40]
  ]},
- {name:'Full Body Basics',category:'Full Body',level:'Beginner',duration:'20 min',description:'A balanced introduction to whole-body movement.',steps:[
-  ['Warm-up','Walk in place and move your arms gently.',40],
-  ['Squats','Perform comfortable bodyweight squats.',40],
-  ['Wall push-ups','Complete controlled wall push-ups.',40],
-  ['Glute bridges','Lie on your back with knees bent, lift your hips gently, then lower.',40],
-  ['Cool down','Breathe steadily and stretch gently.',45]
+ {name:"Full Body Starter",category:"Strength",minutes:12,exercises:[
+  ["Bodyweight squats",40],["Wall push-ups",40],["Standing knee raises",40],["Glute bridges",40],["Rest and reset",30]
  ]},
- {name:'Cardio Starter',category:'Cardio',level:'Beginner',duration:'12 min',description:'A low-impact cardio session.',steps:[
-  ['Warm-up','Walk slowly in place.',40],
-  ['Marching','March at a comfortable pace.',45],
-  ['Side steps','Step side to side with relaxed arm movements.',45],
-  ['Step touches','Touch one foot out to the side, then switch.',45],
-  ['Cool down','Slow your pace and relax.',40]
+ {name:"Walking Session",category:"Cardio",minutes:15,exercises:[
+  ["Easy walking",60],["Steady walking",60],["Comfortable pace",60],["Cool down",60]
  ]},
- {name:'Mobility Flow',category:'Flexibility',level:'Beginner',duration:'12 min',description:'Gentle mobility and flexibility movements.',steps:[
-  ['Easy breathing','Stand comfortably and breathe slowly.',40],
-  ['Shoulder rolls','Roll your shoulders gently forward and backward.',30],
-  ['Side stretch','Reach gently overhead and lean slightly to each side.',30],
-  ['Hip mobility','Make small comfortable circles with your hips.',30],
-  ['Cool down','Finish with relaxed breathing.',40]
+ {name:"Core & Stability",category:"Strength",minutes:12,exercises:[
+  ["Bird dogs",40],["Dead bugs",40],["Standing core brace",40],["Rest and reset",30]
  ]},
- {name:'Strength Builder',category:'Strength',level:'Intermediate',duration:'25 min',description:'A structured bodyweight strength session.',steps:[
-  ['Warm-up','Move gently to prepare for exercise.',45],
-  ['Squats','Complete controlled bodyweight squats.',45],
-  ['Push-ups','Choose wall, incline or floor push-ups at a suitable level.',45],
-  ['Reverse lunges','Step backward carefully, alternating sides.',45],
-  ['Glute bridges','Lift and lower your hips with control.',45],
-  ['Cool down','Walk gently and stretch comfortably.',45]
- ]},
- {name:'Cardio Challenge',category:'Cardio',level:'Intermediate',duration:'20 min',description:'A moderate cardio session with recovery breaks.',steps:[
-  ['Warm-up','Begin with comfortable walking.',45],
-  ['Marching','March at a steady pace.',45],
-  ['Side steps','Move side to side.',45],
-  ['Recovery','Slow down and take a breather.',40],
-  ['Step touches','Repeat at a comfortable pace.',45],
-  ['Cool down','Walk slowly and relax.',45]
- ]},
- {name:'Advanced Movement',category:'Full Body',level:'Advanced',duration:'30 min',description:'A more challenging bodyweight routine.',steps:[
-  ['Warm-up','Prepare your muscles with comfortable movement.',45],
-  ['Squats','Complete controlled squats.',45],
-  ['Push-ups','Choose a challenging variation you can perform safely.',45],
-  ['Reverse lunges','Alternate controlled reverse lunges.',45],
-  ['Plank','Hold a comfortable plank variation.',30],
-  ['Cool down','Finish with gentle movement and stretching.',50]
+ {name:"Stretch & Reset",category:"Recovery",minutes:10,exercises:[
+  ["Neck and shoulder mobility",40],["Hamstring stretch",40],["Gentle quad stretch",40],["Slow breathing",40]
  ]}
 ];
 
-function navigate(page){
- document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
- if($(page))$(page).classList.add('active');
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- window.scrollTo({top:0,behavior:'smooth'});
- renderAll();
+let currentWorkout=null,exerciseIndex=0,remaining=0,timerInterval=null,running=false;
+
+function renderFitness(){
+ document.getElementById("fitnessCount").textContent=data.workouts.length;
+ document.getElementById("fitnessMinutes").textContent=data.workouts.reduce((a,b)=>a+b.minutes,0);
+
+ document.getElementById("workoutList").innerHTML=workouts.map((w,i)=>`
+  <div class="workout">
+   <div><b>${escapeHTML(w.name)}</b><div class="muted">${w.category} · ${w.minutes} min</div></div>
+   <button class="btn small" onclick="startWorkout(${i})">Start</button>
+  </div>
+ `).join("");
+
+ document.getElementById("workoutHistory").innerHTML=data.workouts.length?
+ [...data.workouts].reverse().map(w=>`<p>✓ ${escapeHTML(w.name)} · ${w.minutes} minutes</p>`).join("")
+ :"No workouts completed yet.";
 }
-function toast(message){
- $('toast').textContent=message;$('toast').style.display='block';
- setTimeout(()=>$('toast').style.display='none',2200);
+
+function startWorkout(i){
+ currentWorkout=workouts[i];
+ exerciseIndex=0;
+ remaining=currentWorkout.exercises[0][1];
+ document.getElementById("activeWorkout").style.display="block";
+ document.getElementById("sessionTitle").textContent=currentWorkout.name;
+ running=false;
+ clearInterval(timerInterval);
+ document.getElementById("timerToggle").textContent="Start";
+ showExercise();
+ document.getElementById("activeWorkout").scrollIntoView({behavior:"smooth"});
 }
-function level(){return Math.floor(data.xp/100)+1}
-function award(amount){
- data.xp+=amount;save('xp',data.xp);renderAll();
- toast('+'+amount+' XP earned!');
-}
-function renderWorkouts(){
- const difficulty=$('difficulty').value,category=$('category').value;
- const filtered=workouts.filter(w=>(difficulty==='All'||w.level===difficulty)&&(category==='All'||w.category===category));
- $('workoutList').innerHTML=filtered.map(w=>`
- <div class="card">
-  <span class="tag">${w.category}</span><span class="tag">${w.level}</span>
-  <h3>${w.name}</h3><p>${w.description}</p>
-  <p>⏱ ${w.duration} · ${w.steps.length} steps</p>
-  <button class="btn" onclick="startWorkout('${w.name}')">Start workout</button>
- </div>`).join('')||'<div class="empty">No workouts found.</div>';
-}
-function startWorkout(name){
- currentWorkout=workouts.find(w=>w.name===name);
- currentStep=0;showStep();navigate('session');
-}
-function showStep(){
+
+function showExercise(){
  if(!currentWorkout)return;
- const step=currentWorkout.steps[currentStep];
- $('sessionTitle').textContent=currentWorkout.name;
- $('sessionDescription').textContent=currentWorkout.description;
- $('exerciseName').textContent=step[0];
- $('exerciseInstructions').textContent=step[1];
- $('stepCount').textContent=`Step ${currentStep+1} of ${currentWorkout.steps.length}`;
- $('sessionProgress').style.width=((currentStep+1)/currentWorkout.steps.length*100)+'%';
- timerSeconds=step[2];updateTimer();stopTimer();
+ const ex=currentWorkout.exercises[exerciseIndex];
+ document.getElementById("sessionStep").textContent=
+ `Exercise ${exerciseIndex+1} of ${currentWorkout.exercises.length}: ${ex[0]}`;
+ document.getElementById("timer").textContent=
+ "00:"+String(remaining).padStart(2,"0");
 }
-function updateTimer(){
- $('timer').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0');
-}
+
 function toggleTimer(){
- if(timerRunning){stopTimer();return}
- timerRunning=true;$('timerButton').textContent='Pause';
- timerInterval=setInterval(()=>{
-  if(timerSeconds>0){timerSeconds--;updateTimer()}
-  else{stopTimer();toast('Time is up! Take a break or continue.')}
- },1000);
-}
-function stopTimer(){
- clearInterval(timerInterval);timerRunning=false;
- if($('timerButton'))$('timerButton').textContent='Start timer';
-}
-function resetTimer(){
- stopTimer();timerSeconds=currentWorkout.steps[currentStep][2];updateTimer();
-}
-function nextStep(){
  if(!currentWorkout)return;
- if(currentStep<currentWorkout.steps.length-1){
-  currentStep++;showStep();
+ if(running){
+  clearInterval(timerInterval);running=false;
+  document.getElementById("timerToggle").textContent="Resume";
  }else{
-  stopTimer();data.done++;save('done',data.done);save('xp',data.xp);
-  award(50);toast('Workout completed!');
-  currentWorkout=null;navigate('workouts');
+  running=true;
+  document.getElementById("timerToggle").textContent="Pause";
+  timerInterval=setInterval(()=>{
+   remaining--;
+   document.getElementById("timer").textContent="00:"+String(Math.max(0,remaining)).padStart(2,"0");
+   const total=currentWorkout.exercises[exerciseIndex][1];
+   document.getElementById("timerProgress").style.width=((total-remaining)/total*100)+"%";
+   if(remaining<=0)nextExercise();
+  },1000);
  }
 }
-function previousStep(){
- if(currentStep>0){currentStep--;showStep()}
+
+function nextExercise(){
+ if(!currentWorkout)return;
+ clearInterval(timerInterval);running=false;
+ exerciseIndex++;
+ if(exerciseIndex>=currentWorkout.exercises.length){
+  finishWorkout();return;
+ }
+ remaining=currentWorkout.exercises[exerciseIndex][1];
+ document.getElementById("timerToggle").textContent="Start";
+ document.getElementById("timerProgress").style.width="0%";
+ showExercise();
 }
+
+function finishWorkout(){
+ if(!currentWorkout)return;
+ clearInterval(timerInterval);running=false;
+ data.workouts.push({
+  name:currentWorkout.name,minutes:currentWorkout.minutes,
+  date:new Date().toLocaleDateString()
+ });
+ addXP(25);
+ alert("Workout completed! You earned 25 XP.");
+ currentWorkout=null;
+ document.getElementById("activeWorkout").style.display="none";
+ renderFitness();
+}
+
+function endWorkout(){
+ clearInterval(timerInterval);running=false;
+ currentWorkout=null;
+ document.getElementById("activeWorkout").style.display="none";
+}
+
+function updateScoreLabels(){
+ ["color","coord","occasion"].forEach(id=>{
+  const value=document.getElementById(id+"Score").value;
+  document.getElementById(id+"Value").textContent=value;
+ });
+}
+
+let scanPhoto="";
+
+document.getElementById("scanFile").addEventListener("change",e=>{
+ loadPhoto(e.target.files[0],src=>{
+  scanPhoto=src;
+  const img=document.getElementById("scanPreview");
+  img.src=src;img.style.display="block";
+ });
+});
+
+function loadPhoto(file,callback){
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");return;
+ }
+ if(file.size>5*1024*1024){
+  alert("Please choose a photo smaller than 5 MB.");return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>callback(reader.result);
+ reader.readAsDataURL(file);
+}
+
+function reviewOutfit(){
+ const description=document.getElementById("outfitDescription").value.trim();
+ if(!description){
+  alert("Describe the clothing in your outfit first.");return;
+ }
+ const scores=[
+  Number(document.getElementById("colorScore").value),
+  Number(document.getElementById("coordScore").value),
+  Number(document.getElementById("occasionScore").value)
+ ];
+ const average=(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1);
+ const result=document.getElementById("scanResult");
+ result.innerHTML=`
+  <div class="card" style="margin-top:16px">
+   <div class="eyebrow">YOUR STYLE REPORT</div>
+   <div class="stat">${average}/10</div>
+   <p>Color coordination: ${scores[0]}/10</p>
+   <p>Outfit coordination: ${scores[1]}/10</p>
+   <p>Occasion suitability: ${scores[2]}/10</p>
+   <p><b>Style:</b> ${escapeHTML(document.getElementById("outfitCategory").value)}</p>
+   <p><b>Occasion:</b> ${escapeHTML(document.getElementById("outfitOccasion").value)}</p>
+   <p>${escapeHTML(description)}</p>
+   <p class="muted">This score is calculated from your selected ratings, not automatic AI image recognition.</p>
+  </div>`;
+}
+
+function saveScannedOutfit(){
+ const name=document.getElementById("outfitName").value.trim();
+ const description=document.getElementById("outfitDescription").value.trim();
+ if(!name||!description){
+  alert("Add an outfit name and description first.");return;
+ }
+ data.scans.push({
+  name,description,photo:scanPhoto,
+  category:document.getElementById("outfitCategory").value,
+  occasion:document.getElementById("outfitOccasion").value,
+  date:new Date().toLocaleDateString()
+ });
+ if(scanPhoto){
+  data.clothes.push({
+   name,category:"Saved outfit",photo:scanPhoto,
+   description
+  });
+ }
+ save();
+ addXP(10);
+ alert("Your outfit has been saved!");
+}
+
+document.getElementById("clothingFile").addEventListener("change",e=>{
+ window.clothingPhoto="";
+ loadPhoto(e.target.files[0],src=>window.clothingPhoto=src);
+});
+
 function addClothing(){
- const name=$('clothName').value.trim();
- if(!name){toast('Enter a clothing name first.');return}
- const file=$('clothPhoto').files[0];
- const item={id:Date.now(),name,category:$('clothCategory').value,image:''};
- if(file){
-  const reader=new FileReader();
-  reader.onload=()=>{
-   item.image=reader.result;data.clothes.push(item);
-   save('clothes',data.clothes);finishClothing();
-  };
-  reader.readAsDataURL(file);
- }else{
-  data.clothes.push(item);save('clothes',data.clothes);finishClothing();
- }
+ const name=document.getElementById("clothingName").value.trim();
+ if(!name){alert("Enter a clothing item name.");return;}
+ data.clothes.push({
+  name,category:document.getElementById("clothingCategory").value,
+  photo:window.clothingPhoto||""
+ });
+ window.clothingPhoto="";
+ document.getElementById("clothingName").value="";
+ document.getElementById("clothingFile").value="";
+ addXP(5);
+ renderWardrobe();
+ alert("Added to your wardrobe!");
 }
-function finishClothing(){
- $('clothName').value='';$('clothPhoto').value='';
- renderAll();toast('Added to your wardrobe!');
-}
-function deleteClothing(id){
- data.clothes=data.clothes.filter(c=>c.id!==id);
- save('clothes',data.clothes);renderAll();
-}
+
 function renderWardrobe(){
- $('wardrobeCount').textContent=data.clothes.length+' items';
- $('wardrobeList').innerHTML=data.clothes.map(c=>`
- <div class="card">
-  ${c.image?`<img class="outfit-photo" src="${c.image}" alt="Clothing item">`:`<div class="item-image">👕</div>`}
-  <h3>${escapeHTML(c.name)}</h3><span class="tag">${escapeHTML(c.category)}</span>
-  <button class="btn secondary" onclick="deleteClothing(${c.id})">Remove</button>
- </div>`).join('')||'<div class="empty">Your wardrobe is empty. Add your first clothing item above!</div>';
+ const grid=document.getElementById("wardrobeGrid");
+ if(!data.clothes.length){
+  grid.innerHTML='<div class="card empty">Your wardrobe is waiting for its first item. Add a clothing photo above.</div>';
+  return;
+ }
+ grid.innerHTML=data.clothes.map((c,i)=>`
+  <div class="card">
+   ${c.photo?`<img class="item-photo" src="${c.photo}" alt="${escapeHTML(c.name)}">`:""}
+   <h3>${escapeHTML(c.name)}</h3>
+   <p class="muted">${escapeHTML(c.category)}</p>
+   <button class="btn danger small" onclick="removeClothing(${i})">Remove</button>
+  </div>
+ `).join("");
 }
-function renderOutfitChoices(){
- $('outfitChoices').innerHTML=data.clothes.map(c=>`
- <label style="display:block;padding:8px">
- <input type="checkbox" class="outfitCheck" value="${c.id}" style="width:auto;margin-right:9px">
- ${escapeHTML(c.name)} · ${escapeHTML(c.category)}
- </label>`).join('')||'<p>Add clothes to your wardrobe before creating an outfit.</p>';
+
+function removeClothing(i){
+ if(!confirm("Remove this item from your wardrobe?"))return;
+ data.clothes.splice(i,1);save();renderWardrobe();
 }
-function saveOutfit(){
- const ids=[...document.querySelectorAll('.outfitCheck:checked')].map(x=>Number(x.value));
- if(!ids.length){toast('Choose at least one clothing item.');return}
- const name=$('outfitName').value.trim()||'My outfit';
- data.outfits.push({id:Date.now(),name,ids});
- save('outfits',data.outfits);$('outfitName').value='';
- renderAll();toast('Outfit saved!');
+
+function savePlan(){
+ const name=document.getElementById("planName").value.trim();
+ if(!name){alert("Give your outfit a name.");return;}
+ data.plans.push({
+  name,
+  top:document.getElementById("planTop").value,
+  bottom:document.getElementById("planBottom").value,
+  shoes:document.getElementById("planShoes").value,
+  accessories:document.getElementById("planAccessories").value,
+  notes:document.getElementById("planNotes").value
+ });
+ addXP(5);renderPlans();alert("Outfit plan saved!");
 }
-function deleteOutfit(id){
- data.outfits=data.outfits.filter(o=>o.id!==id);
- save('outfits',data.outfits);renderAll();
+
+function renderPlans(){
+ const el=document.getElementById("plansList");
+ el.innerHTML=data.plans.length?data.plans.map((p,i)=>`
+  <div class="card">
+   <h2>${escapeHTML(p.name)}</h2>
+   <p>Top: ${escapeHTML(p.top)}</p>
+   <p>Bottom: ${escapeHTML(p.bottom)}</p>
+   <p>Shoes: ${escapeHTML(p.shoes)}</p>
+   <p>Accessories: ${escapeHTML(p.accessories)}</p>
+   <p>${escapeHTML(p.notes)}</p>
+   <button class="btn danger small" onclick="removePlan(${i})">Delete</button>
+  </div>`).join(""):'<div class="card empty">No outfits planned yet.</div>';
 }
-function renderOutfits(){
- $('outfitList').innerHTML=data.outfits.map(o=>{
-  const pieces=o.ids.map(id=>data.clothes.find(c=>c.id===id)).filter(Boolean);
-  return `<div class="card"><h3>${escapeHTML(o.name)}</h3>
-  ${pieces.map(c=>`<span class="tag">${escapeHTML(c.name)}</span>`).join('')}
-  <button class="btn secondary" onclick="deleteOutfit(${o.id})">Delete outfit</button></div>`;
- }).join('')||'<div class="empty">Your saved outfits will appear here.</div>';
+
+function removePlan(i){
+ data.plans.splice(i,1);save();renderPlans();
 }
-const questTemplates=[
- {name:'Explore your fitness world',desc:'Start a guided workout.',reward:25},
- {name:'Build your wardrobe',desc:'Add a clothing item.',reward:15},
- {name:'Plan a look',desc:'Save an outfit.',reward:15},
- {name:'Check your progress',desc:'Visit your profile.',reward:10}
+
+const quests=[
+ {name:"Complete a guided workout",description:"Finish one workout session.",xp:30},
+ {name:"Build your wardrobe",description:"Add your first clothing item.",xp:15},
+ {name:"Scan your style",description:"Save an outfit scan.",xp:20},
+ {name:"Plan a new look",description:"Create an outfit plan.",xp:15}
 ];
+
 function renderQuests(){
- $('questList').innerHTML=questTemplates.map((q,i)=>{
- const done=data.quests.includes(i);
- return `<div class="card" style="margin-bottom:12px">
- <div class="row"><h3>${q.name}</h3><span class="tag">${q.reward} XP</span></div>
- <p>${q.desc}</p>
- <button class="btn ${done?'secondary':''}" ${done?'disabled':''} onclick="completeQuest(${i})">${done?'Completed ✓':'Complete quest'}</button>
- </div>`;
- }).join('');
+ document.getElementById("questList").innerHTML=quests.map((q,i)=>{
+  const done=data.quests.includes(i);
+  return `<div class="card">
+   <div class="workout">
+    <div><h3>${escapeHTML(q.name)}</h3><p>${escapeHTML(q.description)}</p><div class="muted">${q.xp} XP</div></div>
+    <button class="btn small ${done?"secondary":""}" ${done?"disabled":""} onclick="completeQuest(${i})">${done?"Completed":"Complete"}</button>
+   </div>
+  </div>`;
+ }).join("");
 }
+
 function completeQuest(i){
  if(data.quests.includes(i))return;
- data.quests.push(i);save('quests',data.quests);
- award(questTemplates[i].reward);renderQuests();
+ data.quests.push(i);addXP(quests[i].xp);renderQuests();
 }
-function showStyleIdeas(){
- $('styleIdeas').innerHTML=`
- <h2>Style inspiration</h2>
- <div class="grid">
-  <div class="card"><h3>Streetwear</h3><p>Relaxed layers, sneakers and statement pieces.</p></div>
-  <div class="card"><h3>Minimal</h3><p>Simple combinations and clean color palettes.</p></div>
-  <div class="card"><h3>Sporty</h3><p>Comfortable athletic-inspired everyday looks.</p></div>
-  <div class="card"><h3>Smart casual</h3><p>Mix relaxed basics with polished pieces.</p></div>
- </div>`;
-}
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+
 function saveProfile(){
- data.name=$('nameInput').value.trim()||'STRIDE Member';
- save('name',data.name);renderAll();toast('Profile updated!');
+ data.profile.name=document.getElementById("profileName").value;
+ data.profile.activity=document.getElementById("favoriteActivity").value;
+ data.profile.theme=document.getElementById("themeSelect").value;
+ applyTheme();save();
+ alert("Profile saved!");
 }
-function changeTheme(color){
- data.accent=color;document.documentElement.style.setProperty('--accent',color);
- save('accent',color);
+
+function applyTheme(){
+ const themes={
+  purple:["#a78bfa","#65e5c1"],
+  blue:["#65a8fa","#65e5c1"],
+  green:["#65e5a0","#9bdbfa"]
+ };
+ const colors=themes[data.profile.theme]||themes.purple;
+ document.documentElement.style.setProperty("--accent",colors[0]);
+ document.documentElement.style.setProperty("--accent2",colors[1]);
 }
-function resetData(){
- if(!confirm('Reset all STRIDE 6.6 saved data? This cannot be undone.'))return;
- ['xp','done','clothes','outfits','quests','name','accent'].forEach(k=>localStorage.removeItem('stride66_'+k));
- location.reload();
+
+function renderProfile(){
+ document.getElementById("profileName").value=data.profile.name||"";
+ document.getElementById("favoriteActivity").value=data.profile.activity||"Walking";
+ document.getElementById("themeSelect").value=data.profile.theme||"purple";
+ document.getElementById("profileStats").innerHTML=
+ `Level: ${Math.floor(data.xp/100)+1}<br>
+ Total XP: ${data.xp}<br>
+ Workouts: ${data.workouts.length}<br>
+ Clothing items: ${data.clothes.length}<br>
+ Saved outfits: ${data.scans.length}`;
 }
-function renderAll(){
- $('homeXP').textContent=data.xp;$('homeLevel').textContent=level();$('homeDone').textContent=data.done;
- $('profileXP').textContent=data.xp;$('profileDone').textContent=data.done;
- $('profileClothes').textContent=data.clothes.length;
- $('profileName').textContent=data.name;$('profileAvatar').textContent=data.name.charAt(0).toUpperCase();
- $('profileLevel').textContent='LEVEL '+level();$('nameInput').value=data.name;
- $('questLevel').textContent='Level '+level();
- $('xpBar').style.width=(data.xp%100)+'%';
- $('xpText').textContent=(data.xp%100)+' / 100 XP to next level';
- renderWorkouts();renderWardrobe();renderOutfitChoices();renderOutfits();renderQuests();
-}
-document.documentElement.style.setProperty('--accent',data.accent);
-$('themeSelect').value=data.accent;
-renderAll();
+
+applyTheme();
+updateDashboard();
+renderFitness();
 </script>
 </body>
 </html>
