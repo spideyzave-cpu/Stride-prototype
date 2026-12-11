@@ -154,7 +154,54 @@ input {
 
 <nav>
   <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('fitness',this)">Fitness</button>
+  
+function getFitnessData() {
+  return JSON.parse(localStorage.getItem('strideFitness') || '{"count":0,"history":[]}');
+}
+
+function updateFitness() {
+  const data = getFitnessData();
+
+  document.getElementById('workoutCount').textContent = data.count;
+
+  document.getElementById('fitnessProgress').style.width =
+    Math.min(data.count * 10, 100) + '%';
+
+  document.getElementById('fitnessMessage').textContent =
+    data.count === 0
+      ? 'Your journey starts here.'
+      : 'Great progress. Keep going at your own pace!';
+
+  const history = document.getElementById('fitnessHistory');
+
+  history.innerHTML = '';
+
+  if (data.history.length === 0) {
+    history.innerHTML = '<li>No sessions completed yet.</li>';
+  }
+
+  data.history.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    history.appendChild(li);
+  });
+}
+
+function logWorkout(name) {
+  const data = getFitnessData();
+
+  data.count++;
+  data.history.unshift(name + ' — Completed');
+
+  localStorage.setItem('strideFitness', JSON.stringify(data));
+
+  updateFitness();
+
+  alert('Session completed! Great work!');
+}
+
+updateFitness();
+
   <button onclick="showPage('style',this)">Style</button>
   <button onclick="showPage('scanner',this)">Fit Scanner</button>
   <button onclick="showPage('quests',this)">Quests</button>
