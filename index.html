@@ -59,6 +59,7 @@ button {
   color: white;
   font-weight: bold;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 nav button.active,
@@ -140,6 +141,14 @@ input {
   color: white;
 }
 
+ul {
+  padding: 15px 20px;
+}
+
+li {
+  margin: 8px 0;
+  color: #cbd5e1;
+}
 </style>
 </head>
 
@@ -154,206 +163,184 @@ input {
 
 <nav>
   <button class="active" onclick="showPage('home',this)">Home</button>
-  
-function getFitnessData() {
-  return JSON.parse(localStorage.getItem('strideFitness') || '{"count":0,"history":[]}');
-}
-
-function updateFitness() {
-  const data = getFitnessData();
-
-  document.getElementById('workoutCount').textContent = data.count;
-
-  document.getElementById('fitnessProgress').style.width =
-    Math.min(data.count * 10, 100) + '%';
-
-  document.getElementById('fitnessMessage').textContent =
-    data.count === 0
-      ? 'Your journey starts here.'
-      : 'Great progress. Keep going at your own pace!';
-
-  const history = document.getElementById('fitnessHistory');
-
-  history.innerHTML = '';
-
-  if (data.history.length === 0) {
-    history.innerHTML = '<li>No sessions completed yet.</li>';
-  }
-
-  data.history.forEach(item => {
-    const li = document.createElement('li');
-    li.textContent = item;
-    history.appendChild(li);
-  });
-}
-
-function logWorkout(name) {
-  const data = getFitnessData();
-
-  data.count++;
-  data.history.unshift(name + ' — Completed');
-
-  localStorage.setItem('strideFitness', JSON.stringify(data));
-
-  updateFitness();
-
-  alert('Session completed! Great work!');
-}
-
-updateFitness();
-
+  <button onclick="showPage('fitness',this)">Fitness</button>
   <button onclick="showPage('style',this)">Style</button>
   <button onclick="showPage('scanner',this)">Fit Scanner</button>
   <button onclick="showPage('quests',this)">Quests</button>
 </nav>
 
 <!-- HOME -->
-
 <section id="home" class="page active">
 
-<h2>Your Dashboard</h2>
+  <h2>Your Dashboard</h2>
 
-<div class="card">
-  <p class="muted">YOUR PLAYER LEVEL</p>
-  <div class="stat">Level 1</div>
-  <p class="muted">420 / 1,000 XP</p>
-  <div class="xp">
-    <div class="xp-fill"></div>
+  <div class="card">
+    <p class="muted">YOUR PLAYER LEVEL</p>
+    <div class="stat">Level 1</div>
+    <p class="muted">420 / 1,000 XP</p>
+    <div class="xp">
+      <div class="xp-fill"></div>
+    </div>
   </div>
-</div>
 
-<div class="card">
-  <p class="muted">YOUR JOURNEY</p>
-  <div class="stat">2 / 5</div>
-  <p class="muted">Every small win moves you forward.</p>
-</div>
+  <div class="card">
+    <p class="muted">YOUR JOURNEY</p>
+    <div class="stat">2 / 5</div>
+    <p class="muted">Every small win moves you forward.</p>
+  </div>
 
-<h2>Daily Quests</h2>
+  <h2>Daily Quests</h2>
 
-<div class="card quest">
-  <span>Complete a workout</span>
-  <strong>+50 XP</strong>
-</div>
+  <div class="card quest">
+    <span>Complete a workout</span>
+    <strong>+50 XP</strong>
+  </div>
 
-<div class="card quest">
-  <span>Plan an outfit</span>
-  <strong>+25 XP</strong>
-</div>
+  <div class="card quest">
+    <span>Plan an outfit</span>
+    <strong>+25 XP</strong>
+  </div>
 
-<div class="card quest">
-  <span>Learn something new</span>
-  <strong>+25 XP</strong>
-</div>
+  <div class="card quest">
+    <span>Learn something new</span>
+    <strong>+25 XP</strong>
+  </div>
 
 </section>
 
 <!-- FITNESS -->
-
 <section id="fitness" class="page">
 
-<h2>Fitness Center</h2>
+  <h2>Fitness Center</h2>
 
-<div class="card">
-  <h3>Your Movement Journey</h3>
-  <p class="muted">
-    Build consistency, explore workouts, and track your personal progress.
-  </p>
-</div>
+  <div class="card">
+    <p class="muted">YOUR FITNESS JOURNEY</p>
+    <div class="stat" id="workoutCount">0</div>
+    <p class="muted">Completed sessions</p>
 
-<div class="card">
-  <h3>Starter Workout</h3>
-  <p class="muted">
-    A beginner-friendly movement session.
-  </p>
-  <br>
-  <button class="primary" onclick="alert('Workout feature coming soon!')">
-    Start Workout
-  </button>
-</div>
+    <div class="xp">
+      <div class="xp-fill" id="fitnessProgress" style="width:0%"></div>
+    </div>
 
-<div class="card">
-  <h3>Progress</h3>
-  <p class="muted">Your fitness milestones will appear here.</p>
-</div>
+    <p class="muted" id="fitnessMessage">
+      Every step counts.
+    </p>
+  </div>
+
+  <h2>Choose Your Session</h2>
+
+  <div class="card">
+    <h3>🚶 Walking Session</h3>
+    <p class="muted">A comfortable walk at your own pace.</p>
+    <br>
+    <button class="primary" onclick="logWorkout('Walking Session')">
+      Complete Session
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🧘 Mobility Session</h3>
+    <p class="muted">Gentle movement and stretching.</p>
+    <br>
+    <button class="primary" onclick="logWorkout('Mobility Session')">
+      Complete Session
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🏋️ Strength Basics</h3>
+    <p class="muted">
+      A beginner-friendly introduction to strength exercises.
+      Take breaks whenever needed.
+    </p>
+    <br>
+    <button class="primary" onclick="logWorkout('Strength Basics')">
+      Complete Session
+    </button>
+  </div>
+
+  <h2>Recent Activity</h2>
+
+  <div class="card">
+    <ul id="fitnessHistory">
+      <li class="muted">Your completed sessions will appear here.</li>
+    </ul>
+  </div>
 
 </section>
 
 <!-- STYLE -->
-
 <section id="style" class="page">
 
-<h2>Digital Wardrobe</h2>
+  <h2>Digital Wardrobe</h2>
 
-<div class="card">
-  <h3>Your Closet</h3>
-  <p class="muted">
-    Organize your clothes and build outfits in one place.
-  </p>
+  <div class="card">
+    <h3>Your Closet</h3>
+    <p class="muted">
+      Organize your clothes and build outfits in one place.
+    </p>
 
-  <input id="itemInput" placeholder="Enter a clothing item">
+    <input id="itemInput" placeholder="Enter a clothing item">
 
-  <button class="primary" onclick="addItem()">
-    Add to Wardrobe
-  </button>
+    <button class="primary" onclick="addItem()">
+      Add to Wardrobe
+    </button>
 
-  <ul id="wardrobe" style="padding:20px">
-  </ul>
-</div>
+    <ul id="wardrobe"></ul>
+  </div>
 
-<div class="card">
-  <h3>Outfit Planner</h3>
-  <p class="muted">
-    Outfit planning and outfit inspiration are coming soon.
-  </p>
-</div>
+  <div class="card">
+    <h3>Outfit Planner</h3>
+    <p class="muted">
+      Outfit planning and outfit inspiration are coming soon.
+    </p>
+  </div>
 
 </section>
 
 <!-- FIT SCANNER -->
-
 <section id="scanner" class="page">
 
-<h2>AI Fit Scanner</h2>
+  <h2>AI Fit Scanner</h2>
 
-<div class="card">
-  <h3>Discover Your Style</h3>
-  <p class="muted">
-    Get feedback on outfit coordination, color combinations,
-    and styling choices.
-  </p>
+  <div class="card">
+    <h3>Discover Your Style</h3>
+    <p class="muted">
+      Get feedback on outfit coordination, color combinations,
+      and styling choices.
+    </p>
 
-  <br>
+    <br>
 
-  <div class="stat">Coming Soon</div>
+    <div class="stat">Coming Soon</div>
 
-  <p class="muted">
-    Photo uploads and AI-powered outfit feedback will be
-    added in a future update.
-  </p>
-</div>
+    <p class="muted">
+      Photo uploads and AI-powered outfit feedback will be
+      added in a future update.
+    </p>
+  </div>
 
 </section>
 
 <!-- QUESTS -->
-
 <section id="quests" class="page">
 
-<h2>Your Quests</h2>
+  <h2>Your Quests</h2>
 
-<div class="card quest">
-  <span>Try a new activity</span>
-  <button onclick="completeQuest(this)">Complete</button>
-</div>
+  <div class="card quest">
+    <span>Try a new activity</span>
+    <button onclick="completeQuest(this)">Complete</button>
+  </div>
 
-<div class="card quest">
-  <span>Organize your wardrobe</span>
-  <button onclick="completeQuest(this)">Complete</button>
-</div>
+  <div class="card quest">
+    <span>Organize your wardrobe</span>
+    <button onclick="completeQuest(this)">Complete</button>
+  </div>
 
-<div class="card quest">
-  <span>Learn something new</span>
-  <button onclick="completeQuest(this)">Complete</button>
-</div>
+  <div class="card quest">
+    <span>Learn something new</span>
+    <button onclick="completeQuest(this)">Complete</button>
+  </div>
 
 </section>
 
@@ -365,6 +352,7 @@ updateFitness();
 
 <script>
 
+// NAVIGATION
 function showPage(id, button) {
   document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
@@ -378,6 +366,69 @@ function showPage(id, button) {
   button.classList.add('active');
 }
 
+// FITNESS DATA
+function getFitnessData() {
+  try {
+    return JSON.parse(
+      localStorage.getItem('strideFitness') ||
+      '{"count":0,"history":[]}'
+    );
+  } catch (error) {
+    return { count: 0, history: [] };
+  }
+}
+
+// UPDATE FITNESS DISPLAY
+function updateFitness() {
+  const data = getFitnessData();
+
+  document.getElementById('workoutCount').textContent =
+    data.count;
+
+  document.getElementById('fitnessProgress').style.width =
+    Math.min(data.count * 10, 100) + '%';
+
+  document.getElementById('fitnessMessage').textContent =
+    data.count === 0
+      ? 'Your journey starts here.'
+      : 'Great progress. Keep going at your own pace!';
+
+  const history = document.getElementById('fitnessHistory');
+  history.innerHTML = '';
+
+  if (data.history.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'No sessions completed yet.';
+    history.appendChild(li);
+  }
+
+  data.history.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    history.appendChild(li);
+  });
+}
+
+// COMPLETE FITNESS SESSION
+function logWorkout(name) {
+  const data = getFitnessData();
+
+  data.count++;
+  data.history.unshift(name + ' — Completed');
+
+  data.history = data.history.slice(0, 10);
+
+  localStorage.setItem(
+    'strideFitness',
+    JSON.stringify(data)
+  );
+
+  updateFitness();
+
+  alert('Session completed! Great work!');
+}
+
+// ADD WARDROBE ITEM
 function addItem() {
   const input = document.getElementById('itemInput');
   const value = input.value.trim();
@@ -391,14 +442,19 @@ function addItem() {
   item.textContent = value;
 
   document.getElementById('wardrobe').appendChild(item);
+
   input.value = '';
 }
 
+// COMPLETE QUEST
 function completeQuest(button) {
   button.textContent = 'Completed!';
   button.disabled = true;
   button.style.opacity = '0.6';
 }
+
+// LOAD FITNESS DATA
+updateFitness();
 
 </script>
 
