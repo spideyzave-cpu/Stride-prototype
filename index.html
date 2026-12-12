@@ -1,169 +1,449 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090911">
-<title>STRIDE 13.2 — Your Life. Your Level.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>STRIDE 14.0 — Your Life. Your Level.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
---bg:#090911;--panel:#151521;--panel2:#1c1c2a;
---orange:#ff7138;--orange2:#ff9b56;--text:#f6f4f7;
---muted:#9998aa;--border:rgba(255,255,255,.09);
---green:#50dda0;--red:#ff7373;--gold:#ffd36b
+--bg:#08090d;
+--surface:#101219;
+--panel:#141720;
+--panel2:#1a1e29;
+--panel3:#202532;
+--orange:#ff7138;
+--orange2:#ff9b56;
+--text:#f7f7fa;
+--muted:#9298a8;
+--border:rgba(255,255,255,.075);
+--green:#50dda0;
+--red:#ff7373;
+--gold:#ffd36b;
+--radius:22px;
+--shadow:0 18px 50px rgba(0,0,0,.25);
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(255,113,56,.18),transparent 55%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+html{scroll-behavior:smooth}
+body{
+margin:0;min-height:100vh;
+background:
+radial-gradient(ellipse at 50% -20%,rgba(255,113,56,.13),transparent 48%),
+radial-gradient(ellipse at 100% 50%,rgba(88,78,130,.055),transparent 45%),
+var(--bg);
+color:var(--text);
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;
+}
 button,input,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;transition:transform .18s,border-color .18s,background .18s,opacity .18s}
+button:active{transform:scale(.98)}
 .hidden{display:none!important}
-#app{max-width:1100px;margin:auto;padding:20px}
-.logo{font-size:27px;font-weight:950;letter-spacing:5px}
+#app{max-width:1120px;margin:auto;padding:22px 24px 110px}
+.logo{
+font-size:27px;font-weight:1000;letter-spacing:5px;
+color:#fff;text-shadow:0 0 25px rgba(255,113,56,.12)
+}
 .logo span{color:var(--orange)}
 .muted{color:var(--muted)}
 .small{font-size:12px}
-.panel{background:linear-gradient(145deg,#191927,#10101a);border:1px solid var(--border);border-radius:19px;padding:20px}
-.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-.auth-card{width:100%;max-width:420px;background:rgba(19,19,31,.96);border:1px solid var(--border);border-radius:25px;padding:30px;box-shadow:0 25px 90px rgba(0,0,0,.45)}
-.auth-card .logo{text-align:center;font-size:35px}
-.tagline{text-align:center;color:var(--muted);margin:10px 0 27px}
-.tabs{display:flex;gap:8px;margin-bottom:22px}
-.tab{flex:1;padding:12px;border-radius:11px;border:1px solid var(--border);background:#20202d;color:var(--muted)}
-.tab.active{background:rgba(255,113,56,.15);border-color:var(--orange);color:white}
-.field{margin:14px 0}
-.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
-.field input,.field select{width:100%;padding:14px;border-radius:11px;border:1px solid var(--border);background:#0b0b14;color:white;outline:none}
-.field input:focus,.field select:focus{border-color:var(--orange)}
-.primary{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(100deg,var(--orange),var(--orange2));color:#160d09;font-weight:900;margin-top:12px}
-.primary:disabled{opacity:.5;cursor:wait}
-.secondary,.outline{padding:12px 15px;border-radius:11px;border:1px solid var(--border);background:#242433;color:white}
-.danger{padding:9px 12px;border-radius:9px;border:1px solid rgba(255,115,115,.25);background:rgba(255,115,115,.1);color:#ff9292}
-.message{padding:12px;border-radius:10px;margin-top:15px;font-size:13px;line-height:1.5;display:none}
+.panel{
+background:linear-gradient(145deg,rgba(25,29,40,.96),rgba(15,18,26,.98));
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:21px;
+box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+.auth-wrap{
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+padding:22px;
+background:
+radial-gradient(ellipse at 50% 15%,rgba(255,113,56,.18),transparent 42%),
+var(--bg)
+}
+.auth-card{
+width:100%;max-width:430px;
+background:linear-gradient(145deg,#171b25,#10131b);
+border:1px solid rgba(255,255,255,.1);
+border-radius:28px;padding:32px;
+box-shadow:0 30px 100px rgba(0,0,0,.55);
+}
+.auth-card .logo{text-align:center;font-size:39px;letter-spacing:7px}
+.tagline{text-align:center;color:var(--muted);margin:12px 0 30px;font-size:11px;letter-spacing:3px}
+.tabs{display:flex;gap:8px;margin-bottom:23px;padding:5px;background:#0c0f15;border-radius:14px}
+.tab{
+flex:1;padding:13px;border-radius:10px;border:1px solid transparent;
+background:transparent;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.7px
+}
+.tab.active{
+background:linear-gradient(110deg,rgba(255,113,56,.2),rgba(255,155,86,.08));
+border-color:rgba(255,113,56,.4);color:white;
+}
+.field{margin:15px 0}
+.field label{
+display:block;font-size:10px;color:#a8adba;margin-bottom:9px;
+font-weight:800;letter-spacing:1.5px
+}
+.field input,.field select{
+width:100%;padding:15px 16px;border-radius:13px;
+border:1px solid rgba(255,255,255,.09);
+background:#0b0e15;color:white;outline:none;
+transition:border-color .2s,box-shadow .2s
+}
+.field input:focus,.field select:focus{
+border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,113,56,.1)
+}
+.primary{
+width:100%;padding:15px 17px;border:0;border-radius:13px;
+background:linear-gradient(105deg,#ff7138,#ff9b56);
+color:#1b0d07;font-weight:950;letter-spacing:.7px;
+box-shadow:0 8px 25px rgba(255,113,56,.18);
+margin-top:12px
+}
+.primary:hover{filter:brightness(1.07);box-shadow:0 10px 30px rgba(255,113,56,.25)}
+.primary:disabled{opacity:.5;cursor:wait;box-shadow:none}
+.secondary,.outline{
+padding:12px 16px;border-radius:12px;
+border:1px solid rgba(255,255,255,.1);
+background:#202532;color:white;font-size:12px;font-weight:800;
+}
+.secondary:hover,.outline:hover{border-color:rgba(255,113,56,.5);background:#282d3a}
+.outline{background:transparent}
+.danger{
+padding:9px 12px;border-radius:10px;
+border:1px solid rgba(255,115,115,.25);
+background:rgba(255,115,115,.1);color:#ff9292;font-size:11px;font-weight:800
+}
+.message{
+padding:13px 14px;border-radius:12px;margin-top:15px;
+font-size:13px;line-height:1.5;display:none
+}
 .message.show{display:block}
-.message.error{background:rgba(255,70,70,.12);color:#ff9b9b}
-.message.success{background:rgba(80,221,160,.12);color:var(--green)}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.status{color:var(--green);font-size:11px;letter-spacing:1px;font-weight:bold}
-.hero{border-radius:23px;padding:28px;background:radial-gradient(circle at 90% 10%,rgba(255,113,56,.3),transparent 35%),linear-gradient(120deg,#211a22,#151522);border:1px solid rgba(255,113,56,.2);margin-bottom:20px}
-.hero h1{font-size:34px;margin:10px 0}
-.hero p{color:var(--muted);line-height:1.5}
-.eyebrow{color:var(--orange);font-size:11px;font-weight:bold;letter-spacing:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-.stat strong{display:block;font-size:27px;margin:8px 0}
-.stat span{font-size:11px;color:var(--muted)}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px}
-.section-title h2{font-size:18px;margin:0}
-.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.module{min-height:140px;cursor:pointer;transition:.2s}
-.module:hover{border-color:rgba(255,113,56,.5);transform:translateY(-2px)}
-.module .emoji{font-size:27px}
-.module h3{margin:13px 0 7px}
-.module p{font-size:12px;color:var(--muted);line-height:1.5}
-.module .arrow{color:var(--orange);font-size:12px}
-.progress{height:7px;background:#292938;border-radius:10px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width .3s}
-.page{display:none}
+.message.error{background:rgba(255,70,70,.12);color:#ff9b9b;border:1px solid rgba(255,70,70,.18)}
+.message.success{background:rgba(80,221,160,.1);color:var(--green);border:1px solid rgba(80,221,160,.16)}
+.topbar{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin-bottom:25px;padding:7px 2px 17px;
+border-bottom:1px solid var(--border)
+}
+.status{color:var(--green);font-size:10px;letter-spacing:1.5px;font-weight:900;margin-bottom:8px}
+.hero{
+position:relative;overflow:hidden;
+border-radius:27px;padding:31px;
+background:
+radial-gradient(circle at 92% 10%,rgba(255,113,56,.25),transparent 34%),
+radial-gradient(circle at 0% 100%,rgba(255,155,86,.07),transparent 42%),
+linear-gradient(120deg,#20202a,#141720 68%,#171721);
+border:1px solid rgba(255,113,56,.2);
+margin-bottom:20px;box-shadow:var(--shadow)
+}
+.hero:after{
+content:"";position:absolute;width:210px;height:210px;border-radius:50%;
+border:1px solid rgba(255,113,56,.08);right:-80px;bottom:-120px;
+box-shadow:0 0 0 25px rgba(255,113,56,.025),0 0 0 55px rgba(255,113,56,.018);
+pointer-events:none
+}
+.hero h1{
+font-size:clamp(28px,5vw,42px);line-height:1.08;
+letter-spacing:-1.5px;margin:13px 0 12px;font-weight:950
+}
+.hero p{color:#a9adba;line-height:1.65;max-width:590px;font-size:14px}
+.eyebrow{
+color:var(--orange);font-size:10px;font-weight:950;
+letter-spacing:2.3px;text-transform:uppercase
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}
+.stat{
+position:relative;overflow:hidden;
+background:linear-gradient(145deg,#191e29,#11151d);
+border:1px solid var(--border);border-radius:19px;padding:18px
+}
+.stat:after{
+content:"";position:absolute;width:65px;height:65px;right:-30px;top:-30px;
+background:rgba(255,113,56,.07);border-radius:50%
+}
+.stat strong{display:block;font-size:29px;margin:9px 0 5px;letter-spacing:-1px}
+.stat span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px}
+.section-title{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;margin:28px 0 14px
+}
+.section-title h2{font-size:16px;margin:0;font-weight:900;letter-spacing:.3px}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.module{
+min-height:155px;cursor:pointer;position:relative;overflow:hidden;
+transition:transform .2s,border-color .2s,background .2s;
+}
+.module:hover{border-color:rgba(255,113,56,.45);transform:translateY(-3px)}
+.module .emoji{
+width:47px;height:47px;display:grid;place-items:center;
+font-size:24px;border-radius:15px;
+background:linear-gradient(145deg,rgba(255,113,56,.18),rgba(255,113,56,.045));
+border:1px solid rgba(255,113,56,.13)
+}
+.module h3{margin:14px 0 7px;font-size:14px;letter-spacing:.3px}
+.module p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 13px}
+.module .arrow{color:var(--orange);font-size:10px;font-weight:950;letter-spacing:1px}
+.progress{
+height:8px;background:#292e3a;border-radius:20px;overflow:hidden;margin-top:13px
+}
+.progress div{
+height:100%;width:0%;
+background:linear-gradient(90deg,#ff7138,#ffad68);
+border-radius:20px;transition:width .35s;
+box-shadow:0 0 14px rgba(255,113,56,.35)
+}
+.page{display:none;animation:pageIn .25s ease}
 .page.active{display:block}
+@keyframes pageIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .back{margin-bottom:17px}
 .profile-line{display:flex;align-items:center;gap:14px}
-.avatar{width:53px;height:53px;border-radius:17px;background:linear-gradient(135deg,var(--orange),#a43e25);display:grid;place-items:center;font-size:22px;font-weight:bold}
-.quest{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}
+.avatar{
+width:56px;height:56px;border-radius:18px;
+background:linear-gradient(135deg,#ff7138,#a43e25);
+display:grid;place-items:center;font-size:22px;font-weight:950;
+box-shadow:0 8px 24px rgba(255,113,56,.18)
+}
+.quest{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;padding:15px 0;border-bottom:1px solid var(--border)
+}
 .quest:last-child{border:0}
-.upload-area{border:2px dashed rgba(255,113,56,.45);border-radius:18px;padding:25px 16px;text-align:center;background:rgba(255,113,56,.045)}
-.upload-area .upload-icon{font-size:40px}
-.upload-area p{color:var(--muted);font-size:13px;line-height:1.5}
-.preview{width:100%;max-height:340px;object-fit:contain;background:#08080e;border-radius:15px;border:1px solid var(--border)}
+.quest strong{color:#fff}
+.upload-area{
+border:1px dashed rgba(255,113,56,.45);border-radius:19px;
+padding:27px 16px;text-align:center;
+background:linear-gradient(145deg,rgba(255,113,56,.07),rgba(255,113,56,.015))
+}
+.upload-area .upload-icon{font-size:38px;margin-bottom:8px}
+.upload-area p{color:var(--muted);font-size:13px;line-height:1.6}
+.preview{
+width:100%;max-height:350px;object-fit:contain;
+background:#080a10;border-radius:16px;border:1px solid var(--border)
+}
 .wardrobe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
-.clothing-card{overflow:hidden;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:16px}
-.clothing-card img{width:100%;height:190px;object-fit:cover;background:#0a0a12;display:block}
-.clothing-info{padding:13px}
-.clothing-info h3{font-size:14px;margin:0 0 7px;overflow-wrap:anywhere}
-.category{display:inline-block;color:var(--orange);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
-.empty-state{text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:16px}
+.clothing-card{
+overflow:hidden;background:linear-gradient(145deg,#1a1f2a,#11151d);
+border:1px solid var(--border);border-radius:17px
+}
+.clothing-card img{
+width:100%;height:190px;object-fit:cover;background:#0a0d13;display:block
+}
+.clothing-info{padding:14px}
+.clothing-info h3{font-size:14px;margin:0 0 11px;overflow-wrap:anywhere}
+.category{
+display:inline-block;color:var(--orange);font-size:9px;
+text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-weight:900
+}
+.empty-state{
+text-align:center;padding:38px 16px;color:var(--muted);
+border:1px dashed var(--border);border-radius:18px;line-height:1.6
+}
 .empty-state .emoji{font-size:38px;margin-bottom:10px}
-.filter-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
-.filter-btn{flex-shrink:0;padding:9px 13px;border-radius:20px;border:1px solid var(--border);background:#1b1b29;color:var(--muted);font-size:11px}
-.filter-btn.active{background:rgba(255,113,56,.15);border-color:var(--orange);color:white}
-.fitness-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
-.fitness-nav button{padding:12px 5px;border-radius:12px;background:#1b1b29;color:var(--muted);border:1px solid var(--border);font-size:11px;font-weight:bold}
-.fitness-nav button.active{color:white;background:rgba(255,113,56,.16);border-color:var(--orange)}
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-btn{
+flex-shrink:0;padding:10px 14px;border-radius:20px;
+border:1px solid var(--border);background:#191e28;color:var(--muted);
+font-size:10px;font-weight:850;letter-spacing:.5px
+}
+.filter-btn.active{background:rgba(255,113,56,.16);border-color:var(--orange);color:white}
+.fitness-nav{
+display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0
+}
+.fitness-nav button{
+padding:13px 5px;border-radius:13px;background:#191e28;
+color:var(--muted);border:1px solid var(--border);font-size:10px;font-weight:900
+}
+.fitness-nav button.active{
+color:white;background:rgba(255,113,56,.15);
+border-color:rgba(255,113,56,.55)
+}
 .fit-view{display:none}
-.fit-view.active{display:block}
-.fit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.fit-card{background:linear-gradient(145deg,#1b1b2a,#11111b);border:1px solid var(--border);border-radius:17px;padding:17px}
-.fit-card h3{margin:8px 0}
-.fit-card p{color:var(--muted);font-size:12px;line-height:1.5}
-.fit-icon{font-size:27px}
+.fit-view.active{display:block;animation:pageIn .2s ease}
+.fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fit-card{
+background:linear-gradient(145deg,#1b202c,#11151e);
+border:1px solid var(--border);border-radius:19px;padding:18px
+}
+.fit-card h3{margin:10px 0;font-size:15px}
+.fit-card p{color:var(--muted);font-size:12px;line-height:1.6}
+.fit-icon{
+width:45px;height:45px;display:grid;place-items:center;
+border-radius:14px;background:rgba(255,113,56,.11);font-size:24px
+}
 .fit-card .primary{margin-top:8px}
-.workout-card{border:1px solid var(--border);border-radius:16px;padding:17px;margin:12px 0;background:linear-gradient(120deg,#1a1a29,#11111a)}
-.workout-card h3{margin:4px 0 8px}
-.workout-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:10px 0}
-.pill{display:inline-block;padding:6px 9px;border-radius:20px;background:rgba(255,113,56,.12);color:var(--orange);font-size:10px}
-.exercise-row{padding:14px 0;border-bottom:1px solid var(--border)}
+.workout-card{
+border:1px solid var(--border);border-radius:18px;padding:19px;
+margin:12px 0;background:linear-gradient(120deg,#1a1f2b,#11151d)
+}
+.workout-card h3{margin:12px 0 8px}
+.workout-meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 0}
+.pill{
+display:inline-block;padding:7px 10px;border-radius:20px;
+background:rgba(255,113,56,.12);color:var(--orange);
+font-size:9px;font-weight:900;letter-spacing:.7px
+}
+.exercise-row{padding:15px 0;border-bottom:1px solid var(--border)}
 .exercise-row:last-child{border:0}
-.exercise-row label{display:flex;align-items:center;gap:10px;font-weight:bold}
+.exercise-row label{display:flex;align-items:center;gap:11px;font-weight:800;font-size:13px}
 .exercise-row input{accent-color:var(--orange);width:19px;height:19px}
-.exercise-row p{margin:6px 0 0 29px;color:var(--muted);font-size:12px;line-height:1.5}
-.exercise-row .exercise-cue{color:var(--green);font-size:11px;margin:7px 0 0 29px}
-.timer{text-align:center;padding:22px;border-radius:17px;background:#0d0d16;border:1px solid rgba(255,113,56,.2);margin:15px 0}
-.timer-number{font-size:48px;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums}
-.history-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.exercise-row p{margin:7px 0 0 30px;color:var(--muted);font-size:12px;line-height:1.55}
+.exercise-row .exercise-cue{color:var(--green);font-size:11px;margin:7px 0 0 30px}
+.timer{
+text-align:center;padding:23px;border-radius:19px;
+background:linear-gradient(145deg,#0c1018,#121722);
+border:1px solid rgba(255,113,56,.2);margin:17px 0
+}
+.timer-number{font-size:50px;font-weight:950;color:var(--orange);font-variant-numeric:tabular-nums}
+.history-item{padding:15px 0;border-bottom:1px solid var(--border)}
 .history-item:last-child{border:0}
-.recovery-tip{padding:14px;border-radius:13px;background:rgba(80,221,160,.07);border:1px solid rgba(80,221,160,.16);margin:10px 0}
+.recovery-tip{
+padding:16px;border-radius:15px;
+background:rgba(80,221,160,.055);
+border:1px solid rgba(80,221,160,.14);margin:11px 0
+}
 .level-picker,.category-picker{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.level-btn,.category-btn{padding:10px 13px;border-radius:11px;border:1px solid var(--border);background:#1b1b29;color:var(--muted);font-size:11px;font-weight:bold}
-.level-btn.active,.category-btn.active{background:rgba(255,113,56,.17);border-color:var(--orange);color:white}
-.safety-note{padding:13px;border-radius:12px;background:rgba(80,221,160,.07);border:1px solid rgba(80,221,160,.16);color:var(--muted);font-size:12px;line-height:1.6;margin:14px 0}
+.level-btn,.category-btn{
+padding:11px 13px;border-radius:11px;border:1px solid var(--border);
+background:#191e28;color:var(--muted);font-size:10px;font-weight:850
+}
+.level-btn.active,.category-btn.active{
+background:rgba(255,113,56,.16);border-color:var(--orange);color:white
+}
+.safety-note{
+padding:14px;border-radius:13px;background:rgba(80,221,160,.055);
+border:1px solid rgba(80,221,160,.14);color:var(--muted);
+font-size:12px;line-height:1.65;margin:14px 0
+}
 .leader-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}
-.leader-tab{padding:13px;border:1px solid var(--border);border-radius:12px;background:#1b1b29;color:var(--muted);font-weight:bold}
-.leader-tab.active{background:rgba(255,113,56,.16);border-color:var(--orange);color:white}
+.leader-tab{
+padding:14px;border:1px solid var(--border);border-radius:13px;
+background:#191e28;color:var(--muted);font-weight:900;font-size:11px
+}
+.leader-tab.active{background:rgba(255,113,56,.15);border-color:var(--orange);color:white}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:9px;margin:22px 0}
-.podium-place{text-align:center;background:linear-gradient(160deg,#242435,#141420);border:1px solid var(--border);border-radius:16px;padding:15px 7px;min-width:0}
-.podium-place.first{border-color:rgba(255,211,107,.55);padding-top:24px;padding-bottom:23px}
+.podium-place{
+text-align:center;background:linear-gradient(160deg,#252b39,#141923);
+border:1px solid var(--border);border-radius:17px;padding:15px 7px;min-width:0
+}
+.podium-place.first{border-color:rgba(255,211,107,.5);padding-top:24px;padding-bottom:23px}
 .podium-medal{font-size:27px;margin-bottom:8px}
 .podium-place strong{display:block;overflow-wrap:anywhere;font-size:12px}
 .podium-place span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
-.podium-place .podium-rank{font-size:19px;color:var(--gold);font-weight:900;margin-bottom:8px}
-.leader-row{display:flex;align-items:center;gap:12px;padding:14px 10px;border-bottom:1px solid var(--border)}
+.podium-place .podium-rank{font-size:19px;color:var(--gold);font-weight:950;margin-bottom:8px}
+.leader-row{
+display:flex;align-items:center;gap:12px;padding:14px 10px;
+border-bottom:1px solid var(--border)
+}
 .leader-row:last-child{border-bottom:0}
-.leader-row.me{background:rgba(255,113,56,.09);border-radius:12px;border:1px solid rgba(255,113,56,.25)}
-.leader-rank{width:30px;flex-shrink:0;text-align:center;font-weight:900;color:var(--muted)}
-.leader-avatar{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#34344a,#1c1c2a);display:grid;place-items:center;font-weight:900;color:var(--orange);flex-shrink:0}
+.leader-row.me{background:rgba(255,113,56,.08);border-radius:13px;border:1px solid rgba(255,113,56,.23)}
+.leader-rank{width:30px;flex-shrink:0;text-align:center;font-weight:950;color:var(--muted)}
+.leader-avatar{
+width:40px;height:40px;border-radius:14px;
+background:linear-gradient(135deg,#343b4c,#1c2230);
+display:grid;place-items:center;font-weight:950;color:var(--orange);flex-shrink:0
+}
 .leader-details{flex:1;min-width:0}
 .leader-details strong{display:block;overflow-wrap:anywhere;font-size:13px}
 .leader-details span{font-size:11px;color:var(--muted)}
-.leader-xp{text-align:right;font-size:13px;font-weight:900;color:var(--orange);white-space:nowrap}
-.leader-xp small{display:block;color:var(--muted);font-weight:normal;font-size:10px;margin-top:3px}
+.leader-xp{text-align:right;font-size:13px;font-weight:950;color:var(--orange);white-space:nowrap}
+.leader-xp small{display:block;color:var(--muted);font-weight:normal;font-size:9px;margin-top:3px}
 .leader-search{display:flex;gap:8px}
-.leader-search input{flex:1;min-width:0;padding:13px;border-radius:11px;border:1px solid var(--border);background:#0b0b14;color:white}
-.leader-search button{padding:0 16px;border-radius:11px;border:0;background:var(--orange);color:#160d09;font-weight:900}
-.friend-card{padding:13px 0;border-bottom:1px solid var(--border)}
+.leader-search input{
+flex:1;min-width:0;padding:13px;border-radius:12px;
+border:1px solid var(--border);background:#0b0e15;color:white
+}
+.leader-search button{
+padding:0 16px;border-radius:12px;border:0;
+background:var(--orange);color:#160d09;font-weight:950;font-size:11px
+}
+.friend-card{padding:14px 0;border-bottom:1px solid var(--border)}
 .friend-card:last-child{border:0}
 .friend-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .friend-actions button{padding:8px 11px;border-radius:9px;font-size:11px}
-.player-self{padding:15px;border-radius:14px;background:rgba(255,113,56,.08);border:1px solid rgba(255,113,56,.25);margin-top:15px}
+.player-self{
+padding:16px;border-radius:15px;background:rgba(255,113,56,.08);
+border:1px solid rgba(255,113,56,.25);margin-top:15px
+}
 .player-self strong{color:var(--orange)}
-.leader-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px}
+.leader-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:13px}
 .fit-score-ring{text-align:center;padding:22px 10px}
-.fit-score-number{font-size:65px;font-weight:950;color:var(--orange)}
-.fit-color-chip{display:flex;align-items:center;gap:7px;background:#20202d;padding:8px 10px;border-radius:20px;font-size:11px}
+.fit-score-number{
+font-size:68px;font-weight:1000;color:var(--orange);
+letter-spacing:-3px;text-shadow:0 0 30px rgba(255,113,56,.16)
+}
+.fit-color-chip{
+display:flex;align-items:center;gap:7px;
+background:#202532;padding:8px 11px;border-radius:20px;font-size:11px
+}
 .fit-swatch{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
-footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
-@media(max-width:550px){
-#app{padding:16px}.stats{grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{padding:13px}.stat strong{font-size:21px}.hero h1{font-size:28px}
-.modules{gap:9px}.module{padding:15px;min-height:135px}
-.clothing-card img{height:155px}
-.fitness-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
-.fitness-nav button{font-size:9px;padding:11px 2px}
+footer{text-align:center;color:#656c7b;font-size:10px;padding:35px 0 10px;letter-spacing:1px}
+
+/* MOBILE NAVIGATION */
+.mobile-nav{
+display:none;position:fixed;z-index:50;bottom:0;left:0;right:0;
+padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+background:rgba(12,15,22,.94);
+backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+border-top:1px solid rgba(255,255,255,.09);
+grid-template-columns:repeat(5,1fr);
+}
+.mobile-nav button{
+background:transparent;border:0;color:#858b9a;
+display:flex;flex-direction:column;align-items:center;gap:5px;
+font-size:9px;font-weight:850;letter-spacing:.3px;padding:5px 1px
+}
+.mobile-nav button .nav-icon{font-size:19px;line-height:1.2}
+.mobile-nav button.active{color:var(--orange)}
+.mobile-nav button.active .nav-icon{filter:drop-shadow(0 0 7px rgba(255,113,56,.5))}
+@media(max-width:650px){
+#app{padding:16px 15px 115px}
+.topbar{margin-bottom:18px}
+.logo{font-size:24px}
+.hero{padding:24px 21px;border-radius:23px}
+.hero h1{font-size:31px}
+.hero p{font-size:13px}
+.stats{gap:8px}
+.stat{padding:13px 10px;border-radius:15px}
+.stat strong{font-size:22px}
+.stat span{font-size:9px;letter-spacing:.5px}
+.modules{gap:9px}
+.module{padding:15px;min-height:153px}
+.module .emoji{width:41px;height:41px;font-size:21px}
+.module h3{font-size:12px}
+.module p{font-size:11px}
+.module .arrow{font-size:9px}
+.panel{padding:17px;border-radius:18px}
+.section-title{margin-top:24px}
+.section-title h2{font-size:14px}
+.clothing-card img{height:160px}
+.fitness-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fitness-nav button{font-size:9px;padding:12px 2px}
 .fit-grid{grid-template-columns:1fr}
-.level-btn,.category-btn{font-size:10px}
+.level-btn,.category-btn{font-size:9px}
+.mobile-nav{display:grid}
+footer{padding-bottom:12px}
+}
+@media(min-width:651px){
+.mobile-nav{display:none}
+}
+@media(max-width:370px){
+#app{padding-left:11px;padding-right:11px}
+.hero{padding:20px 17px}
+.hero h1{font-size:27px}
+.module{padding:12px}
+.module h3{font-size:11px}
+.stat strong{font-size:19px}
+.auth-card{padding:23px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <div id="authScreen" class="auth-wrap">
 <div class="auth-card">
 <div class="logo">STR<span>I</span>DE</div>
@@ -191,7 +471,10 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div id="app">
 <header class="topbar">
 <div class="logo">STR<span>I</span>DE</div>
-<div style="text-align:right"><div class="status">● ONLINE</div><button class="outline small" onclick="logout()">LOG OUT</button></div>
+<div style="text-align:right">
+<div class="status">● ONLINE</div>
+<button class="outline small" onclick="logout()">LOG OUT</button>
+</div>
 </header>
 
 <section id="homePage" class="page active">
@@ -202,12 +485,14 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="small muted">STRIDE PLAYER DASHBOARD</div>
 </div>
 <div class="stats">
-<div class="panel stat"><span>LEVEL</span><strong id="levelStat">1</strong><span>YOUR RANK</span></div>
-<div class="panel stat"><span>XP</span><strong id="xpStat">0</strong><span>EXPERIENCE</span></div>
-<div class="panel stat"><span>WARDROBE</span><strong id="wardrobeCount">0</strong><span>ITEMS SAVED</span></div>
+<div class="stat"><span>LEVEL</span><strong id="levelStat">1</strong><span>YOUR RANK</span></div>
+<div class="stat"><span>XP</span><strong id="xpStat">0</strong><span>EXPERIENCE</span></div>
+<div class="stat"><span>WARDROBE</span><strong id="wardrobeCount">0</strong><span>ITEMS SAVED</span></div>
 </div>
 <div class="panel">
-<div style="display:flex;justify-content:space-between"><strong>LEVEL PROGRESS</strong><span class="small muted" id="progressText">0 / 100 XP</span></div>
+<div style="display:flex;justify-content:space-between;gap:10px">
+<strong>LEVEL PROGRESS</strong><span class="small muted" id="progressText">0 / 100 XP</span>
+</div>
 <div class="progress"><div id="xpProgress"></div></div>
 </div>
 <div class="section-title"><h2>YOUR WORLD</h2><span class="eyebrow">EXPLORE STRIDE</span></div>
@@ -223,8 +508,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <section id="leaderboardPage" class="page">
 <button class="outline back" onclick="openPage('homePage')">← HOME</button>
 <div class="hero">
-<div class="eyebrow">STRIDE COMPETITION</div>
-<h1>LEADERBOARD</h1>
+<div class="eyebrow">STRIDE COMPETITION</div><h1>LEADERBOARD</h1>
 <p>Every player has a place. Earn XP, make progress, and see how you rank.</p>
 <div class="small muted">LIVE PLAYER RANKINGS · SUPABASE</div>
 </div>
@@ -262,13 +546,12 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <section id="fitnessPage" class="page">
 <button class="outline back" onclick="openPage('homePage')">← HOME</button>
 <div class="hero">
-<div class="eyebrow">STRIDE PERFORMANCE SYSTEM</div>
-<h1>FITNESS CENTER</h1>
+<div class="eyebrow">STRIDE PERFORMANCE SYSTEM</div><h1>FITNESS CENTER</h1>
 <p>Train with purpose. Build consistency. Make progress at your own pace.</p>
 <div class="stats" style="margin:20px 0 0">
-<div class="panel stat"><span>SESSIONS</span><strong id="fitSessions">0</strong><span>COMPLETED</span></div>
-<div class="panel stat"><span>FITNESS XP</span><strong id="fitXP">0</strong><span>EARNED</span></div>
-<div class="panel stat"><span>THIS WEEK</span><strong id="fitWeek">0</strong><span>SESSIONS</span></div>
+<div class="stat"><span>SESSIONS</span><strong id="fitSessions">0</strong><span>COMPLETED</span></div>
+<div class="stat"><span>FITNESS XP</span><strong id="fitXP">0</strong><span>EARNED</span></div>
+<div class="stat"><span>THIS WEEK</span><strong id="fitWeek">0</strong><span>SESSIONS</span></div>
 </div>
 </div>
 <div class="fitness-nav">
@@ -365,7 +648,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <section id="fitCheckPage" class="page">
 <button class="outline back" onclick="openPage('stylePage')">← STYLE STUDIO</button>
 <div class="hero">
-<div class="eyebrow">STRIDE INTELLIGENCE · 13.2</div>
+<div class="eyebrow">STRIDE INTELLIGENCE · 14.0</div>
 <h1>FIT CHECK</h1>
 <p>Upload an outfit photo and get a color analysis, coordination score and styling suggestions.</p>
 </div>
@@ -456,8 +739,17 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <button class="secondary" style="width:100%;margin-top:14px" onclick="openPage('leaderboardPage')">🏆 VIEW MY LEADERBOARD RANK</button>
 </div>
 </section>
-<footer>STRIDE 13.2 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
+
+<footer>STRIDE 14.0 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
 </div>
+
+<nav class="mobile-nav" id="mobileNav">
+<button data-page="homePage" class="active" onclick="openPage('homePage')"><span class="nav-icon">⌂</span><span>HOME</span></button>
+<button data-page="fitnessPage" onclick="openPage('fitnessPage')"><span class="nav-icon">✦</span><span>FITNESS</span></button>
+<button data-page="stylePage" onclick="openPage('stylePage')"><span class="nav-icon">◈</span><span>STYLE</span></button>
+<button data-page="questsPage" onclick="openPage('questsPage')"><span class="nav-icon">⚡</span><span>QUESTS</span></button>
+<button data-page="profilePage" onclick="openPage('profilePage')"><span class="nav-icon">◎</span><span>PROFILE</span></button>
+</nav>
 </div>
 
 <script>
@@ -534,6 +826,9 @@ function openPage(pageId){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 const page=document.getElementById(pageId);
 if(page)page.classList.add('active');
+document.querySelectorAll('.mobile-nav button').forEach(button=>{
+button.classList.toggle('active',button.dataset.page===pageId);
+});
 if(pageId==='wardrobePage')loadWardrobe();
 if(pageId==='fitnessPage')refreshFitnessDashboard();
 if(pageId==='leaderboardPage'){
@@ -1208,10 +1503,9 @@ try{await deleteWardrobeItem(id);await loadWardrobe()}
 catch(error){alert('Could not delete item: '+error.message)}
 }
 
-/* STRIDE 13.2 — FREE FIT CHECK */
+/* FREE FIT CHECK */
 let fitPhoto=null;
 const fitInput=document.getElementById('fitPhotoInput');
-
 fitInput.addEventListener('change',event=>{
 const file=event.target.files&&event.target.files[0];
 if(!file)return;
@@ -1232,13 +1526,11 @@ document.getElementById('fitMessage').className='message';
 reader.onerror=()=>fitNotice('Could not read this photo. Please try another.','error');
 reader.readAsDataURL(file);
 });
-
 function fitNotice(message,type){
 const box=document.getElementById('fitMessage');
 box.textContent=message;
 box.className='message show '+type;
 }
-
 function resetFitCheck(){
 fitPhoto=null;
 fitInput.value='';
@@ -1247,7 +1539,6 @@ document.getElementById('fitResults').classList.add('hidden');
 document.getElementById('fitMessage').className='message';
 document.getElementById('fitPhotoPreview').removeAttribute('src');
 }
-
 function getFitColorName(r,g,b){
 const max=Math.max(r,g,b);
 const min=Math.min(r,g,b);
@@ -1267,7 +1558,6 @@ if(r>g*1.1&&b>g*1.1)return 'Purple';
 if(r>g*1.15&&b>g*1.15&&r>150)return 'Pink';
 return 'Mixed tone';
 }
-
 function analyzeFit(){
 if(!fitPhoto){fitNotice('Upload an outfit photo first.','error');return}
 const button=document.getElementById('analyzeFitButton');
@@ -1275,7 +1565,6 @@ button.disabled=true;
 button.textContent='ANALYZING COLORS...';
 const image=new Image();
 const objectURL=URL.createObjectURL(fitPhoto);
-
 image.onload=()=>{
 try{
 const canvas=document.createElement('canvas');
@@ -1288,7 +1577,6 @@ ctx.drawImage(image,0,0,canvas.width,canvas.height);
 const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
 const buckets={};
 let brightnessTotal=0,sampled=0;
-
 for(let i=0;i<pixels.length;i+=16){
 const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
 if(pixels[i+3]<180)continue;
@@ -1300,7 +1588,6 @@ const qb=Math.round(b/40)*40;
 const key=qr+','+qg+','+qb;
 buckets[key]=(buckets[key]||0)+1;
 }
-
 const colors=Object.entries(buckets)
 .sort((a,b)=>b[1]-a[1])
 .slice(0,6)
@@ -1312,30 +1599,23 @@ name:getFitColorName(parts[0],parts[1],parts[2]),
 count:entry[1]
 };
 });
-
 if(!colors.length)throw new Error('No usable colors were detected.');
-
 const uniqueNames=[...new Set(colors.map(c=>c.name))];
 const neutralNames=['Black','White','Grey','Light grey','Beige'];
 const neutralCount=uniqueNames.filter(c=>neutralNames.includes(c)).length;
 const colorCount=uniqueNames.length;
-
 let score=6.5;
 if(colorCount>=2)score+=0.7;
 if(colorCount>=3)score+=0.5;
 if(colorCount>5)score-=0.5;
 if(neutralCount>=1)score+=0.5;
 if(neutralCount>=2)score+=0.3;
-
 const brightness=brightnessTotal/Math.max(1,sampled);
 if(brightness>45&&brightness<215)score+=0.3;
 if(brightness<25||brightness>235)score-=0.2;
-
 score=Math.max(5,Math.min(9.5,score));
 score=Math.round(score*10)/10;
-
 const strengths=[],improvements=[],suggestions=[];
-
 if(neutralCount>=2){
 strengths.push('Your palette contains several neutral tones, which can help create a coordinated outfit.');
 }else if(neutralCount===1){
@@ -1343,7 +1623,6 @@ strengths.push('A neutral color gives the outfit a useful foundation.');
 }else{
 strengths.push('Your outfit has a more colorful palette with room for creative combinations.');
 }
-
 if(colorCount>=2&&colorCount<=4){
 strengths.push('The detected colors offer a balanced amount of variety.');
 }else if(colorCount>4){
@@ -1351,7 +1630,6 @@ improvements.push('Consider simplifying the palette by repeating one or two colo
 }else{
 improvements.push('Try introducing another complementary color through a layer or accessory.');
 }
-
 if(uniqueNames.includes('Black')&&uniqueNames.includes('White')){
 strengths.push('Black and white create a clear, classic contrast.');
 }
@@ -1370,7 +1648,6 @@ improvements.push('A neutral accessory or layer could help balance the overall c
 if(!improvements.length){
 improvements.push('Try experimenting with a different accessory or an extra layer to create another outfit variation.');
 }
-
 suggestions.push('Try shoes that repeat one of the main colors in your outfit.');
 if(neutralCount>=1){
 suggestions.push('A neutral accessory could keep the outfit coordinated.');
@@ -1378,15 +1655,10 @@ suggestions.push('A neutral accessory could keep the outfit coordinated.');
 suggestions.push('Consider a neutral layer to balance the brighter colors.');
 }
 suggestions.push('Use your wardrobe to experiment with different combinations.');
-
-/* SCORE */
 document.getElementById('fitScore').textContent=score+'/10';
 document.getElementById('fitScoreBar').style.width=(score*10)+'%';
-
-/* COLOR SWATCHES */
 const colorContainer=document.getElementById('fitColors');
 colorContainer.replaceChildren();
-
 colors.forEach(color=>{
 const chip=document.createElement('div');
 chip.className='fit-color-chip';
@@ -1398,15 +1670,12 @@ name.textContent=color.name;
 chip.append(swatch,name);
 colorContainer.append(chip);
 });
-
-/* REPORT */
 document.getElementById('fitStrengths').textContent=strengths.join(' ');
 document.getElementById('fitImprovements').textContent=improvements.join(' ');
 document.getElementById('fitSuggestion').textContent=suggestions.join(' ');
 document.getElementById('fitResults').classList.remove('hidden');
 document.getElementById('fitMessage').className='message show success';
 document.getElementById('fitMessage').textContent='Fit Check complete! Your outfit color analysis is ready.';
-
 }catch(error){
 fitNotice('Could not analyze this photo: '+error.message,'error');
 }finally{
@@ -1415,7 +1684,6 @@ button.textContent='ANALYZE MY FIT';
 URL.revokeObjectURL(objectURL);
 }
 };
-
 image.onerror=()=>{
 fitNotice('Could not open this image. Try another photo.','error');
 button.disabled=false;
