@@ -1,18 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090911">
-<title>STRIDE 13.0 — Your Life. Your Level.</title>
+<title>STRIDE 13.1 — Your Life. Your Level.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
 --bg:#090911;--panel:#151521;--panel2:#1c1c2a;
 --orange:#ff7138;--orange2:#ff9b56;--text:#f6f4f7;
 --muted:#9998aa;--border:rgba(255,255,255,.09);
---green:#50dda0;--red:#ff7373
+--green:#50dda0;--red:#ff7373;--gold:#ffd36b
 }
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(255,113,56,.18),transparent 55%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -116,6 +115,38 @@ button{cursor:pointer}
 .level-btn,.category-btn{padding:10px 13px;border-radius:11px;border:1px solid var(--border);background:#1b1b29;color:var(--muted);font-size:11px;font-weight:bold}
 .level-btn.active,.category-btn.active{background:rgba(255,113,56,.17);border-color:var(--orange);color:white}
 .safety-note{padding:13px;border-radius:12px;background:rgba(80,221,160,.07);border:1px solid rgba(80,221,160,.16);color:var(--muted);font-size:12px;line-height:1.6;margin:14px 0}
+
+/* LEADERBOARD */
+.leader-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}
+.leader-tab{padding:13px;border:1px solid var(--border);border-radius:12px;background:#1b1b29;color:var(--muted);font-weight:bold}
+.leader-tab.active{background:rgba(255,113,56,.16);border-color:var(--orange);color:white}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:9px;margin:22px 0}
+.podium-place{text-align:center;background:linear-gradient(160deg,#242435,#141420);border:1px solid var(--border);border-radius:16px;padding:15px 7px;min-width:0}
+.podium-place.first{border-color:rgba(255,211,107,.55);padding-top:24px;padding-bottom:23px}
+.podium-medal{font-size:27px;margin-bottom:8px}
+.podium-place strong{display:block;overflow-wrap:anywhere;font-size:12px}
+.podium-place span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.podium-place .podium-rank{font-size:19px;color:var(--gold);font-weight:900;margin-bottom:8px}
+.leader-row{display:flex;align-items:center;gap:12px;padding:14px 10px;border-bottom:1px solid var(--border)}
+.leader-row:last-child{border-bottom:0}
+.leader-row.me{background:rgba(255,113,56,.09);border-radius:12px;border:1px solid rgba(255,113,56,.25)}
+.leader-rank{width:30px;flex-shrink:0;text-align:center;font-weight:900;color:var(--muted)}
+.leader-avatar{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#34344a,#1c1c2a);display:grid;place-items:center;font-weight:900;color:var(--orange);flex-shrink:0}
+.leader-details{flex:1;min-width:0}
+.leader-details strong{display:block;overflow-wrap:anywhere;font-size:13px}
+.leader-details span{font-size:11px;color:var(--muted)}
+.leader-xp{text-align:right;font-size:13px;font-weight:900;color:var(--orange);white-space:nowrap}
+.leader-xp small{display:block;color:var(--muted);font-weight:normal;font-size:10px;margin-top:3px}
+.leader-search{display:flex;gap:8px}
+.leader-search input{flex:1;min-width:0;padding:13px;border-radius:11px;border:1px solid var(--border);background:#0b0b14;color:white}
+.leader-search button{padding:0 16px;border-radius:11px;border:0;background:var(--orange);color:#160d09;font-weight:900}
+.friend-card{padding:13px 0;border-bottom:1px solid var(--border)}
+.friend-card:last-child{border:0}
+.friend-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.friend-actions button{padding:8px 11px;border-radius:9px;font-size:11px}
+.player-self{padding:15px;border-radius:14px;background:rgba(255,113,56,.08);border:1px solid rgba(255,113,56,.25);margin-top:15px}
+.player-self strong{color:var(--orange)}
+.leader-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px}
 footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 @media(max-width:550px){
 #app{padding:16px}.stats{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -182,7 +213,49 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="panel module" onclick="openPage('fitnessPage')"><div class="emoji">🏋️</div><h3>FITNESS CENTER</h3><p>Training, guided workouts and performance.</p><div class="arrow">ENTER FITNESS →</div></div>
 <div class="panel module" onclick="openPage('stylePage')"><div class="emoji">👟</div><h3>STYLE STUDIO</h3><p>Outfits, wardrobe and personal style.</p><div class="arrow">OPEN STYLE →</div></div>
 <div class="panel module" onclick="openPage('questsPage')"><div class="emoji">⚡</div><h3>QUESTS</h3><p>Set goals and complete challenges.</p><div class="arrow">VIEW QUESTS →</div></div>
+<div class="panel module" onclick="openPage('leaderboardPage')"><div class="emoji">🏆</div><h3>LEADERBOARD</h3><p>See where you rank among STRIDE players.</p><div class="arrow">VIEW RANKINGS →</div></div>
 <div class="panel module" onclick="openPage('profilePage')"><div class="emoji">👤</div><h3>PROFILE</h3><p>Your STRIDE identity and account details.</p><div class="arrow">VIEW PROFILE →</div></div>
+</div>
+</section>
+
+<section id="leaderboardPage" class="page">
+<button class="outline back" onclick="openPage('homePage')">← HOME</button>
+<div class="hero">
+<div class="eyebrow">STRIDE COMPETITION</div>
+<h1>LEADERBOARD</h1>
+<p>Every player has a place. Earn XP, make progress, and see how you rank.</p>
+<div class="small muted">LIVE PLAYER RANKINGS · SUPABASE</div>
+</div>
+<div class="panel">
+<div class="leader-tabs">
+<button class="leader-tab active" id="globalTab" onclick="switchLeaderboard('global')">🌎 GLOBAL</button>
+<button class="leader-tab" id="friendsTab" onclick="switchLeaderboard('friends')">👥 FRIENDS</button>
+</div>
+<div id="leaderStatus" class="small muted">Loading player rankings...</div>
+<div id="podium" class="podium hidden"></div>
+<div id="leaderList"></div>
+<div id="myRankCard" class="player-self hidden"></div>
+<button class="secondary" style="width:100%;margin-top:14px" onclick="loadLeaderboard()">↻ REFRESH RANKINGS</button>
+<p class="leader-note">Rankings use XP saved to STRIDE player profiles. Only usernames, display names, levels, and XP are shown here. Email addresses are never displayed.</p>
+</div>
+
+<div class="section-title"><h2>FIND PLAYERS</h2><span class="eyebrow">ADD FRIENDS</span></div>
+<div class="panel">
+<p class="small muted">Search for a player's exact username or part of their username.</p>
+<div class="leader-search">
+<input id="playerSearchInput" maxlength="24" placeholder="Search username...">
+<button onclick="searchPlayers()">SEARCH</button>
+</div>
+<div id="playerSearchResults"></div>
+</div>
+
+<div class="section-title"><h2>FRIEND REQUESTS</h2><span class="eyebrow">YOUR NETWORK</span></div>
+<div class="panel">
+<h3 style="margin-top:0">Incoming requests</h3>
+<div id="incomingRequests"><div class="small muted">Loading requests...</div></div>
+<div class="divider" style="height:1px;background:var(--border);margin:17px 0"></div>
+<h3>Sent requests</h3>
+<div id="sentRequests"><div class="small muted">Loading requests...</div></div>
 </div>
 </section>
 
@@ -204,7 +277,6 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <button onclick="fitnessTab('history',this)">HISTORY</button>
 <button onclick="fitnessTab('recovery',this)">RECOVERY</button>
 </div>
-
 <div id="fitDashboard" class="fit-view active">
 <div class="section-title"><h2>YOUR TRAINING HUB</h2><span class="eyebrow">READY WHEN YOU ARE</span></div>
 <div class="fit-grid">
@@ -218,10 +290,9 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="quest"><span>Completed sessions</span><strong id="dashSessions">0</strong></div>
 <div class="quest"><span>Total fitness XP</span><strong id="dashFitXP">0</strong></div>
 <div class="quest"><span>Latest session</span><strong id="lastWorkout">Not yet started</strong></div>
-<p class="small muted">Progress is stored in this browser on this device in this version.</p>
+<p class="small muted">Workout history is stored in this browser on this device.</p>
 </div>
 </div>
-
 <div id="fitPrograms" class="fit-view">
 <div class="section-title"><h2>WORKOUT LIBRARY</h2><span class="eyebrow">CHOOSE YOUR SESSION</span></div>
 <div class="panel">
@@ -247,7 +318,6 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 </div>
 <div id="workoutLibrary"></div>
 </div>
-
 <div id="fitSession" class="fit-view">
 <button class="outline" onclick="fitnessTab('programs',document.querySelectorAll('.fitness-nav button')[1])">← WORKOUT LIBRARY</button>
 <div class="section-title"><h2 id="sessionTitle">WORKOUT SESSION</h2><span class="pill">YOUR PACE</span></div>
@@ -266,12 +336,10 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <p class="small muted">Take breaks whenever needed. Technique matters more than speed or numbers.</p>
 </div>
 </div>
-
 <div id="fitHistory" class="fit-view">
 <div class="section-title"><h2>WORKOUT HISTORY</h2></div>
 <div class="panel"><div id="historyList"><div class="empty-state">Your completed workouts will appear here.</div></div></div>
 </div>
-
 <div id="fitRecovery" class="fit-view">
 <div class="section-title"><h2>RECOVERY CENTER</h2><span class="eyebrow">REST IS PART OF TRAINING</span></div>
 <div class="fit-card"><div class="fit-icon">💧</div><h3>Hydration check-in</h3><p>Take a moment to drink some water and check in with how you feel.</p></div>
@@ -340,16 +408,20 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="quest"><span>Experience</span><strong id="profileXP">0 XP</strong></div>
 <div class="quest"><span>Wardrobe items</span><strong id="profileWardrobe">0</strong></div>
 <div class="quest"><span>Account</span><strong style="color:var(--green)">CONNECTED</strong></div>
+<button class="secondary" style="width:100%;margin-top:14px" onclick="openPage('leaderboardPage')">🏆 VIEW MY LEADERBOARD RANK</button>
 </div>
 </section>
-<footer>STRIDE 13.0 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
+<footer>STRIDE 13.1 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
 </div>
 </div>
 
 <script>
 const STRIDE_SUPABASE_URL='https://vpistdzsubaoxbffndlo.supabase.co';
 const STRIDE_SUPABASE_PUBLISHABLE_KEY='sb_publishable_tL9cNLWrvPwXSILNix7G-Q_mJ1FeR_u';
+
 let supabaseClient=null,currentUser=null,authMode='login';
+let cloudProfile=null,cloudXP=0;
+let leaderboardMode='global';
 
 const authScreen=document.getElementById('authScreen');
 const appScreen=document.getElementById('appScreen');
@@ -376,7 +448,6 @@ document.getElementById('password').autocomplete=mode==='signup'?'new-password':
 function validUsername(username){
 return /^[a-z0-9_]{3,24}$/.test(username);
 }
-
 function userStorageKey(name){
 return 'stride_'+name+'_'+(currentUser?currentUser.id:'guest');
 }
@@ -384,11 +455,8 @@ function fitnessStorageKey(){
 return userStorageKey('fitness_v12');
 }
 function getFitnessData(){
-try{
-return JSON.parse(localStorage.getItem(fitnessStorageKey()))||{xp:0,history:[]};
-}catch(e){
-return {xp:0,history:[]};
-}
+try{return JSON.parse(localStorage.getItem(fitnessStorageKey()))||{xp:0,history:[]};}
+catch(e){return {xp:0,history:[]};}
 }
 function saveFitnessData(data){
 localStorage.setItem(fitnessStorageKey(),JSON.stringify(data));
@@ -405,13 +473,16 @@ document.getElementById('welcomeName').textContent=displayName.toUpperCase();
 document.getElementById('profileName').textContent=displayName;
 document.getElementById('profileEmail').textContent=user.email||'';
 document.getElementById('avatar').textContent=displayName.charAt(0).toUpperCase();
-updateXP(getFitnessData().xp);
+updateXP(cloudXP);
 openPage('homePage');
 loadWardrobe();
 refreshFitnessDashboard();
+loadCloudProfile();
 }
 function showLogin(){
 currentUser=null;
+cloudProfile=null;
+cloudXP=0;
 appScreen.classList.add('hidden');
 authScreen.classList.remove('hidden');
 showAuth('login');
@@ -422,18 +493,74 @@ const page=document.getElementById(pageId);
 if(page)page.classList.add('active');
 if(pageId==='wardrobePage')loadWardrobe();
 if(pageId==='fitnessPage')refreshFitnessDashboard();
+if(pageId==='leaderboardPage'){
+loadLeaderboard();
+loadFriendRequests();
+}
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function updateXP(xp){
-const level=Math.floor(xp/100)+1;
-const progress=xp%100;
+cloudXP=Number(xp)||0;
+const level=Math.floor(cloudXP/100)+1;
+const progress=cloudXP%100;
 document.getElementById('levelStat').textContent=level;
-document.getElementById('xpStat').textContent=xp;
+document.getElementById('xpStat').textContent=cloudXP;
 document.getElementById('profileLevel').textContent=level;
-document.getElementById('profileXP').textContent=xp+' XP';
+document.getElementById('profileXP').textContent=cloudXP+' XP';
 document.getElementById('progressText').textContent=progress+' / 100 XP';
 document.getElementById('xpProgress').style.width=progress+'%';
 }
+
+/* CLOUD PROFILE AND XP */
+async function loadCloudProfile(){
+if(!supabaseClient||!currentUser)return;
+const metadata=currentUser.user_metadata||{};
+const username=metadata.username||(currentUser.email?currentUser.email.split('@')[0]:'player');
+const displayName=metadata.display_name||username;
+
+try{
+let {data,error}=await supabaseClient
+.from('profiles')
+.select('id,username,display_name,xp')
+.eq('id',currentUser.id)
+.maybeSingle();
+
+if(error)throw error;
+
+if(!data){
+const result=await supabaseClient.from('profiles').upsert({
+id:currentUser.id,
+username,
+display_name:displayName,
+xp:0
+},{onConflict:'id'}).select('id,username,display_name,xp').single();
+if(result.error)throw result.error;
+data=result.data;
+}
+cloudProfile=data;
+updateXP(data.xp||0);
+}catch(error){
+console.error('Profile sync:',error);
+document.getElementById('leaderStatus').textContent='Could not load your cloud profile: '+error.message;
+}
+}
+
+async function addCloudXP(amount){
+if(!supabaseClient||!currentUser)throw new Error('You are not signed in.');
+if(!cloudProfile)await loadCloudProfile();
+const newXP=(Number(cloudXP)||0)+(Number(amount)||0);
+const {data,error}=await supabaseClient
+.from('profiles')
+.update({xp:newXP})
+.eq('id',currentUser.id)
+.select('id,username,display_name,xp')
+.single();
+if(error)throw error;
+cloudProfile=data;
+updateXP(data.xp);
+return data.xp;
+}
+
 async function logout(){
 if(!supabaseClient)return;
 const {error}=await supabaseClient.auth.signOut();
@@ -462,10 +589,8 @@ showMessage('Your password must be at least 6 characters.','error');
 return;
 }
 }
-
 submitButton.disabled=true;
 submitButton.textContent='PLEASE WAIT...';
-
 try{
 if(authMode==='signup'){
 const {data,error}=await supabaseClient.auth.signUp({
@@ -491,15 +616,361 @@ submitButton.textContent=authMode==='signup'?'CREATE STRIDE ACCOUNT':'LOG IN TO 
 }
 });
 
-/* STRIDE 13 FITNESS ENGINE */
+/* LEADERBOARD ENGINE */
+function safeText(value){
+return String(value==null?'':value);
+}
+function playerName(player){
+return player.display_name||player.username||'STRIDE PLAYER';
+}
+function playerInitial(player){
+return playerName(player).trim().charAt(0).toUpperCase()||'S';
+}
+function playerLevel(xp){
+return Math.floor((Number(xp)||0)/100)+1;
+}
+function setLeaderStatus(message){
+document.getElementById('leaderStatus').textContent=message;
+}
+function switchLeaderboard(mode){
+leaderboardMode=mode;
+document.getElementById('globalTab').classList.toggle('active',mode==='global');
+document.getElementById('friendsTab').classList.toggle('active',mode==='friends');
+loadLeaderboard();
+}
+function renderPodium(players){
+const podium=document.getElementById('podium');
+podium.replaceChildren();
+if(!players.length){
+podium.classList.add('hidden');
+return;
+}
+podium.classList.remove('hidden');
+const order=[players[1],players[0],players[2]];
+const medals=['🥈','🥇','🥉'];
+const ranks=['2','1','3'];
+order.forEach((player,index)=>{
+if(!player)return;
+const card=document.createElement('div');
+card.className='podium-place '+(index===1?'first':'');
+const medal=document.createElement('div');
+medal.className='podium-medal';
+medal.textContent=medals[index];
+const rank=document.createElement('div');
+rank.className='podium-rank';
+rank.textContent='#'+ranks[index];
+const name=document.createElement('strong');
+name.textContent=playerName(player);
+const xp=document.createElement('span');
+xp.textContent=(Number(player.xp)||0).toLocaleString()+' XP';
+card.append(medal,rank,name,xp);
+podium.append(card);
+});
+}
+function renderLeaderRows(players){
+const list=document.getElementById('leaderList');
+list.replaceChildren();
+if(!players.length){
+const empty=document.createElement('div');
+empty.className='empty-state';
+empty.textContent=leaderboardMode==='friends'?'No friends are ranked yet. Search for players and add friends to build your friends leaderboard.':'No players are ranked yet. Be the first to earn XP!';
+list.append(empty);
+return;
+}
+players.forEach((player,index)=>{
+const row=document.createElement('div');
+row.className='leader-row'+(currentUser&&player.id===currentUser.id?' me':'');
+const rank=document.createElement('div');
+rank.className='leader-rank';
+rank.textContent='#'+(index+1);
+const avatar=document.createElement('div');
+avatar.className='leader-avatar';
+avatar.textContent=playerInitial(player);
+const details=document.createElement('div');
+details.className='leader-details';
+const name=document.createElement('strong');
+name.textContent=playerName(player)+(currentUser&&player.id===currentUser.id?' · YOU':'');
+const level=document.createElement('span');
+level.textContent='Level '+playerLevel(player.xp)+' · @'+safeText(player.username);
+details.append(name,level);
+const xp=document.createElement('div');
+xp.className='leader-xp';
+xp.textContent=(Number(player.xp)||0).toLocaleString()+' XP';
+const small=document.createElement('small');
+small.textContent='EXPERIENCE';
+xp.append(small);
+row.append(rank,avatar,details,xp);
+list.append(row);
+});
+}
+async function getFriendIds(){
+if(!currentUser)return [];
+const {data,error}=await supabaseClient
+.from('friend_requests')
+.select('sender_id,receiver_id')
+.eq('status','accepted')
+.or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id);
+if(error)throw error;
+const ids=new Set();
+(data||[]).forEach(request=>{
+if(request.sender_id!==currentUser.id)ids.add(request.sender_id);
+if(request.receiver_id!==currentUser.id)ids.add(request.receiver_id);
+});
+return Array.from(ids);
+}
+async function loadLeaderboard(){
+if(!supabaseClient||!currentUser)return;
+const list=document.getElementById('leaderList');
+const podium=document.getElementById('podium');
+const mine=document.getElementById('myRankCard');
+list.replaceChildren();
+podium.classList.add('hidden');
+mine.classList.add('hidden');
+setLeaderStatus('Loading rankings from STRIDE servers...');
+try{
+let players=[];
+if(leaderboardMode==='global'){
+const {data,error}=await supabaseClient
+.from('profiles')
+.select('id,username,display_name,xp')
+.order('xp',{ascending:false})
+.order('username',{ascending:true})
+.limit(100);
+if(error)throw error;
+players=data||[];
+}else{
+const friendIds=await getFriendIds();
+const ids=[...friendIds,currentUser.id];
+const {data,error}=await supabaseClient
+.from('profiles')
+.select('id,username,display_name,xp')
+.in('id',ids)
+.order('xp',{ascending:false})
+.limit(100);
+if(error)throw error;
+players=data||[];
+players.sort((a,b)=>(Number(b.xp)||0)-(Number(a.xp)||0));
+}
+setLeaderStatus(leaderboardMode==='global'?'GLOBAL PLAYER RANKINGS · TOP 100':'FRIENDS RANKINGS · ACCEPTED FRIENDS');
+renderPodium(players.slice(0,3));
+renderLeaderRows(players);
+const myIndex=players.findIndex(player=>player.id===currentUser.id);
+if(myIndex>=0){
+mine.classList.remove('hidden');
+mine.innerHTML='';
+const title=document.createElement('div');
+title.className='small muted';
+title.textContent='YOUR CURRENT POSITION';
+const rank=document.createElement('strong');
+rank.textContent='#'+(myIndex+1)+' · '+playerName(players[myIndex]);
+const xp=document.createElement('div');
+xp.className='small muted';
+xp.textContent=(Number(players[myIndex].xp)||0).toLocaleString()+' XP · LEVEL '+playerLevel(players[myIndex].xp);
+mine.append(title,rank,xp);
+}else if(leaderboardMode==='global'){
+mine.classList.remove('hidden');
+mine.textContent='Your profile is not in the current top 100 yet. Keep earning XP to appear in the rankings.';
+}
+}catch(error){
+setLeaderStatus('Leaderboard error: '+error.message);
+const empty=document.createElement('div');
+empty.className='empty-state';
+empty.textContent='Could not load rankings. Check your Supabase profiles table and its read permissions.';
+list.append(empty);
+}
+}
 
+/* PLAYER SEARCH AND FRIEND REQUESTS */
+async function searchPlayers(){
+const input=document.getElementById('playerSearchInput');
+const query=input.value.trim().toLowerCase();
+const results=document.getElementById('playerSearchResults');
+results.replaceChildren();
+if(query.length<2){
+results.textContent='Enter at least 2 characters to search.';
+return;
+}
+const loading=document.createElement('p');
+loading.className='small muted';
+loading.textContent='Searching players...';
+results.append(loading);
+try{
+const {data,error}=await supabaseClient
+.from('profiles')
+.select('id,username,display_name,xp')
+.ilike('username','%'+query+'%')
+.limit(20);
+if(error)throw error;
+results.replaceChildren();
+const players=(data||[]).filter(player=>player.id!==currentUser.id);
+if(!players.length){
+results.textContent='No other players found with that username.';
+return;
+}
+players.forEach(player=>{
+const card=document.createElement('div');
+card.className='friend-card';
+const name=document.createElement('strong');
+name.textContent=playerName(player);
+const meta=document.createElement('div');
+meta.className='small muted';
+meta.textContent='@'+safeText(player.username)+' · Level '+playerLevel(player.xp)+' · '+(Number(player.xp)||0)+' XP';
+const actions=document.createElement('div');
+actions.className='friend-actions';
+const button=document.createElement('button');
+button.className='secondary';
+button.textContent='SEND FRIEND REQUEST';
+button.onclick=()=>sendFriendRequest(player.id,button);
+actions.append(button);
+card.append(name,meta,actions);
+results.append(card);
+});
+}catch(error){
+results.textContent='Search failed: '+error.message;
+}
+}
+async function sendFriendRequest(receiverId,button){
+if(!currentUser||receiverId===currentUser.id)return;
+button.disabled=true;
+button.textContent='SENDING...';
+try{
+const {data:existing,error:checkError}=await supabaseClient
+.from('friend_requests')
+.select('sender_id,receiver_id,status')
+.or('and(sender_id.eq.'+currentUser.id+',receiver_id.eq.'+receiverId+'),and(sender_id.eq.'+receiverId+',receiver_id.eq.'+currentUser.id+')')
+.limit(1);
+if(checkError)throw checkError;
+if(existing&&existing.length){
+const request=existing[0];
+if(request.status==='accepted'){
+button.textContent='ALREADY FRIENDS';
+return;
+}
+button.textContent=request.sender_id===currentUser.id?'REQUEST SENT':'REQUEST ALREADY EXISTS';
+return;
+}
+const {error}=await supabaseClient.from('friend_requests').insert({
+sender_id:currentUser.id,
+receiver_id:receiverId,
+status:'pending'
+});
+if(error)throw error;
+button.textContent='REQUEST SENT ✓';
+await loadFriendRequests();
+}catch(error){
+button.textContent='TRY AGAIN';
+button.disabled=false;
+alert('Could not send friend request: '+error.message);
+}
+}
+async function loadFriendRequests(){
+if(!supabaseClient||!currentUser)return;
+const incoming=document.getElementById('incomingRequests');
+const sent=document.getElementById('sentRequests');
+incoming.textContent='Loading...';
+sent.textContent='Loading...';
+try{
+const [inResult,outResult]=await Promise.all([
+supabaseClient.from('friend_requests')
+.select('sender_id,receiver_id,status')
+.eq('receiver_id',currentUser.id)
+.eq('status','pending'),
+supabaseClient.from('friend_requests')
+.select('sender_id,receiver_id,status')
+.eq('sender_id',currentUser.id)
+.eq('status','pending')
+]);
+if(inResult.error)throw inResult.error;
+if(outResult.error)throw outResult.error;
+const incomingRows=inResult.data||[];
+const sentRows=outResult.data||[];
+const ids=[...new Set([...incomingRows.map(r=>r.sender_id),...sentRows.map(r=>r.receiver_id)])];
+let profiles=[];
+if(ids.length){
+const result=await supabaseClient.from('profiles')
+.select('id,username,display_name,xp')
+.in('id',ids);
+if(result.error)throw result.error;
+profiles=result.data||[];
+}
+const byId={};
+profiles.forEach(profile=>byId[profile.id]=profile);
+
+incoming.replaceChildren();
+if(!incomingRows.length){
+incoming.textContent='No pending incoming requests.';
+}else{
+incomingRows.forEach(request=>{
+const player=byId[request.sender_id]||{username:'STRIDE PLAYER'};
+const card=document.createElement('div');
+card.className='friend-card';
+const name=document.createElement('strong');
+name.textContent=playerName(player);
+const meta=document.createElement('div');
+meta.className='small muted';
+meta.textContent='@'+safeText(player.username);
+const actions=document.createElement('div');
+actions.className='friend-actions';
+const accept=document.createElement('button');
+accept.className='primary';
+accept.style.width='auto';
+accept.style.marginTop='0';
+accept.textContent='ACCEPT';
+accept.onclick=()=>acceptFriendRequest(request.sender_id,accept);
+actions.append(accept);
+card.append(name,meta,actions);
+incoming.append(card);
+});
+}
+sent.replaceChildren();
+if(!sentRows.length){
+sent.textContent='You have no pending sent requests.';
+}else{
+sentRows.forEach(request=>{
+const player=byId[request.receiver_id]||{username:'STRIDE PLAYER'};
+const line=document.createElement('div');
+line.className='friend-card';
+const name=document.createElement('strong');
+name.textContent=playerName(player);
+const meta=document.createElement('div');
+meta.className='small muted';
+meta.textContent='@'+safeText(player.username)+' · Waiting for response';
+line.append(name,meta);
+sent.append(line);
+});
+}
+}catch(error){
+incoming.textContent='Could not load incoming requests: '+error.message;
+sent.textContent='Could not load sent requests.';
+}
+}
+async function acceptFriendRequest(senderId,button){
+button.disabled=true;
+button.textContent='ACCEPTING...';
+try{
+const {error}=await supabaseClient.from('friend_requests')
+.update({status:'accepted'})
+.eq('sender_id',senderId)
+.eq('receiver_id',currentUser.id)
+.eq('status','pending');
+if(error)throw error;
+button.textContent='ACCEPTED ✓';
+await loadFriendRequests();
+if(leaderboardMode==='friends')await loadLeaderboard();
+}catch(error){
+button.disabled=false;
+button.textContent='TRY AGAIN';
+alert('Could not accept request: '+error.message);
+}
+}
+
+/* STRIDE FITNESS ENGINE */
 const fitnessLevels={
 1:{name:'Foundation',sets:1,reps:'6–8 controlled reps',xp:20},
 2:{name:'Build',sets:2,reps:'8–10 controlled reps',xp:25},
 3:{name:'Challenge',sets:2,reps:'10–12 controlled reps',xp:30},
 4:{name:'Performance',sets:3,reps:'8–12 controlled reps',xp:35}
 };
-
 let selectedFitnessLevel=1;
 let selectedFitnessCategory='all';
 let activeWorkout=null;
@@ -507,91 +978,53 @@ let restInterval=null;
 let restSeconds=60;
 
 const fitnessLibrary=[
-{
-key:'upper',title:'Upper Body Builder',icon:'💪',category:'upper',
-description:'Controlled upper-body movements for strength and coordination.',
-exercises:[
+{key:'upper',title:'Upper Body Builder',icon:'💪',category:'upper',description:'Controlled upper-body movements for strength and coordination.',exercises:[
 ['Wall or incline push-ups','Push away smoothly. Keep your body aligned.','Keep shoulders relaxed.'],
 ['Standing arm raises','Raise arms comfortably, then lower slowly.','Avoid shrugging your shoulders.'],
 ['Resistance-free rows','Pull elbows gently backward and squeeze shoulder blades.','Keep your neck relaxed.'],
-['Wall shoulder taps','Touch one shoulder at a time while standing at a wall.','Keep movements controlled.']
-]},
-{
-key:'lower',title:'Lower Body Builder',icon:'🦵',category:'lower',
-description:'Practice lower-body strength, balance, and control.',
-exercises:[
+['Wall shoulder taps','Touch one shoulder at a time while standing at a wall.','Keep movements controlled.']]},
+{key:'lower',title:'Lower Body Builder',icon:'🦵',category:'lower',description:'Practice lower-body strength, balance, and control.',exercises:[
 ['Chair squats','Sit toward a stable chair and stand smoothly.','Keep feet steady and knees comfortable.'],
 ['Glute bridges','Lift hips gently while lying on your back.','Avoid arching your lower back.'],
 ['Supported reverse steps','Step one foot gently backward and return.','Hold a stable surface if needed.'],
-['Calf raises','Rise onto your toes, then lower slowly.','Use support for balance.']
-]},
-{
-key:'core',title:'Core Stability',icon:'🎯',category:'core',
-description:'Build comfortable trunk stability and coordination.',
-exercises:[
+['Calf raises','Rise onto your toes, then lower slowly.','Use support for balance.']]},
+{key:'core',title:'Core Stability',icon:'🎯',category:'core',description:'Build comfortable trunk stability and coordination.',exercises:[
 ['Bird dog','Extend opposite arm and leg, then switch.','Keep your back steady.'],
 ['Dead bug','Move opposite arm and leg slowly while lying down.','Only use a comfortable range.'],
 ['Standing knee lifts','Lift one knee at a time with control.','Stay tall and balanced.'],
-['Standing side brace','Stand tall and gently tighten your middle.','Keep breathing normally.']
-]},
-{
-key:'full',title:'Full Body Performance',icon:'⚡',category:'full',
-description:'A balanced session combining strength, stability, and movement.',
-exercises:[
+['Standing side brace','Stand tall and gently tighten your middle.','Keep breathing normally.']]},
+{key:'full',title:'Full Body Performance',icon:'⚡',category:'full',description:'A balanced session combining strength, stability, and movement.',exercises:[
 ['Chair squats','Sit back toward a stable chair and stand.','Move smoothly without rushing.'],
 ['Incline push-ups','Use a wall or sturdy raised surface.','Keep your body aligned.'],
 ['Bird dog','Extend opposite arm and leg, then switch.','Keep your hips steady.'],
 ['Glute bridges','Lift hips gently, then lower with control.','Avoid forcing the movement.'],
-['Standing knee lifts','Alternate knees at a comfortable pace.','Stay balanced.']
-]},
-{
-key:'cardio',title:'Cardio & Athletic Movement',icon:'🏃',category:'cardio',
-description:'Build coordination and cardiovascular fitness at a controllable pace.',
-exercises:[
+['Standing knee lifts','Alternate knees at a comfortable pace.','Stay balanced.']]},
+{key:'cardio',title:'Cardio & Athletic Movement',icon:'🏃',category:'cardio',description:'Build coordination and cardiovascular fitness at a controllable pace.',exercises:[
 ['Easy warm-up walk','Walk gently and gradually increase your pace.','Start comfortably.'],
 ['Marching intervals','March in place at a steady pace.','You should still be able to speak.'],
 ['Side steps','Step side to side with control.','Keep your steps comfortable.'],
-['Easy recovery walk','Slow down and let your breathing settle.','Take extra recovery time if needed.']
-]},
-{
-key:'mobility',title:'Mobility Reset',icon:'🧘',category:'all',
-description:'A gentle session for comfortable movement and recovery.',
-exercises:[
+['Easy recovery walk','Slow down and let your breathing settle.','Take extra recovery time if needed.']]},
+{key:'mobility',title:'Mobility Reset',icon:'🧘',category:'all',description:'A gentle session for comfortable movement and recovery.',exercises:[
 ['Shoulder rolls','Make slow, comfortable circles.','Avoid forcing the range.'],
 ['Gentle neck turns','Turn your head gently from side to side.','Do not pull or force your neck.'],
 ['Standing side reach','Reach gently to one side, then the other.','Keep your breathing relaxed.'],
 ['Ankle circles','Move each ankle slowly in both directions.','Stay seated if that feels better.'],
-['Easy walking','Walk gently for a few minutes.','Finish feeling comfortable.']
-]}
+['Easy walking','Walk gently for a few minutes.','Finish feeling comfortable.']]}
 ];
 
 function buildFitnessExercises(workout,level){
 const settings=fitnessLevels[level];
-const exercises=[];
-exercises.push([
-'Warm-up','3–5 minutes',
-'Begin with easy walking, gentle marching, and comfortable joint movements.'
-]);
-
+const exercises=[['Warm-up','3–5 minutes','Begin with easy walking, gentle marching, and comfortable joint movements.']];
 workout.exercises.forEach(exercise=>{
 let dose;
-if(workout.key==='mobility'){
-dose='30–45 seconds';
-}else if(workout.key==='cardio'){
-dose=level===1?'1–2 minutes':level===2?'2 minutes':level===3?'2–3 minutes':'3 minutes';
-}else{
-dose=settings.sets+' sets · '+settings.reps;
-}
+if(workout.key==='mobility')dose='30–45 seconds';
+else if(workout.key==='cardio')dose=level===1?'1–2 minutes':level===2?'2 minutes':level===3?'2–3 minutes':'3 minutes';
+else dose=settings.sets+' sets · '+settings.reps;
 exercises.push([exercise[0],dose,exercise[1],exercise[2]]);
 });
-
-exercises.push([
-'Cool-down','3–5 minutes',
-'Slow walking and gentle, comfortable stretching. Let your breathing settle.'
-]);
+exercises.push(['Cool-down','3–5 minutes','Slow walking and gentle, comfortable stretching. Let your breathing settle.']);
 return exercises;
 }
-
 function setFitnessLevel(level,button){
 selectedFitnessLevel=Number(level);
 document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('active'));
@@ -604,55 +1037,38 @@ document.querySelectorAll('.category-btn').forEach(b=>b.classList.remove('active
 if(button)button.classList.add('active');
 renderWorkoutLibrary();
 }
-
 function renderWorkoutLibrary(){
 const container=document.getElementById('workoutLibrary');
 if(!container)return;
 container.replaceChildren();
-
 const level=fitnessLevels[selectedFitnessLevel];
-const available=fitnessLibrary.filter(workout=>
-selectedFitnessCategory==='all'||
-workout.category===selectedFitnessCategory||
-workout.key==='mobility'
-);
-
+const available=fitnessLibrary.filter(workout=>selectedFitnessCategory==='all'||workout.category===selectedFitnessCategory||workout.key==='mobility');
 available.forEach(workout=>{
 const card=document.createElement('div');
 card.className='workout-card';
-
 const pill=document.createElement('span');
 pill.className='pill';
 pill.textContent=level.name.toUpperCase()+' LEVEL';
-
 const heading=document.createElement('h3');
 heading.textContent=workout.icon+' '+workout.title;
-
 const description=document.createElement('p');
 description.className='muted small';
 description.textContent=workout.description;
-
 const meta=document.createElement('div');
 meta.className='workout-meta';
-
 const duration=document.createElement('span');
 duration.textContent=workout.key==='mobility'?'10–15 min':workout.key==='cardio'?'15–25 min':'20–30 min';
-
 const xp=document.createElement('span');
 xp.textContent='• '+level.xp+' XP';
-
 meta.append(duration,xp);
-
 const button=document.createElement('button');
 button.className='primary';
 button.textContent='START WORKOUT';
 button.onclick=()=>startWorkout(workout.key);
-
 card.append(pill,heading,description,meta,button);
 container.append(card);
 });
 }
-
 function fitnessTab(tab,button){
 document.querySelectorAll('.fit-view').forEach(v=>v.classList.remove('active'));
 const target=document.getElementById('fit'+tab.charAt(0).toUpperCase()+tab.slice(1));
@@ -662,7 +1078,6 @@ if(button)button.classList.add('active');
 if(tab==='history')renderFitnessHistory();
 if(tab==='programs')renderWorkoutLibrary();
 }
-
 function refreshFitnessDashboard(){
 const data=getFitnessData();
 const history=data.history||[];
@@ -670,7 +1085,6 @@ const now=new Date();
 const weekAgo=new Date(now);
 weekAgo.setDate(now.getDate()-7);
 const week=history.filter(item=>new Date(item.date)>=weekAgo).length;
-
 document.getElementById('fitSessions').textContent=history.length;
 document.getElementById('fitXP').textContent=data.xp;
 document.getElementById('fitWeek').textContent=week;
@@ -678,33 +1092,22 @@ document.getElementById('dashSessions').textContent=history.length;
 document.getElementById('dashFitXP').textContent=data.xp;
 document.getElementById('lastWorkout').textContent=history.length?history[0].title:'Not yet started';
 }
-
 function startWorkout(key){
 const workout=fitnessLibrary.find(item=>item.key===key);
 if(!workout)return;
-
 const exercises=buildFitnessExercises(workout,selectedFitnessLevel);
 activeWorkout={
 key,workout,level:selectedFitnessLevel,
-plan:{
-title:workout.title,
-description:workout.description,
-xp:fitnessLevels[selectedFitnessLevel].xp,
-exercises
-},
+plan:{title:workout.title,description:workout.description,xp:fitnessLevels[selectedFitnessLevel].xp,exercises},
 completed:[]
 };
-
 stopRestTimer();
 restSeconds=60;
 updateTimer();
-
 document.getElementById('sessionTitle').textContent=workout.title.toUpperCase();
 document.getElementById('sessionDescription').textContent=workout.description+' Level: '+fitnessLevels[selectedFitnessLevel].name+'.';
-
 const list=document.getElementById('exerciseList');
 list.replaceChildren();
-
 exercises.forEach((exercise,index)=>{
 const row=document.createElement('div');
 row.className='exercise-row';
@@ -715,11 +1118,9 @@ checkbox.addEventListener('change',()=>toggleExercise(index,checkbox.checked));
 const name=document.createElement('span');
 name.textContent=exercise[0];
 label.append(checkbox,name);
-
 const detail=document.createElement('p');
 detail.textContent=exercise[1]+' · '+exercise[2];
 row.append(label,detail);
-
 if(exercise[3]){
 const cue=document.createElement('p');
 cue.className='exercise-cue';
@@ -728,21 +1129,17 @@ row.append(cue);
 }
 list.append(row);
 });
-
 document.getElementById('finishWorkoutButton').disabled=false;
 document.getElementById('finishWorkoutButton').textContent='COMPLETE WORKOUT';
 updateSessionProgress();
 fitnessTab('session',null);
 window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function toggleExercise(index,checked){
 if(!activeWorkout)return;
 if(checked){
 if(!activeWorkout.completed.includes(index))activeWorkout.completed.push(index);
-}else{
-activeWorkout.completed=activeWorkout.completed.filter(x=>x!==index);
-}
+}else activeWorkout.completed=activeWorkout.completed.filter(x=>x!==index);
 updateSessionProgress();
 }
 function updateSessionProgress(){
@@ -776,7 +1173,7 @@ clearInterval(restInterval);
 restInterval=null;
 }
 }
-function finishWorkout(){
+async function finishWorkout(){
 if(!activeWorkout)return;
 const total=activeWorkout.plan.exercises.length;
 const completed=activeWorkout.completed.length;
@@ -784,9 +1181,7 @@ if(completed===0){
 alert('Complete at least one activity before saving this workout.');
 return;
 }
-if(completed<total){
-if(!confirm('You completed '+completed+' of '+total+' activities. Save your progress?'))return;
-}
+if(completed<total&&!confirm('You completed '+completed+' of '+total+' activities. Save your progress?'))return;
 stopRestTimer();
 const data=getFitnessData();
 const entry={
@@ -796,16 +1191,21 @@ date:new Date().toISOString(),
 completed,total,
 xp:activeWorkout.plan.xp
 };
+try{
+const newTotal=await addCloudXP(entry.xp);
 data.history.unshift(entry);
 data.xp+=entry.xp;
 saveFitnessData(data);
-updateXP(data.xp);
+updateXP(newTotal);
 refreshFitnessDashboard();
 document.getElementById('finishWorkoutButton').disabled=true;
 document.getElementById('finishWorkoutButton').textContent='WORKOUT SAVED ✓';
-alert('Workout saved! You earned '+entry.xp+' fitness XP.');
+alert('Workout saved! You earned '+entry.xp+' XP. Your STRIDE leaderboard score has been updated.');
 activeWorkout=null;
 fitnessTab('dashboard',document.querySelector('.fitness-nav button'));
+}catch(error){
+alert('Your workout could not sync to your STRIDE profile: '+error.message+'. Please try again before leaving this screen.');
+}
 }
 function renderFitnessHistory(){
 const container=document.getElementById('historyList');
@@ -836,7 +1236,6 @@ container.append(row);
 
 /* DIGITAL WARDROBE */
 let wardrobeDB=null,wardrobeItems=[],selectedPhoto=null,activeFilter='All';
-
 function openWardrobeDB(){
 return new Promise((resolve,reject)=>{
 if(!window.indexedDB){
@@ -884,12 +1283,10 @@ req.onsuccess=()=>resolve();
 req.onerror=()=>reject(req.error);
 });
 }
-
 const photoInput=document.getElementById('photoInput');
 const previewArea=document.getElementById('previewArea');
 const photoPreview=document.getElementById('photoPreview');
 const scannerMessage=document.getElementById('scannerMessage');
-
 function scannerNotice(message,type){
 scannerMessage.textContent=message;
 scannerMessage.className='message show '+type;
@@ -1005,9 +1402,7 @@ try{
 const url=URL.createObjectURL(item.image);
 image.src=url;
 image.addEventListener('load',()=>URL.revokeObjectURL(url),{once:true});
-}catch(e){
-image.alt='Image unavailable';
-}
+}catch(e){image.alt='Image unavailable';}
 const info=document.createElement('div');
 info.className='clothing-info';
 const category=document.createElement('div');
@@ -1049,7 +1444,6 @@ const {data,error}=await supabaseClient.auth.getSession();
 if(error)throw error;
 if(data.session&&data.session.user)showApp(data.session.user);
 else showLogin();
-
 supabaseClient.auth.onAuthStateChange((event,session)=>{
 if(event==='SIGNED_IN'&&session&&session.user)showApp(session.user);
 if(event==='SIGNED_OUT')showLogin();
