@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090911">
-<title>STRIDE 13.1 — Your Life. Your Level.</title>
+<title>STRIDE 13.2 — Your Life. Your Level.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
@@ -115,8 +115,6 @@ button{cursor:pointer}
 .level-btn,.category-btn{padding:10px 13px;border-radius:11px;border:1px solid var(--border);background:#1b1b29;color:var(--muted);font-size:11px;font-weight:bold}
 .level-btn.active,.category-btn.active{background:rgba(255,113,56,.17);border-color:var(--orange);color:white}
 .safety-note{padding:13px;border-radius:12px;background:rgba(80,221,160,.07);border:1px solid rgba(80,221,160,.16);color:var(--muted);font-size:12px;line-height:1.6;margin:14px 0}
-
-/* LEADERBOARD */
 .leader-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}
 .leader-tab{padding:13px;border:1px solid var(--border);border-radius:12px;background:#1b1b29;color:var(--muted);font-weight:bold}
 .leader-tab.active{background:rgba(255,113,56,.16);border-color:var(--orange);color:white}
@@ -147,6 +145,10 @@ button{cursor:pointer}
 .player-self{padding:15px;border-radius:14px;background:rgba(255,113,56,.08);border:1px solid rgba(255,113,56,.25);margin-top:15px}
 .player-self strong{color:var(--orange)}
 .leader-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px}
+.fit-score-ring{text-align:center;padding:22px 10px}
+.fit-score-number{font-size:65px;font-weight:950;color:var(--orange)}
+.fit-color-chip{display:flex;align-items:center;gap:7px;background:#20202d;padding:8px 10px;border-radius:20px;font-size:11px}
+.fit-swatch{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
 footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 @media(max-width:550px){
 #app{padding:16px}.stats{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -238,7 +240,6 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <button class="secondary" style="width:100%;margin-top:14px" onclick="loadLeaderboard()">↻ REFRESH RANKINGS</button>
 <p class="leader-note">Rankings use XP saved to STRIDE player profiles. Only usernames, display names, levels, and XP are shown here. Email addresses are never displayed.</p>
 </div>
-
 <div class="section-title"><h2>FIND PLAYERS</h2><span class="eyebrow">ADD FRIENDS</span></div>
 <div class="panel">
 <p class="small muted">Search for a player's exact username or part of their username.</p>
@@ -248,12 +249,11 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 </div>
 <div id="playerSearchResults"></div>
 </div>
-
 <div class="section-title"><h2>FRIEND REQUESTS</h2><span class="eyebrow">YOUR NETWORK</span></div>
 <div class="panel">
 <h3 style="margin-top:0">Incoming requests</h3>
 <div id="incomingRequests"><div class="small muted">Loading requests...</div></div>
-<div class="divider" style="height:1px;background:var(--border);margin:17px 0"></div>
+<div style="height:1px;background:var(--border);margin:17px 0"></div>
 <h3>Sent requests</h3>
 <div id="sentRequests"><div class="small muted">Loading requests...</div></div>
 </div>
@@ -299,7 +299,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="eyebrow">PERSONAL TRAINING SETTINGS</div>
 <h3>CHOOSE YOUR LEVEL</h3>
 <p class="muted small">Choose a level that feels manageable today. You can change it anytime.</p>
-<div class="level-picker" id="levelPicker">
+<div class="level-picker">
 <button class="level-btn active" onclick="setFitnessLevel(1,this)">LEVEL 1 · FOUNDATION</button>
 <button class="level-btn" onclick="setFitnessLevel(2,this)">LEVEL 2 · BUILD</button>
 <button class="level-btn" onclick="setFitnessLevel(3,this)">LEVEL 3 · CHALLENGE</button>
@@ -308,7 +308,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="safety-note">Choose a level based on how you feel today. Use controlled technique, take breaks, and stop if you feel pain, dizzy, or unwell. You do not need to train to exhaustion.</div>
 </div>
 <div class="section-title"><h2>CHOOSE A CATEGORY</h2></div>
-<div class="category-picker" id="categoryPicker">
+<div class="category-picker">
 <button class="category-btn active" onclick="setFitnessCategory('all',this)">ALL</button>
 <button class="category-btn" onclick="setFitnessCategory('upper',this)">UPPER BODY</button>
 <button class="category-btn" onclick="setFitnessCategory('lower',this)">LOWER BODY</button>
@@ -322,7 +322,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <button class="outline" onclick="fitnessTab('programs',document.querySelectorAll('.fitness-nav button')[1])">← WORKOUT LIBRARY</button>
 <div class="section-title"><h2 id="sessionTitle">WORKOUT SESSION</h2><span class="pill">YOUR PACE</span></div>
 <div class="panel">
-<p class="muted small" id="sessionDescription">Complete movements at a comfortable pace.</p>
+<p class="muted small" id="sessionDescription"></p>
 <div class="progress"><div id="sessionProgress"></div></div>
 <p class="small muted" id="sessionCount">0 of 0 exercises completed</p>
 <div id="exerciseList"></div>
@@ -356,8 +356,53 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="modules">
 <div class="panel module" onclick="openPage('wardrobePage')"><div class="emoji">👕</div><h3>MY WARDROBE</h3><p>Browse all your saved clothing photos.</p><div class="arrow">OPEN WARDROBE →</div></div>
 <div class="panel module" onclick="openPage('scannerPage')"><div class="emoji">📸</div><h3>OUTFIT SCANNER</h3><p>Upload and organize clothing photos.</p><div class="arrow">OPEN SCANNER →</div></div>
+<div class="panel module" onclick="openPage('fitCheckPage')"><div class="emoji">🤖</div><h3>STRIDE FIT CHECK</h3><p>Scan an outfit, get color analysis and styling feedback.</p><div class="arrow">ANALYZE MY FIT →</div></div>
 <div class="panel module" onclick="openPage('wardrobePage')"><div class="emoji">✨</div><h3>MY COLLECTION</h3><p>See your clothing collection in one place.</p><div class="arrow">VIEW COLLECTION →</div></div>
 <div class="panel module"><div class="emoji">🎨</div><h3>STYLE PROFILE</h3><p>More personal style tools coming soon.</p></div>
+</div>
+</section>
+
+<section id="fitCheckPage" class="page">
+<button class="outline back" onclick="openPage('stylePage')">← STYLE STUDIO</button>
+<div class="hero">
+<div class="eyebrow">STRIDE INTELLIGENCE · 13.2</div>
+<h1>FIT CHECK</h1>
+<p>Upload an outfit photo and get a color analysis, coordination score and styling suggestions.</p>
+</div>
+<div class="panel">
+<div class="eyebrow">01 / YOUR OUTFIT</div>
+<h2>UPLOAD YOUR FIT</h2>
+<p class="small muted">Choose a photo from your device. Your image is analyzed locally.</p>
+<div class="upload-area">
+<div class="upload-icon">📸</div>
+<strong>Choose your outfit photo</strong>
+<input id="fitPhotoInput" type="file" accept="image/*" style="display:none">
+<button class="primary" onclick="document.getElementById('fitPhotoInput').click()">UPLOAD OUTFIT</button>
+</div>
+<div id="fitPreviewArea" class="hidden" style="margin-top:18px">
+<img id="fitPhotoPreview" class="preview" alt="Outfit preview">
+<button class="primary" id="analyzeFitButton" onclick="analyzeFit()">ANALYZE MY FIT</button>
+</div>
+<div id="fitMessage" class="message"></div>
+</div>
+<div id="fitResults" class="panel hidden" style="margin-top:16px">
+<div class="eyebrow">02 / YOUR STYLE REPORT</div>
+<h2>YOUR FIT SCORE</h2>
+<div class="fit-score-ring">
+<div class="fit-score-number" id="fitScore">--</div>
+<div class="muted small">OUT OF 10 · COLOR COORDINATION ESTIMATE</div>
+</div>
+<div class="progress"><div id="fitScoreBar"></div></div>
+<div class="section-title"><h2>COLOR ANALYSIS</h2></div>
+<div id="fitColors" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+<div class="section-title"><h2>WHAT'S WORKING</h2></div>
+<p id="fitStrengths" class="muted small" style="line-height:1.7"></p>
+<div class="section-title"><h2>STYLE IMPROVEMENTS</h2></div>
+<p id="fitImprovements" class="muted small" style="line-height:1.7"></p>
+<div class="section-title"><h2>STRIDE SUGGESTION</h2></div>
+<p id="fitSuggestion" class="muted small" style="line-height:1.7"></p>
+<div class="safety-note">This free Fit Check estimates color coordination from image pixels. It cannot reliably identify every clothing item, fabric, accessory or fit. The score is about the detected color palette, not a judgment of you or your appearance.</div>
+<button class="secondary" style="width:100%" onclick="resetFitCheck()">SCAN ANOTHER OUTFIT</button>
 </div>
 </section>
 
@@ -379,7 +424,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 </div>
 <div id="scannerMessage" class="message"></div>
 </div>
-<div class="panel" style="margin-top:16px"><div class="eyebrow">HOW IT WORKS</div><h3>Your digital clothing collection</h3><p class="muted small" style="line-height:1.7">1. Select a clothing photo.<br>2. Add a name and category.<br>3. Save it to your wardrobe.<br>4. Browse or delete your saved items.</p><p class="small muted">Automatic AI image recognition is not included yet.</p></div>
+<div class="panel" style="margin-top:16px"><div class="eyebrow">HOW IT WORKS</div><h3>Your digital clothing collection</h3><p class="muted small" style="line-height:1.7">1. Select a clothing photo.<br>2. Add a name and category.<br>3. Save it to your wardrobe.<br>4. Browse or delete your saved items.</p></div>
 </section>
 
 <section id="wardrobePage" class="page">
@@ -387,7 +432,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <div class="hero"><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>DIGITAL WARDROBE</h1><p>Your clothing collection, organized in one place.</p></div>
 <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">YOUR COLLECTION</div><h2 style="margin:7px 0" id="wardrobeHeading">0 ITEMS</h2></div><button class="secondary" onclick="openPage('scannerPage')">+ ADD ITEM</button></div></div>
 <div class="section-title"><h2>FILTER ITEMS</h2></div>
-<div class="filter-row" id="filterRow">
+<div class="filter-row">
 <button class="filter-btn active" onclick="filterWardrobe('All',this)">ALL</button><button class="filter-btn" onclick="filterWardrobe('Tops',this)">TOPS</button><button class="filter-btn" onclick="filterWardrobe('Bottoms',this)">BOTTOMS</button><button class="filter-btn" onclick="filterWardrobe('Shoes',this)">SHOES</button><button class="filter-btn" onclick="filterWardrobe('Outerwear',this)">OUTERWEAR</button><button class="filter-btn" onclick="filterWardrobe('Accessories',this)">ACCESSORIES</button><button class="filter-btn" onclick="filterWardrobe('Sportswear',this)">SPORTSWEAR</button><button class="filter-btn" onclick="filterWardrobe('Other',this)">OTHER</button>
 </div>
 <div id="wardrobeGrid" class="wardrobe-grid"></div>
@@ -411,7 +456,7 @@ footer{text-align:center;color:#666577;font-size:11px;padding:35px 0 15px}
 <button class="secondary" style="width:100%;margin-top:14px" onclick="openPage('leaderboardPage')">🏆 VIEW MY LEADERBOARD RANK</button>
 </div>
 </section>
-<footer>STRIDE 13.1 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
+<footer>STRIDE 13.2 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
 </div>
 </div>
 
@@ -420,8 +465,7 @@ const STRIDE_SUPABASE_URL='https://vpistdzsubaoxbffndlo.supabase.co';
 const STRIDE_SUPABASE_PUBLISHABLE_KEY='sb_publishable_tL9cNLWrvPwXSILNix7G-Q_mJ1FeR_u';
 
 let supabaseClient=null,currentUser=null,authMode='login';
-let cloudProfile=null,cloudXP=0;
-let leaderboardMode='global';
+let cloudProfile=null,cloudXP=0,leaderboardMode='global';
 
 const authScreen=document.getElementById('authScreen');
 const appScreen=document.getElementById('appScreen');
@@ -461,7 +505,6 @@ catch(e){return {xp:0,history:[]};}
 function saveFitnessData(data){
 localStorage.setItem(fitnessStorageKey(),JSON.stringify(data));
 }
-
 function showApp(user){
 currentUser=user;
 const metadata=user.user_metadata||{};
@@ -517,22 +560,14 @@ if(!supabaseClient||!currentUser)return;
 const metadata=currentUser.user_metadata||{};
 const username=metadata.username||(currentUser.email?currentUser.email.split('@')[0]:'player');
 const displayName=metadata.display_name||username;
-
 try{
-let {data,error}=await supabaseClient
-.from('profiles')
+let {data,error}=await supabaseClient.from('profiles')
 .select('id,username,display_name,xp')
-.eq('id',currentUser.id)
-.maybeSingle();
-
+.eq('id',currentUser.id).maybeSingle();
 if(error)throw error;
-
 if(!data){
 const result=await supabaseClient.from('profiles').upsert({
-id:currentUser.id,
-username,
-display_name:displayName,
-xp:0
+id:currentUser.id,username,display_name:displayName,xp:0
 },{onConflict:'id'}).select('id,username,display_name,xp').single();
 if(result.error)throw result.error;
 data=result.data;
@@ -544,30 +579,24 @@ console.error('Profile sync:',error);
 document.getElementById('leaderStatus').textContent='Could not load your cloud profile: '+error.message;
 }
 }
-
 async function addCloudXP(amount){
 if(!supabaseClient||!currentUser)throw new Error('You are not signed in.');
 if(!cloudProfile)await loadCloudProfile();
 const newXP=(Number(cloudXP)||0)+(Number(amount)||0);
-const {data,error}=await supabaseClient
-.from('profiles')
-.update({xp:newXP})
-.eq('id',currentUser.id)
-.select('id,username,display_name,xp')
-.single();
+const {data,error}=await supabaseClient.from('profiles')
+.update({xp:newXP}).eq('id',currentUser.id)
+.select('id,username,display_name,xp').single();
 if(error)throw error;
 cloudProfile=data;
 updateXP(data.xp);
 return data.xp;
 }
-
 async function logout(){
 if(!supabaseClient)return;
 const {error}=await supabaseClient.auth.signOut();
 if(error){alert('Could not log out: '+error.message);return}
 showLogin();
 }
-
 document.getElementById('authForm').addEventListener('submit',async event=>{
 event.preventDefault();
 clearMessage();
@@ -578,7 +607,6 @@ return;
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
 const username=document.getElementById('username').value.trim();
-
 if(authMode==='signup'){
 if(!validUsername(username)){
 showMessage('Username must be 3–24 characters using lowercase letters, numbers, or underscores.','error');
@@ -594,8 +622,7 @@ submitButton.textContent='PLEASE WAIT...';
 try{
 if(authMode==='signup'){
 const {data,error}=await supabaseClient.auth.signUp({
-email,password,
-options:{data:{username,display_name:username}}
+email,password,options:{data:{username,display_name:username}}
 });
 if(error)throw error;
 if(data.session&&data.user)showApp(data.user);
@@ -616,22 +643,12 @@ submitButton.textContent=authMode==='signup'?'CREATE STRIDE ACCOUNT':'LOG IN TO 
 }
 });
 
-/* LEADERBOARD ENGINE */
-function safeText(value){
-return String(value==null?'':value);
-}
-function playerName(player){
-return player.display_name||player.username||'STRIDE PLAYER';
-}
-function playerInitial(player){
-return playerName(player).trim().charAt(0).toUpperCase()||'S';
-}
-function playerLevel(xp){
-return Math.floor((Number(xp)||0)/100)+1;
-}
-function setLeaderStatus(message){
-document.getElementById('leaderStatus').textContent=message;
-}
+/* LEADERBOARD */
+function safeText(value){return String(value==null?'':value)}
+function playerName(player){return player.display_name||player.username||'STRIDE PLAYER'}
+function playerInitial(player){return playerName(player).trim().charAt(0).toUpperCase()||'S'}
+function playerLevel(xp){return Math.floor((Number(xp)||0)/100)+1}
+function setLeaderStatus(message){document.getElementById('leaderStatus').textContent=message}
 function switchLeaderboard(mode){
 leaderboardMode=mode;
 document.getElementById('globalTab').classList.toggle('active',mode==='global');
@@ -641,30 +658,19 @@ loadLeaderboard();
 function renderPodium(players){
 const podium=document.getElementById('podium');
 podium.replaceChildren();
-if(!players.length){
-podium.classList.add('hidden');
-return;
-}
+if(!players.length){podium.classList.add('hidden');return}
 podium.classList.remove('hidden');
 const order=[players[1],players[0],players[2]];
-const medals=['🥈','🥇','🥉'];
-const ranks=['2','1','3'];
+const medals=['🥈','🥇','🥉'],ranks=['2','1','3'];
 order.forEach((player,index)=>{
 if(!player)return;
 const card=document.createElement('div');
 card.className='podium-place '+(index===1?'first':'');
-const medal=document.createElement('div');
-medal.className='podium-medal';
-medal.textContent=medals[index];
-const rank=document.createElement('div');
-rank.className='podium-rank';
-rank.textContent='#'+ranks[index];
-const name=document.createElement('strong');
-name.textContent=playerName(player);
-const xp=document.createElement('span');
-xp.textContent=(Number(player.xp)||0).toLocaleString()+' XP';
-card.append(medal,rank,name,xp);
-podium.append(card);
+const medal=document.createElement('div');medal.className='podium-medal';medal.textContent=medals[index];
+const rank=document.createElement('div');rank.className='podium-rank';rank.textContent='#'+ranks[index];
+const name=document.createElement('strong');name.textContent=playerName(player);
+const xp=document.createElement('span');xp.textContent=(Number(player.xp)||0).toLocaleString()+' XP';
+card.append(medal,rank,name,xp);podium.append(card);
 });
 }
 function renderLeaderRows(players){
@@ -674,41 +680,26 @@ if(!players.length){
 const empty=document.createElement('div');
 empty.className='empty-state';
 empty.textContent=leaderboardMode==='friends'?'No friends are ranked yet. Search for players and add friends to build your friends leaderboard.':'No players are ranked yet. Be the first to earn XP!';
-list.append(empty);
-return;
+list.append(empty);return;
 }
 players.forEach((player,index)=>{
 const row=document.createElement('div');
 row.className='leader-row'+(currentUser&&player.id===currentUser.id?' me':'');
-const rank=document.createElement('div');
-rank.className='leader-rank';
-rank.textContent='#'+(index+1);
-const avatar=document.createElement('div');
-avatar.className='leader-avatar';
-avatar.textContent=playerInitial(player);
-const details=document.createElement('div');
-details.className='leader-details';
-const name=document.createElement('strong');
-name.textContent=playerName(player)+(currentUser&&player.id===currentUser.id?' · YOU':'');
-const level=document.createElement('span');
-level.textContent='Level '+playerLevel(player.xp)+' · @'+safeText(player.username);
+const rank=document.createElement('div');rank.className='leader-rank';rank.textContent='#'+(index+1);
+const avatar=document.createElement('div');avatar.className='leader-avatar';avatar.textContent=playerInitial(player);
+const details=document.createElement('div');details.className='leader-details';
+const name=document.createElement('strong');name.textContent=playerName(player)+(currentUser&&player.id===currentUser.id?' · YOU':'');
+const level=document.createElement('span');level.textContent='Level '+playerLevel(player.xp)+' · @'+safeText(player.username);
 details.append(name,level);
-const xp=document.createElement('div');
-xp.className='leader-xp';
-xp.textContent=(Number(player.xp)||0).toLocaleString()+' XP';
-const small=document.createElement('small');
-small.textContent='EXPERIENCE';
-xp.append(small);
-row.append(rank,avatar,details,xp);
-list.append(row);
+const xp=document.createElement('div');xp.className='leader-xp';xp.textContent=(Number(player.xp)||0).toLocaleString()+' XP';
+const small=document.createElement('small');small.textContent='EXPERIENCE';xp.append(small);
+row.append(rank,avatar,details,xp);list.append(row);
 });
 }
 async function getFriendIds(){
 if(!currentUser)return [];
-const {data,error}=await supabaseClient
-.from('friend_requests')
-.select('sender_id,receiver_id')
-.eq('status','accepted')
+const {data,error}=await supabaseClient.from('friend_requests')
+.select('sender_id,receiver_id').eq('status','accepted')
 .or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id);
 if(error)throw error;
 const ids=new Set();
@@ -723,30 +714,22 @@ if(!supabaseClient||!currentUser)return;
 const list=document.getElementById('leaderList');
 const podium=document.getElementById('podium');
 const mine=document.getElementById('myRankCard');
-list.replaceChildren();
-podium.classList.add('hidden');
-mine.classList.add('hidden');
+list.replaceChildren();podium.classList.add('hidden');mine.classList.add('hidden');
 setLeaderStatus('Loading rankings from STRIDE servers...');
 try{
 let players=[];
 if(leaderboardMode==='global'){
-const {data,error}=await supabaseClient
-.from('profiles')
+const {data,error}=await supabaseClient.from('profiles')
 .select('id,username,display_name,xp')
-.order('xp',{ascending:false})
-.order('username',{ascending:true})
-.limit(100);
+.order('xp',{ascending:false}).order('username',{ascending:true}).limit(100);
 if(error)throw error;
 players=data||[];
 }else{
 const friendIds=await getFriendIds();
 const ids=[...friendIds,currentUser.id];
-const {data,error}=await supabaseClient
-.from('profiles')
-.select('id,username,display_name,xp')
-.in('id',ids)
-.order('xp',{ascending:false})
-.limit(100);
+const {data,error}=await supabaseClient.from('profiles')
+.select('id,username,display_name,xp').in('id',ids)
+.order('xp',{ascending:false}).limit(100);
 if(error)throw error;
 players=data||[];
 players.sort((a,b)=>(Number(b.xp)||0)-(Number(a.xp)||0));
@@ -756,25 +739,17 @@ renderPodium(players.slice(0,3));
 renderLeaderRows(players);
 const myIndex=players.findIndex(player=>player.id===currentUser.id);
 if(myIndex>=0){
-mine.classList.remove('hidden');
-mine.innerHTML='';
-const title=document.createElement('div');
-title.className='small muted';
-title.textContent='YOUR CURRENT POSITION';
-const rank=document.createElement('strong');
-rank.textContent='#'+(myIndex+1)+' · '+playerName(players[myIndex]);
-const xp=document.createElement('div');
-xp.className='small muted';
-xp.textContent=(Number(players[myIndex].xp)||0).toLocaleString()+' XP · LEVEL '+playerLevel(players[myIndex].xp);
+mine.classList.remove('hidden');mine.replaceChildren();
+const title=document.createElement('div');title.className='small muted';title.textContent='YOUR CURRENT POSITION';
+const rank=document.createElement('strong');rank.textContent='#'+(myIndex+1)+' · '+playerName(players[myIndex]);
+const xp=document.createElement('div');xp.className='small muted';xp.textContent=(Number(players[myIndex].xp)||0).toLocaleString()+' XP · LEVEL '+playerLevel(players[myIndex].xp);
 mine.append(title,rank,xp);
 }else if(leaderboardMode==='global'){
-mine.classList.remove('hidden');
-mine.textContent='Your profile is not in the current top 100 yet. Keep earning XP to appear in the rankings.';
+mine.classList.remove('hidden');mine.textContent='Your profile is not in the current top 100 yet. Keep earning XP to appear in the rankings.';
 }
 }catch(error){
 setLeaderStatus('Leaderboard error: '+error.message);
-const empty=document.createElement('div');
-empty.className='empty-state';
+const empty=document.createElement('div');empty.className='empty-state';
 empty.textContent='Could not load rankings. Check your Supabase profiles table and its read permissions.';
 list.append(empty);
 }
@@ -782,84 +757,51 @@ list.append(empty);
 
 /* PLAYER SEARCH AND FRIEND REQUESTS */
 async function searchPlayers(){
-const input=document.getElementById('playerSearchInput');
-const query=input.value.trim().toLowerCase();
+const query=document.getElementById('playerSearchInput').value.trim().toLowerCase();
 const results=document.getElementById('playerSearchResults');
 results.replaceChildren();
-if(query.length<2){
-results.textContent='Enter at least 2 characters to search.';
-return;
-}
-const loading=document.createElement('p');
-loading.className='small muted';
-loading.textContent='Searching players...';
-results.append(loading);
+if(query.length<2){results.textContent='Enter at least 2 characters to search.';return}
+const loading=document.createElement('p');loading.className='small muted';loading.textContent='Searching players...';results.append(loading);
 try{
-const {data,error}=await supabaseClient
-.from('profiles')
-.select('id,username,display_name,xp')
-.ilike('username','%'+query+'%')
-.limit(20);
+const {data,error}=await supabaseClient.from('profiles')
+.select('id,username,display_name,xp').ilike('username','%'+query+'%').limit(20);
 if(error)throw error;
 results.replaceChildren();
 const players=(data||[]).filter(player=>player.id!==currentUser.id);
-if(!players.length){
-results.textContent='No other players found with that username.';
-return;
-}
+if(!players.length){results.textContent='No other players found with that username.';return}
 players.forEach(player=>{
-const card=document.createElement('div');
-card.className='friend-card';
-const name=document.createElement('strong');
-name.textContent=playerName(player);
-const meta=document.createElement('div');
-meta.className='small muted';
+const card=document.createElement('div');card.className='friend-card';
+const name=document.createElement('strong');name.textContent=playerName(player);
+const meta=document.createElement('div');meta.className='small muted';
 meta.textContent='@'+safeText(player.username)+' · Level '+playerLevel(player.xp)+' · '+(Number(player.xp)||0)+' XP';
-const actions=document.createElement('div');
-actions.className='friend-actions';
-const button=document.createElement('button');
-button.className='secondary';
-button.textContent='SEND FRIEND REQUEST';
+const actions=document.createElement('div');actions.className='friend-actions';
+const button=document.createElement('button');button.className='secondary';button.textContent='SEND FRIEND REQUEST';
 button.onclick=()=>sendFriendRequest(player.id,button);
-actions.append(button);
-card.append(name,meta,actions);
-results.append(card);
+actions.append(button);card.append(name,meta,actions);results.append(card);
 });
-}catch(error){
-results.textContent='Search failed: '+error.message;
-}
+}catch(error){results.textContent='Search failed: '+error.message}
 }
 async function sendFriendRequest(receiverId,button){
 if(!currentUser||receiverId===currentUser.id)return;
-button.disabled=true;
-button.textContent='SENDING...';
+button.disabled=true;button.textContent='SENDING...';
 try{
-const {data:existing,error:checkError}=await supabaseClient
-.from('friend_requests')
+const {data:existing,error:checkError}=await supabaseClient.from('friend_requests')
 .select('sender_id,receiver_id,status')
-.or('and(sender_id.eq.'+currentUser.id+',receiver_id.eq.'+receiverId+'),and(sender_id.eq.'+receiverId+',receiver_id.eq.'+currentUser.id+')')
-.limit(1);
+.or('and(sender_id.eq.'+currentUser.id+',receiver_id.eq.'+receiverId+'),and(sender_id.eq.'+receiverId+',receiver_id.eq.'+currentUser.id+')').limit(1);
 if(checkError)throw checkError;
 if(existing&&existing.length){
 const request=existing[0];
-if(request.status==='accepted'){
-button.textContent='ALREADY FRIENDS';
-return;
-}
-button.textContent=request.sender_id===currentUser.id?'REQUEST SENT':'REQUEST ALREADY EXISTS';
+button.textContent=request.status==='accepted'?'ALREADY FRIENDS':request.sender_id===currentUser.id?'REQUEST SENT':'REQUEST ALREADY EXISTS';
 return;
 }
 const {error}=await supabaseClient.from('friend_requests').insert({
-sender_id:currentUser.id,
-receiver_id:receiverId,
-status:'pending'
+sender_id:currentUser.id,receiver_id:receiverId,status:'pending'
 });
 if(error)throw error;
 button.textContent='REQUEST SENT ✓';
 await loadFriendRequests();
 }catch(error){
-button.textContent='TRY AGAIN';
-button.disabled=false;
+button.textContent='TRY AGAIN';button.disabled=false;
 alert('Could not send friend request: '+error.message);
 }
 }
@@ -867,116 +809,73 @@ async function loadFriendRequests(){
 if(!supabaseClient||!currentUser)return;
 const incoming=document.getElementById('incomingRequests');
 const sent=document.getElementById('sentRequests');
-incoming.textContent='Loading...';
-sent.textContent='Loading...';
+incoming.textContent='Loading...';sent.textContent='Loading...';
 try{
 const [inResult,outResult]=await Promise.all([
-supabaseClient.from('friend_requests')
-.select('sender_id,receiver_id,status')
-.eq('receiver_id',currentUser.id)
-.eq('status','pending'),
-supabaseClient.from('friend_requests')
-.select('sender_id,receiver_id,status')
-.eq('sender_id',currentUser.id)
-.eq('status','pending')
+supabaseClient.from('friend_requests').select('sender_id,receiver_id,status').eq('receiver_id',currentUser.id).eq('status','pending'),
+supabaseClient.from('friend_requests').select('sender_id,receiver_id,status').eq('sender_id',currentUser.id).eq('status','pending')
 ]);
 if(inResult.error)throw inResult.error;
 if(outResult.error)throw outResult.error;
-const incomingRows=inResult.data||[];
-const sentRows=outResult.data||[];
+const incomingRows=inResult.data||[],sentRows=outResult.data||[];
 const ids=[...new Set([...incomingRows.map(r=>r.sender_id),...sentRows.map(r=>r.receiver_id)])];
 let profiles=[];
 if(ids.length){
-const result=await supabaseClient.from('profiles')
-.select('id,username,display_name,xp')
-.in('id',ids);
+const result=await supabaseClient.from('profiles').select('id,username,display_name,xp').in('id',ids);
 if(result.error)throw result.error;
 profiles=result.data||[];
 }
-const byId={};
-profiles.forEach(profile=>byId[profile.id]=profile);
-
+const byId={};profiles.forEach(profile=>byId[profile.id]=profile);
 incoming.replaceChildren();
-if(!incomingRows.length){
-incoming.textContent='No pending incoming requests.';
-}else{
-incomingRows.forEach(request=>{
+if(!incomingRows.length)incoming.textContent='No pending incoming requests.';
+else incomingRows.forEach(request=>{
 const player=byId[request.sender_id]||{username:'STRIDE PLAYER'};
-const card=document.createElement('div');
-card.className='friend-card';
-const name=document.createElement('strong');
-name.textContent=playerName(player);
-const meta=document.createElement('div');
-meta.className='small muted';
-meta.textContent='@'+safeText(player.username);
-const actions=document.createElement('div');
-actions.className='friend-actions';
-const accept=document.createElement('button');
-accept.className='primary';
-accept.style.width='auto';
-accept.style.marginTop='0';
-accept.textContent='ACCEPT';
+const card=document.createElement('div');card.className='friend-card';
+const name=document.createElement('strong');name.textContent=playerName(player);
+const meta=document.createElement('div');meta.className='small muted';meta.textContent='@'+safeText(player.username);
+const actions=document.createElement('div');actions.className='friend-actions';
+const accept=document.createElement('button');accept.className='primary';accept.style.width='auto';accept.style.marginTop='0';accept.textContent='ACCEPT';
 accept.onclick=()=>acceptFriendRequest(request.sender_id,accept);
-actions.append(accept);
-card.append(name,meta,actions);
-incoming.append(card);
+actions.append(accept);card.append(name,meta,actions);incoming.append(card);
 });
-}
 sent.replaceChildren();
-if(!sentRows.length){
-sent.textContent='You have no pending sent requests.';
-}else{
-sentRows.forEach(request=>{
+if(!sentRows.length)sent.textContent='You have no pending sent requests.';
+else sentRows.forEach(request=>{
 const player=byId[request.receiver_id]||{username:'STRIDE PLAYER'};
-const line=document.createElement('div');
-line.className='friend-card';
-const name=document.createElement('strong');
-name.textContent=playerName(player);
-const meta=document.createElement('div');
-meta.className='small muted';
-meta.textContent='@'+safeText(player.username)+' · Waiting for response';
-line.append(name,meta);
-sent.append(line);
+const line=document.createElement('div');line.className='friend-card';
+const name=document.createElement('strong');name.textContent=playerName(player);
+const meta=document.createElement('div');meta.className='small muted';meta.textContent='@'+safeText(player.username)+' · Waiting for response';
+line.append(name,meta);sent.append(line);
 });
-}
 }catch(error){
 incoming.textContent='Could not load incoming requests: '+error.message;
 sent.textContent='Could not load sent requests.';
 }
 }
 async function acceptFriendRequest(senderId,button){
-button.disabled=true;
-button.textContent='ACCEPTING...';
+button.disabled=true;button.textContent='ACCEPTING...';
 try{
-const {error}=await supabaseClient.from('friend_requests')
-.update({status:'accepted'})
-.eq('sender_id',senderId)
-.eq('receiver_id',currentUser.id)
-.eq('status','pending');
+const {error}=await supabaseClient.from('friend_requests').update({status:'accepted'})
+.eq('sender_id',senderId).eq('receiver_id',currentUser.id).eq('status','pending');
 if(error)throw error;
 button.textContent='ACCEPTED ✓';
 await loadFriendRequests();
 if(leaderboardMode==='friends')await loadLeaderboard();
 }catch(error){
-button.disabled=false;
-button.textContent='TRY AGAIN';
+button.disabled=false;button.textContent='TRY AGAIN';
 alert('Could not accept request: '+error.message);
 }
 }
 
-/* STRIDE FITNESS ENGINE */
+/* FITNESS ENGINE */
 const fitnessLevels={
 1:{name:'Foundation',sets:1,reps:'6–8 controlled reps',xp:20},
 2:{name:'Build',sets:2,reps:'8–10 controlled reps',xp:25},
 3:{name:'Challenge',sets:2,reps:'10–12 controlled reps',xp:30},
 4:{name:'Performance',sets:3,reps:'8–12 controlled reps',xp:35}
 };
-let selectedFitnessLevel=1;
-let selectedFitnessCategory='all';
-let activeWorkout=null;
-let restInterval=null;
-let restSeconds=60;
-
+let selectedFitnessLevel=1,selectedFitnessCategory='all';
+let activeWorkout=null,restInterval=null,restSeconds=60;
 const fitnessLibrary=[
 {key:'upper',title:'Upper Body Builder',icon:'💪',category:'upper',description:'Controlled upper-body movements for strength and coordination.',exercises:[
 ['Wall or incline push-ups','Push away smoothly. Keep your body aligned.','Keep shoulders relaxed.'],
@@ -1011,7 +910,6 @@ const fitnessLibrary=[
 ['Ankle circles','Move each ankle slowly in both directions.','Stay seated if that feels better.'],
 ['Easy walking','Walk gently for a few minutes.','Finish feeling comfortable.']]}
 ];
-
 function buildFitnessExercises(workout,level){
 const settings=fitnessLevels[level];
 const exercises=[['Warm-up','3–5 minutes','Begin with easy walking, gentle marching, and comfortable joint movements.']];
@@ -1042,31 +940,17 @@ const container=document.getElementById('workoutLibrary');
 if(!container)return;
 container.replaceChildren();
 const level=fitnessLevels[selectedFitnessLevel];
-const available=fitnessLibrary.filter(workout=>selectedFitnessCategory==='all'||workout.category===selectedFitnessCategory||workout.key==='mobility');
-available.forEach(workout=>{
-const card=document.createElement('div');
-card.className='workout-card';
-const pill=document.createElement('span');
-pill.className='pill';
-pill.textContent=level.name.toUpperCase()+' LEVEL';
-const heading=document.createElement('h3');
-heading.textContent=workout.icon+' '+workout.title;
-const description=document.createElement('p');
-description.className='muted small';
-description.textContent=workout.description;
-const meta=document.createElement('div');
-meta.className='workout-meta';
-const duration=document.createElement('span');
-duration.textContent=workout.key==='mobility'?'10–15 min':workout.key==='cardio'?'15–25 min':'20–30 min';
-const xp=document.createElement('span');
-xp.textContent='• '+level.xp+' XP';
+fitnessLibrary.filter(workout=>selectedFitnessCategory==='all'||workout.category===selectedFitnessCategory||workout.key==='mobility').forEach(workout=>{
+const card=document.createElement('div');card.className='workout-card';
+const pill=document.createElement('span');pill.className='pill';pill.textContent=level.name.toUpperCase()+' LEVEL';
+const heading=document.createElement('h3');heading.textContent=workout.icon+' '+workout.title;
+const description=document.createElement('p');description.className='muted small';description.textContent=workout.description;
+const meta=document.createElement('div');meta.className='workout-meta';
+const duration=document.createElement('span');duration.textContent=workout.key==='mobility'?'10–15 min':workout.key==='cardio'?'15–25 min':'20–30 min';
+const xp=document.createElement('span');xp.textContent='• '+level.xp+' XP';
 meta.append(duration,xp);
-const button=document.createElement('button');
-button.className='primary';
-button.textContent='START WORKOUT';
-button.onclick=()=>startWorkout(workout.key);
-card.append(pill,heading,description,meta,button);
-container.append(card);
+const button=document.createElement('button');button.className='primary';button.textContent='START WORKOUT';button.onclick=()=>startWorkout(workout.key);
+card.append(pill,heading,description,meta,button);container.append(card);
 });
 }
 function fitnessTab(tab,button){
@@ -1079,10 +963,8 @@ if(tab==='history')renderFitnessHistory();
 if(tab==='programs')renderWorkoutLibrary();
 }
 function refreshFitnessDashboard(){
-const data=getFitnessData();
-const history=data.history||[];
-const now=new Date();
-const weekAgo=new Date(now);
+const data=getFitnessData(),history=data.history||[];
+const now=new Date(),weekAgo=new Date(now);
 weekAgo.setDate(now.getDate()-7);
 const week=history.filter(item=>new Date(item.date)>=weekAgo).length;
 document.getElementById('fitSessions').textContent=history.length;
@@ -1101,38 +983,27 @@ key,workout,level:selectedFitnessLevel,
 plan:{title:workout.title,description:workout.description,xp:fitnessLevels[selectedFitnessLevel].xp,exercises},
 completed:[]
 };
-stopRestTimer();
-restSeconds=60;
-updateTimer();
+stopRestTimer();restSeconds=60;updateTimer();
 document.getElementById('sessionTitle').textContent=workout.title.toUpperCase();
 document.getElementById('sessionDescription').textContent=workout.description+' Level: '+fitnessLevels[selectedFitnessLevel].name+'.';
-const list=document.getElementById('exerciseList');
-list.replaceChildren();
+const list=document.getElementById('exerciseList');list.replaceChildren();
 exercises.forEach((exercise,index)=>{
-const row=document.createElement('div');
-row.className='exercise-row';
+const row=document.createElement('div');row.className='exercise-row';
 const label=document.createElement('label');
-const checkbox=document.createElement('input');
-checkbox.type='checkbox';
+const checkbox=document.createElement('input');checkbox.type='checkbox';
 checkbox.addEventListener('change',()=>toggleExercise(index,checkbox.checked));
-const name=document.createElement('span');
-name.textContent=exercise[0];
+const name=document.createElement('span');name.textContent=exercise[0];
 label.append(checkbox,name);
-const detail=document.createElement('p');
-detail.textContent=exercise[1]+' · '+exercise[2];
+const detail=document.createElement('p');detail.textContent=exercise[1]+' · '+exercise[2];
 row.append(label,detail);
 if(exercise[3]){
-const cue=document.createElement('p');
-cue.className='exercise-cue';
-cue.textContent='TECHNIQUE: '+exercise[3];
-row.append(cue);
+const cue=document.createElement('p');cue.className='exercise-cue';cue.textContent='TECHNIQUE: '+exercise[3];row.append(cue);
 }
 list.append(row);
 });
 document.getElementById('finishWorkoutButton').disabled=false;
 document.getElementById('finishWorkoutButton').textContent='COMPLETE WORKOUT';
-updateSessionProgress();
-fitnessTab('session',null);
+updateSessionProgress();fitnessTab('session',null);
 window.scrollTo({top:0,behavior:'smooth'});
 }
 function toggleExercise(index,checked){
@@ -1144,18 +1015,14 @@ updateSessionProgress();
 }
 function updateSessionProgress(){
 if(!activeWorkout)return;
-const total=activeWorkout.plan.exercises.length;
-const done=activeWorkout.completed.length;
+const total=activeWorkout.plan.exercises.length,done=activeWorkout.completed.length;
 document.getElementById('sessionCount').textContent=done+' of '+total+' exercises completed';
 document.getElementById('sessionProgress').style.width=(done/total*100)+'%';
 }
 function startRestTimer(){
-stopRestTimer();
-restSeconds=60;
-updateTimer();
+stopRestTimer();restSeconds=60;updateTimer();
 restInterval=setInterval(()=>{
-restSeconds--;
-updateTimer();
+restSeconds--;updateTimer();
 if(restSeconds<=0){
 stopRestTimer();
 document.getElementById('timerDisplay').textContent='DONE';
@@ -1163,74 +1030,48 @@ document.getElementById('timerDisplay').textContent='DONE';
 },1000);
 }
 function updateTimer(){
-const minutes=Math.floor(restSeconds/60);
-const seconds=restSeconds%60;
+const minutes=Math.floor(restSeconds/60),seconds=restSeconds%60;
 document.getElementById('timerDisplay').textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');
 }
 function stopRestTimer(){
-if(restInterval){
-clearInterval(restInterval);
-restInterval=null;
-}
+if(restInterval){clearInterval(restInterval);restInterval=null}
 }
 async function finishWorkout(){
 if(!activeWorkout)return;
-const total=activeWorkout.plan.exercises.length;
-const completed=activeWorkout.completed.length;
-if(completed===0){
-alert('Complete at least one activity before saving this workout.');
-return;
-}
+const total=activeWorkout.plan.exercises.length,completed=activeWorkout.completed.length;
+if(completed===0){alert('Complete at least one activity before saving this workout.');return}
 if(completed<total&&!confirm('You completed '+completed+' of '+total+' activities. Save your progress?'))return;
 stopRestTimer();
 const data=getFitnessData();
 const entry={
-title:activeWorkout.plan.title,
-level:fitnessLevels[activeWorkout.level].name,
-date:new Date().toISOString(),
-completed,total,
-xp:activeWorkout.plan.xp
+title:activeWorkout.plan.title,level:fitnessLevels[activeWorkout.level].name,
+date:new Date().toISOString(),completed,total,xp:activeWorkout.plan.xp
 };
 try{
 const newTotal=await addCloudXP(entry.xp);
-data.history.unshift(entry);
-data.xp+=entry.xp;
-saveFitnessData(data);
-updateXP(newTotal);
-refreshFitnessDashboard();
+data.history.unshift(entry);data.xp+=entry.xp;saveFitnessData(data);
+updateXP(newTotal);refreshFitnessDashboard();
 document.getElementById('finishWorkoutButton').disabled=true;
 document.getElementById('finishWorkoutButton').textContent='WORKOUT SAVED ✓';
 alert('Workout saved! You earned '+entry.xp+' XP. Your STRIDE leaderboard score has been updated.');
-activeWorkout=null;
-fitnessTab('dashboard',document.querySelector('.fitness-nav button'));
+activeWorkout=null;fitnessTab('dashboard',document.querySelector('.fitness-nav button'));
 }catch(error){
 alert('Your workout could not sync to your STRIDE profile: '+error.message+'. Please try again before leaving this screen.');
 }
 }
 function renderFitnessHistory(){
-const container=document.getElementById('historyList');
-container.replaceChildren();
+const container=document.getElementById('historyList');container.replaceChildren();
 const history=getFitnessData().history||[];
 if(!history.length){
-const empty=document.createElement('div');
-empty.className='empty-state';
-empty.textContent='Your completed workouts will appear here.';
-container.append(empty);
-return;
+const empty=document.createElement('div');empty.className='empty-state';empty.textContent='Your completed workouts will appear here.';container.append(empty);return;
 }
 history.forEach(item=>{
-const row=document.createElement('div');
-row.className='history-item';
-const title=document.createElement('strong');
-title.textContent=item.title;
-const date=document.createElement('p');
-date.className='small muted';
-date.textContent=new Date(item.date).toLocaleString();
-const details=document.createElement('p');
-details.className='small muted';
+const row=document.createElement('div');row.className='history-item';
+const title=document.createElement('strong');title.textContent=item.title;
+const date=document.createElement('p');date.className='small muted';date.textContent=new Date(item.date).toLocaleString();
+const details=document.createElement('p');details.className='small muted';
 details.textContent=item.completed+' of '+item.total+' activities completed · '+(item.level||'Foundation')+' · +'+item.xp+' XP';
-row.append(title,date,details);
-container.append(row);
+row.append(title,date,details);container.append(row);
 });
 }
 
@@ -1238,10 +1079,7 @@ container.append(row);
 let wardrobeDB=null,wardrobeItems=[],selectedPhoto=null,activeFilter='All';
 function openWardrobeDB(){
 return new Promise((resolve,reject)=>{
-if(!window.indexedDB){
-reject(new Error('This browser does not support local photo storage.'));
-return;
-}
+if(!window.indexedDB){reject(new Error('This browser does not support local photo storage.'));return}
 const request=indexedDB.open('STRIDE_WARDROBE_11',1);
 request.onupgradeneeded=event=>{
 const db=event.target.result;
@@ -1254,33 +1092,27 @@ request.onsuccess=()=>{wardrobeDB=request.result;resolve(wardrobeDB)};
 request.onerror=()=>reject(request.error);
 });
 }
-async function getWardrobeDB(){
-if(wardrobeDB)return wardrobeDB;
-return await openWardrobeDB();
-}
+async function getWardrobeDB(){if(wardrobeDB)return wardrobeDB;return await openWardrobeDB()}
 async function addWardrobeItem(item){
 const db=await getWardrobeDB();
 return new Promise((resolve,reject)=>{
 const tx=db.transaction('clothing','readwrite');
 const req=tx.objectStore('clothing').add(item);
-req.onsuccess=()=>resolve(req.result);
-req.onerror=()=>reject(req.error);
+req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
 });
 }
 async function getAllWardrobeItems(){
 const db=await getWardrobeDB();
 return new Promise((resolve,reject)=>{
 const req=db.transaction('clothing','readonly').objectStore('clothing').getAll();
-req.onsuccess=()=>resolve(req.result||[]);
-req.onerror=()=>reject(req.error);
+req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);
 });
 }
 async function deleteWardrobeItem(id){
 const db=await getWardrobeDB();
 return new Promise((resolve,reject)=>{
 const req=db.transaction('clothing','readwrite').objectStore('clothing').delete(Number(id));
-req.onsuccess=()=>resolve();
-req.onerror=()=>reject(req.error);
+req.onsuccess=()=>resolve();req.onerror=()=>reject(req.error);
 });
 }
 const photoInput=document.getElementById('photoInput');
@@ -1288,26 +1120,16 @@ const previewArea=document.getElementById('previewArea');
 const photoPreview=document.getElementById('photoPreview');
 const scannerMessage=document.getElementById('scannerMessage');
 function scannerNotice(message,type){
-scannerMessage.textContent=message;
-scannerMessage.className='message show '+type;
+scannerMessage.textContent=message;scannerMessage.className='message show '+type;
 }
 photoInput.addEventListener('change',event=>{
-const file=event.target.files&&event.target.files[0];
-if(!file)return;
-if(!file.type.startsWith('image/')){
-scannerNotice('Please choose an image file.','error');
-return;
-}
-if(file.size>8*1024*1024){
-scannerNotice('Please choose an image smaller than 8 MB.','error');
-photoInput.value='';
-return;
-}
+const file=event.target.files&&event.target.files[0];if(!file)return;
+if(!file.type.startsWith('image/')){scannerNotice('Please choose an image file.','error');return}
+if(file.size>8*1024*1024){scannerNotice('Please choose an image smaller than 8 MB.','error');photoInput.value='';return}
 selectedPhoto=file;
 const reader=new FileReader();
 reader.onload=()=>{
-photoPreview.src=reader.result;
-previewArea.classList.remove('hidden');
+photoPreview.src=reader.result;previewArea.classList.remove('hidden');
 document.getElementById('itemName').value=file.name.replace(/\.[^/.]+$/,'').replace(/[_-]/g,' ');
 scannerMessage.className='message';
 };
@@ -1315,41 +1137,27 @@ reader.onerror=()=>scannerNotice('Could not read this photo. Please try another.
 reader.readAsDataURL(file);
 });
 function clearPhoto(){
-selectedPhoto=null;
-photoInput.value='';
-photoPreview.removeAttribute('src');
-document.getElementById('itemName').value='';
-previewArea.classList.add('hidden');
+selectedPhoto=null;photoInput.value='';photoPreview.removeAttribute('src');
+document.getElementById('itemName').value='';previewArea.classList.add('hidden');
 scannerMessage.className='message';
 }
 async function saveClothingItem(){
-if(!selectedPhoto){
-scannerNotice('Choose a photo first.','error');
-return;
-}
+if(!selectedPhoto){scannerNotice('Choose a photo first.','error');return}
 const name=document.getElementById('itemName').value.trim();
 const category=document.getElementById('itemCategory').value;
-if(!name){
-scannerNotice('Give your clothing item a name first.','error');
-return;
-}
+if(!name){scannerNotice('Give your clothing item a name first.','error');return}
 const button=document.getElementById('saveItemButton');
-button.disabled=true;
-button.textContent='SAVING ITEM...';
+button.disabled=true;button.textContent='SAVING ITEM...';
 try{
 await addWardrobeItem({
 name,category,image:selectedPhoto,
-createdAt:new Date().toISOString(),
-owner:currentUser?currentUser.id:null
+createdAt:new Date().toISOString(),owner:currentUser?currentUser.id:null
 });
-clearPhoto();
-await loadWardrobe();
-openPage('wardrobePage');
+clearPhoto();await loadWardrobe();openPage('wardrobePage');
 }catch(error){
 scannerNotice('Could not save this item: '+(error.message||'Storage error'),'error');
 }finally{
-button.disabled=false;
-button.textContent='SAVE TO MY WARDROBE';
+button.disabled=false;button.textContent='SAVE TO MY WARDROBE';
 }
 }
 async function loadWardrobe(){
@@ -1367,67 +1175,255 @@ document.getElementById('wardrobeGrid').textContent='Could not load your wardrob
 function filterWardrobe(category,button){
 activeFilter=category;
 document.querySelectorAll('.filter-btn').forEach(btn=>btn.classList.remove('active'));
-button.classList.add('active');
-renderWardrobe();
+button.classList.add('active');renderWardrobe();
 }
 function renderWardrobe(){
-const grid=document.getElementById('wardrobeGrid');
-grid.replaceChildren();
+const grid=document.getElementById('wardrobeGrid');grid.replaceChildren();
 const filtered=activeFilter==='All'?wardrobeItems:wardrobeItems.filter(item=>item.category===activeFilter);
 if(!filtered.length){
-const empty=document.createElement('div');
-empty.className='empty-state';
-empty.style.gridColumn='1 / -1';
-const emoji=document.createElement('div');
-emoji.className='emoji';
-emoji.textContent='👕';
-const heading=document.createElement('strong');
-heading.textContent=activeFilter==='All'?'Your wardrobe is empty':'No items in this category';
-const description=document.createElement('p');
-description.textContent='Use the Outfit Scanner to add your first clothing photo.';
-const button=document.createElement('button');
-button.className='primary';
-button.textContent='ADD CLOTHING';
-button.onclick=()=>openPage('scannerPage');
-empty.append(emoji,heading,description,button);
-grid.append(empty);
-return;
+const empty=document.createElement('div');empty.className='empty-state';empty.style.gridColumn='1 / -1';
+const emoji=document.createElement('div');emoji.className='emoji';emoji.textContent='👕';
+const heading=document.createElement('strong');heading.textContent=activeFilter==='All'?'Your wardrobe is empty':'No items in this category';
+const description=document.createElement('p');description.textContent='Use the Outfit Scanner to add your first clothing photo.';
+const button=document.createElement('button');button.className='primary';button.textContent='ADD CLOTHING';button.onclick=()=>openPage('scannerPage');
+empty.append(emoji,heading,description,button);grid.append(empty);return;
 }
 filtered.forEach(item=>{
-const card=document.createElement('article');
-card.className='clothing-card';
-const image=document.createElement('img');
-image.alt=item.name;
+const card=document.createElement('article');card.className='clothing-card';
+const image=document.createElement('img');image.alt=item.name;
 try{
-const url=URL.createObjectURL(item.image);
-image.src=url;
+const url=URL.createObjectURL(item.image);image.src=url;
 image.addEventListener('load',()=>URL.revokeObjectURL(url),{once:true});
-}catch(e){image.alt='Image unavailable';}
-const info=document.createElement('div');
-info.className='clothing-info';
-const category=document.createElement('div');
-category.className='category';
-category.textContent=item.category;
-const name=document.createElement('h3');
-name.textContent=item.name;
-const remove=document.createElement('button');
-remove.className='danger';
-remove.textContent='DELETE ITEM';
-remove.onclick=()=>removeItem(item.id);
-info.append(category,name,remove);
-card.append(image,info);
-grid.append(card);
+}catch(e){image.alt='Image unavailable'}
+const info=document.createElement('div');info.className='clothing-info';
+const category=document.createElement('div');category.className='category';category.textContent=item.category;
+const name=document.createElement('h3');name.textContent=item.name;
+const remove=document.createElement('button');remove.className='danger';remove.textContent='DELETE ITEM';remove.onclick=()=>removeItem(item.id);
+info.append(category,name,remove);card.append(image,info);grid.append(card);
 });
 }
 async function removeItem(id){
 if(!confirm('Delete this clothing item from your wardrobe?'))return;
+try{await deleteWardrobeItem(id);await loadWardrobe()}
+catch(error){alert('Could not delete item: '+error.message)}
+}
+
+/* STRIDE 13.2 — FREE FIT CHECK */
+let fitPhoto=null;
+const fitInput=document.getElementById('fitPhotoInput');
+
+fitInput.addEventListener('change',event=>{
+const file=event.target.files&&event.target.files[0];
+if(!file)return;
+if(!file.type.startsWith('image/')){
+fitNotice('Please select an image.','error');return;
+}
+if(file.size>8*1024*1024){
+fitNotice('Choose an image smaller than 8 MB.','error');fitInput.value='';return;
+}
+fitPhoto=file;
+const reader=new FileReader();
+reader.onload=()=>{
+document.getElementById('fitPhotoPreview').src=reader.result;
+document.getElementById('fitPreviewArea').classList.remove('hidden');
+document.getElementById('fitResults').classList.add('hidden');
+document.getElementById('fitMessage').className='message';
+};
+reader.onerror=()=>fitNotice('Could not read this photo. Please try another.','error');
+reader.readAsDataURL(file);
+});
+
+function fitNotice(message,type){
+const box=document.getElementById('fitMessage');
+box.textContent=message;
+box.className='message show '+type;
+}
+
+function resetFitCheck(){
+fitPhoto=null;
+fitInput.value='';
+document.getElementById('fitPreviewArea').classList.add('hidden');
+document.getElementById('fitResults').classList.add('hidden');
+document.getElementById('fitMessage').className='message';
+document.getElementById('fitPhotoPreview').removeAttribute('src');
+}
+
+function getFitColorName(r,g,b){
+const max=Math.max(r,g,b);
+const min=Math.min(r,g,b);
+if(max<55)return 'Black';
+if(max-min<22){
+if(max>220)return 'White';
+if(max>150)return 'Light grey';
+return 'Grey';
+}
+if(r>190&&g>140&&b<110)return 'Beige';
+if(r>160&&g<100&&b<100)return 'Red';
+if(r>190&&g>100&&b<80)return 'Orange';
+if(r>180&&g>160&&b<100)return 'Yellow';
+if(g>r*1.2&&g>b*1.1)return 'Green';
+if(b>r*1.2&&b>g*1.1)return 'Blue';
+if(r>g*1.1&&b>g*1.1)return 'Purple';
+if(r>g*1.15&&b>g*1.15&&r>150)return 'Pink';
+return 'Mixed tone';
+}
+
+function analyzeFit(){
+if(!fitPhoto){fitNotice('Upload an outfit photo first.','error');return}
+const button=document.getElementById('analyzeFitButton');
+button.disabled=true;
+button.textContent='ANALYZING COLORS...';
+const image=new Image();
+const objectURL=URL.createObjectURL(fitPhoto);
+
+image.onload=()=>{
 try{
-await deleteWardrobeItem(id);
-await loadWardrobe();
+const canvas=document.createElement('canvas');
+const ctx=canvas.getContext('2d',{willReadFrequently:true});
+const maxSize=180;
+const scale=Math.min(1,maxSize/Math.max(image.width,image.height));
+canvas.width=Math.max(1,Math.floor(image.width*scale));
+canvas.height=Math.max(1,Math.floor(image.height*scale));
+ctx.drawImage(image,0,0,canvas.width,canvas.height);
+const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+const buckets={};
+let brightnessTotal=0,sampled=0;
+
+for(let i=0;i<pixels.length;i+=16){
+const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+if(pixels[i+3]<180)continue;
+brightnessTotal+=(r+g+b)/3;
+sampled++;
+const qr=Math.round(r/40)*40;
+const qg=Math.round(g/40)*40;
+const qb=Math.round(b/40)*40;
+const key=qr+','+qg+','+qb;
+buckets[key]=(buckets[key]||0)+1;
+}
+
+const colors=Object.entries(buckets)
+.sort((a,b)=>b[1]-a[1])
+.slice(0,6)
+.map(entry=>{
+const parts=entry[0].split(',').map(Number);
+return{
+r:parts[0],g:parts[1],b:parts[2],
+name:getFitColorName(parts[0],parts[1],parts[2]),
+count:entry[1]
+};
+});
+
+if(!colors.length)throw new Error('No usable colors were detected.');
+
+const uniqueNames=[...new Set(colors.map(c=>c.name))];
+const neutralNames=['Black','White','Grey','Light grey','Beige'];
+const neutralCount=uniqueNames.filter(c=>neutralNames.includes(c)).length;
+const colorCount=uniqueNames.length;
+
+let score=6.5;
+if(colorCount>=2)score+=0.7;
+if(colorCount>=3)score+=0.5;
+if(colorCount>5)score-=0.5;
+if(neutralCount>=1)score+=0.5;
+if(neutralCount>=2)score+=0.3;
+
+const brightness=brightnessTotal/Math.max(1,sampled);
+if(brightness>45&&brightness<215)score+=0.3;
+if(brightness<25||brightness>235)score-=0.2;
+
+score=Math.max(5,Math.min(9.5,score));
+score=Math.round(score*10)/10;
+
+const strengths=[],improvements=[],suggestions=[];
+
+if(neutralCount>=2){
+strengths.push('Your palette contains several neutral tones, which can help create a coordinated outfit.');
+}else if(neutralCount===1){
+strengths.push('A neutral color gives the outfit a useful foundation.');
+}else{
+strengths.push('Your outfit has a more colorful palette with room for creative combinations.');
+}
+
+if(colorCount>=2&&colorCount<=4){
+strengths.push('The detected colors offer a balanced amount of variety.');
+}else if(colorCount>4){
+improvements.push('Consider simplifying the palette by repeating one or two colors across different pieces.');
+}else{
+improvements.push('Try introducing another complementary color through a layer or accessory.');
+}
+
+if(uniqueNames.includes('Black')&&uniqueNames.includes('White')){
+strengths.push('Black and white create a clear, classic contrast.');
+}
+if(uniqueNames.includes('Blue')&&uniqueNames.includes('Beige')){
+strengths.push('Blue and beige can create a versatile color combination.');
+}
+if(uniqueNames.includes('Green')&&uniqueNames.includes('Beige')){
+strengths.push('Green and beige can work well together for a relaxed palette.');
+}
+if(colorCount>=5){
+improvements.push('Check whether every color has a clear purpose in the outfit.');
+}
+if(neutralCount===0){
+improvements.push('A neutral accessory or layer could help balance the overall color palette.');
+}
+if(!improvements.length){
+improvements.push('Try experimenting with a different accessory or an extra layer to create another outfit variation.');
+}
+
+suggestions.push('Try shoes that repeat one of the main colors in your outfit.');
+if(neutralCount>=1){
+suggestions.push('A neutral accessory could keep the outfit coordinated.');
+}else{
+suggestions.push('Consider a neutral layer to balance the brighter colors.');
+}
+suggestions.push('Use your wardrobe to experiment with different combinations.');
+
+/* SCORE */
+document.getElementById('fitScore').textContent=score+'/10';
+document.getElementById('fitScoreBar').style.width=(score*10)+'%';
+
+/* COLOR SWATCHES */
+const colorContainer=document.getElementById('fitColors');
+colorContainer.replaceChildren();
+
+colors.forEach(color=>{
+const chip=document.createElement('div');
+chip.className='fit-color-chip';
+const swatch=document.createElement('span');
+swatch.className='fit-swatch';
+swatch.style.background='rgb('+color.r+','+color.g+','+color.b+')';
+const name=document.createElement('span');
+name.textContent=color.name;
+chip.append(swatch,name);
+colorContainer.append(chip);
+});
+
+/* REPORT */
+document.getElementById('fitStrengths').textContent=strengths.join(' ');
+document.getElementById('fitImprovements').textContent=improvements.join(' ');
+document.getElementById('fitSuggestion').textContent=suggestions.join(' ');
+document.getElementById('fitResults').classList.remove('hidden');
+document.getElementById('fitMessage').className='message show success';
+document.getElementById('fitMessage').textContent='Fit Check complete! Your outfit color analysis is ready.';
+
 }catch(error){
-alert('Could not delete item: '+error.message);
+fitNotice('Could not analyze this photo: '+error.message,'error');
+}finally{
+button.disabled=false;
+button.textContent='ANALYZE MY FIT';
+URL.revokeObjectURL(objectURL);
 }
-}
+};
+
+image.onerror=()=>{
+fitNotice('Could not open this image. Try another photo.','error');
+button.disabled=false;
+button.textContent='ANALYZE MY FIT';
+URL.revokeObjectURL(objectURL);
+};
+image.src=objectURL;
+};
 
 /* START STRIDE */
 async function startStride(){
