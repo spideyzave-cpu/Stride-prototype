@@ -503,7 +503,7 @@ init();
 const STRIDE_SUPABASE_URL="https://vpistdzsubaoxbffndlo.supabase.co";
 
 /* Replace the text below with your existing Supabase publishable key. */
-const STRIDE_SUPABASE_KEY="
+const STRIDE_SUPABASE_KEY="sb_publishable_tL9cNLWrvPwXSILNix7G-Q_mJ1FeR_u
  
 if(!window.supabase||!window.supabase.createClient){
  console.error("STRIDE: Supabase library did not load.");
@@ -779,5 +779,20 @@ if(sb){
 }
 })();
 </script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const STRIDE_SUPABASE_URL = "https://vpistdzsubaoxbffndlo.supabase.co";
+
+const STRIDE_SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+window.strideSupabase = window.supabase.createClient(
+  STRIDE_SUPABASE_URL,
+  STRIDE_SUPABASE_KEY
+);
+
+console.log("STRIDE SUPABASE CONNECTED");
+</script>
+
 </body>
 </html>
