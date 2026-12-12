@@ -3,57 +3,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090911">
-<title>STRIDE — Your Life. Your Level.</title>
-
+<title>STRIDE 11.0 — Your Life. Your Level.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
   --bg:#090911;
-  --panel:#13131f;
+  --panel:#151521;
+  --panel2:#1c1c2a;
   --orange:#ff7138;
   --orange2:#ff9b56;
   --text:#f6f4f7;
   --muted:#9998aa;
   --border:rgba(255,255,255,.09);
   --green:#50dda0;
+  --red:#ff7373;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
+  min-height:100vh;
   background:
     radial-gradient(ellipse at 50% -20%,rgba(255,113,56,.18),transparent 55%),
     var(--bg);
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
 }
-button,input {font:inherit}
-button {cursor:pointer}
-.hidden {display:none!important}
-#app {max-width:1100px;margin:auto;padding:22px}
-.logo {
-  font-size:27px;font-weight:950;letter-spacing:5px;
-}
-.logo span {color:var(--orange)}
-.muted {color:var(--muted)}
-.small {font-size:12px}
-.panel {
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#app{max-width:1100px;margin:auto;padding:20px}
+.logo{font-size:27px;font-weight:950;letter-spacing:5px}
+.logo span{color:var(--orange)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.panel{
   background:linear-gradient(145deg,#191927,#10101a);
   border:1px solid var(--border);
   border-radius:19px;
   padding:20px;
 }
-.auth-wrap {
+.auth-wrap{
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:22px;
 }
-.auth-card {
+.auth-card{
   width:100%;
   max-width:420px;
   background:rgba(19,19,31,.96);
@@ -62,55 +61,70 @@ button {cursor:pointer}
   padding:30px;
   box-shadow:0 25px 90px rgba(0,0,0,.45);
 }
-.auth-card .logo {text-align:center;font-size:35px}
-.tagline {text-align:center;color:var(--muted);margin:10px 0 27px}
-.tabs {display:flex;gap:8px;margin-bottom:22px}
-.tab {
+.auth-card .logo{text-align:center;font-size:35px}
+.tagline{text-align:center;color:var(--muted);margin:10px 0 27px}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tab{
   flex:1;padding:12px;border-radius:11px;
   border:1px solid var(--border);
   background:#20202d;color:var(--muted);
 }
-.tab.active {
+.tab.active{
   background:rgba(255,113,56,.15);
   border-color:var(--orange);color:white;
 }
-.field {margin:14px 0}
-.field label {
-  display:block;font-size:12px;color:var(--muted);
-  margin-bottom:8px;
+.field{margin:14px 0}
+.field label{
+  display:block;font-size:12px;
+  color:var(--muted);margin-bottom:8px;
 }
-.field input {
+.field input,.field select{
   width:100%;padding:14px;
-  border-radius:11px;border:1px solid var(--border);
-  background:#0b0b14;color:white;outline:none;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:#0b0b14;color:white;
+  outline:none;
 }
-.field input:focus {border-color:var(--orange)}
-.primary {
-  width:100%;padding:15px;border:0;border-radius:12px;
+.field input:focus,.field select:focus{border-color:var(--orange)}
+.primary{
+  width:100%;padding:15px;border:0;
+  border-radius:12px;
   background:linear-gradient(100deg,var(--orange),var(--orange2));
   color:#160d09;font-weight:900;margin-top:12px;
 }
-.primary:disabled {opacity:.5;cursor:wait}
-.message {
-  padding:12px;border-radius:10px;margin-top:15px;
-  font-size:13px;line-height:1.5;display:none;
+.primary:disabled{opacity:.5;cursor:wait}
+.secondary{
+  padding:12px 15px;border-radius:11px;
+  border:1px solid var(--border);
+  background:#242433;color:white;
 }
-.message.show {display:block}
-.message.error {background:rgba(255,70,70,.12);color:#ff9b9b}
-.message.success {background:rgba(80,221,160,.12);color:var(--green)}
-.topbar {
+.danger{
+  padding:9px 12px;border-radius:9px;
+  border:1px solid rgba(255,115,115,.25);
+  background:rgba(255,115,115,.1);
+  color:#ff9292;
+}
+.message{
+  padding:12px;border-radius:10px;
+  margin-top:15px;font-size:13px;
+  line-height:1.5;display:none;
+}
+.message.show{display:block}
+.message.error{background:rgba(255,70,70,.12);color:#ff9b9b}
+.message.success{background:rgba(80,221,160,.12);color:var(--green)}
+.topbar{
   display:flex;justify-content:space-between;
   align-items:center;gap:12px;margin-bottom:25px;
 }
-.status {
+.status{
   color:var(--green);font-size:11px;
   letter-spacing:1px;font-weight:bold;
 }
-.outline {
+.outline{
   background:#20202d;border:1px solid var(--border);
   color:white;border-radius:10px;padding:10px 14px;
 }
-.hero {
+.hero{
   border-radius:23px;padding:28px;
   background:
     radial-gradient(circle at 90% 10%,rgba(255,113,56,.3),transparent 35%),
@@ -118,79 +132,134 @@ button {cursor:pointer}
   border:1px solid rgba(255,113,56,.2);
   margin-bottom:20px;
 }
-.hero h1 {font-size:34px;margin:10px 0}
-.hero p {color:var(--muted);line-height:1.5}
-.eyebrow {
+.hero h1{font-size:34px;margin:10px 0}
+.hero p{color:var(--muted);line-height:1.5}
+.eyebrow{
   color:var(--orange);font-size:11px;
   font-weight:bold;letter-spacing:2px;
 }
-.stats {
+.stats{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:12px;margin-bottom:20px;
 }
-.stat strong {display:block;font-size:27px;margin:8px 0}
-.stat span {font-size:11px;color:var(--muted)}
-.section-title {
+.stat strong{display:block;font-size:27px;margin:8px 0}
+.stat span{font-size:11px;color:var(--muted)}
+.section-title{
   display:flex;justify-content:space-between;
   align-items:center;margin:26px 0 13px;
 }
-.section-title h2 {font-size:18px;margin:0}
-.modules {
-  display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+.section-title h2{font-size:18px;margin:0}
+.modules{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:13px;
 }
-.module {
-  min-height:140px;cursor:pointer;
-  transition:.2s;
+.module{min-height:140px;cursor:pointer;transition:.2s}
+.module:hover{border-color:rgba(255,113,56,.5);transform:translateY(-2px)}
+.module .emoji{font-size:27px}
+.module h3{margin:13px 0 7px}
+.module p{font-size:12px;color:var(--muted);line-height:1.5}
+.module .arrow{color:var(--orange);font-size:12px}
+.progress{
+  height:7px;background:#292938;
+  border-radius:10px;overflow:hidden;margin-top:12px;
 }
-.module:hover {border-color:rgba(255,113,56,.5);transform:translateY(-2px)}
-.module .emoji {font-size:27px}
-.module h3 {margin:13px 0 7px}
-.module p {font-size:12px;color:var(--muted);line-height:1.5}
-.module .arrow {color:var(--orange);font-size:12px}
-.progress {
-  height:7px;background:#292938;border-radius:10px;overflow:hidden;
-  margin-top:12px;
-}
-.progress div {
+.progress div{
   height:100%;width:0%;
   background:linear-gradient(90deg,var(--orange),var(--orange2));
 }
-.page {display:none}
-.page.active {display:block}
-.back {margin-bottom:17px}
-.profile-line {
-  display:flex;align-items:center;gap:14px;
-}
-.avatar {
+.page{display:none}
+.page.active{display:block}
+.back{margin-bottom:17px}
+.profile-line{display:flex;align-items:center;gap:14px}
+.avatar{
   width:53px;height:53px;border-radius:17px;
   background:linear-gradient(135deg,var(--orange),#a43e25);
-  display:grid;place-items:center;font-size:22px;font-weight:bold;
+  display:grid;place-items:center;
+  font-size:22px;font-weight:bold;
 }
-.quest {
+.quest{
   display:flex;justify-content:space-between;
   align-items:center;gap:10px;padding:14px 0;
   border-bottom:1px solid var(--border);
 }
-.quest:last-child {border:0}
-footer {
+.quest:last-child{border:0}
+.upload-area{
+  border:2px dashed rgba(255,113,56,.45);
+  border-radius:18px;padding:25px 16px;
+  text-align:center;background:rgba(255,113,56,.045);
+}
+.upload-area .upload-icon{font-size:40px}
+.upload-area p{color:var(--muted);font-size:13px;line-height:1.5}
+.preview{
+  width:100%;max-height:340px;object-fit:contain;
+  background:#08080e;border-radius:15px;
+  border:1px solid var(--border);
+}
+.wardrobe-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;margin-top:16px;
+}
+.clothing-card{
+  overflow:hidden;padding:0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.clothing-card img{
+  width:100%;height:190px;
+  object-fit:cover;background:#0a0a12;
+  display:block;
+}
+.clothing-info{padding:13px}
+.clothing-info h3{font-size:14px;margin:0 0 7px;overflow-wrap:anywhere}
+.category{
+  display:inline-block;
+  color:var(--orange);font-size:10px;
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:10px;
+}
+.empty-state{
+  text-align:center;padding:35px 15px;
+  color:var(--muted);
+  border:1px dashed var(--border);
+  border-radius:16px;
+}
+.empty-state .emoji{font-size:38px;margin-bottom:10px}
+.filter-row{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:4px 0 12px;
+}
+.filter-btn{
+  flex-shrink:0;padding:9px 13px;
+  border-radius:20px;border:1px solid var(--border);
+  background:#1b1b29;color:var(--muted);
+  font-size:11px;
+}
+.filter-btn.active{
+  background:rgba(255,113,56,.15);
+  border-color:var(--orange);color:white;
+}
+footer{
   text-align:center;color:#666577;
   font-size:11px;padding:35px 0 15px;
 }
-@media(max-width:550px) {
-  #app {padding:16px}
-  .stats {grid-template-columns:repeat(3,1fr);gap:8px}
-  .stat {padding:13px}
-  .stat strong {font-size:21px}
-  .hero h1 {font-size:28px}
-  .modules {gap:9px}
-  .module {padding:15px;min-height:135px}
+@media(max-width:550px){
+  #app{padding:16px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:13px}
+  .stat strong{font-size:21px}
+  .hero h1{font-size:28px}
+  .modules{gap:9px}
+  .module{padding:15px;min-height:135px}
+  .clothing-card img{height:155px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN AND SIGNUP -->
+<!-- AUTHENTICATION -->
 <div id="authScreen" class="auth-wrap">
   <div class="auth-card">
     <div class="logo">STR<span>I</span>DE</div>
@@ -205,8 +274,7 @@ footer {
       <div class="field hidden" id="usernameField">
         <label>USERNAME</label>
         <input id="username" type="text" maxlength="24"
-          placeholder="example: stride_player"
-          autocomplete="username">
+          placeholder="example: stride_player" autocomplete="username">
         <div class="small muted" style="margin-top:7px">
           3–24 characters. Lowercase letters, numbers, underscores.
         </div>
@@ -235,183 +303,298 @@ footer {
   </div>
 </div>
 
-<!-- MAIN STRIDE APP -->
+<!-- MAIN APP -->
 <div id="appScreen" class="hidden">
-  <div id="app">
-    <header class="topbar">
-      <div class="logo">STR<span>I</span>DE</div>
-      <div style="text-align:right">
-        <div class="status">● ONLINE</div>
-        <button class="outline small" onclick="logout()">LOG OUT</button>
-      </div>
-    </header>
+<div id="app">
 
-    <!-- HOME -->
-    <section id="homePage" class="page active">
-      <div class="hero">
-        <div class="eyebrow">YOUR STRIDE JOURNEY</div>
-        <h1>Welcome back,<br><span id="welcomeName">PLAYER</span>.</h1>
-        <p>Build your skills. Complete your quests. Keep moving forward.</p>
-        <div class="small muted">STRIDE PLAYER DASHBOARD</div>
-      </div>
-
-      <div class="stats">
-        <div class="panel stat">
-          <span>LEVEL</span>
-          <strong id="levelStat">1</strong>
-          <span>YOUR RANK</span>
-        </div>
-        <div class="panel stat">
-          <span>XP</span>
-          <strong id="xpStat">0</strong>
-          <span>EXPERIENCE</span>
-        </div>
-        <div class="panel stat">
-          <span>STREAK</span>
-          <strong>0</strong>
-          <span>KEEP BUILDING</span>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between">
-          <strong>LEVEL PROGRESS</strong>
-          <span class="small muted" id="progressText">0 / 100 XP</span>
-        </div>
-        <div class="progress"><div id="xpProgress"></div></div>
-      </div>
-
-      <div class="section-title">
-        <h2>YOUR WORLD</h2>
-        <span class="eyebrow">EXPLORE STRIDE</span>
-      </div>
-
-      <div class="modules">
-        <div class="panel module" onclick="openPage('fitnessPage')">
-          <div class="emoji">🏋️</div>
-          <h3>FITNESS</h3>
-          <p>Training, movement and workout progress.</p>
-          <div class="arrow">OPEN FITNESS →</div>
-        </div>
-
-        <div class="panel module" onclick="openPage('stylePage')">
-          <div class="emoji">👟</div>
-          <h3>STYLE STUDIO</h3>
-          <p>Outfits, wardrobe and personal style.</p>
-          <div class="arrow">OPEN STYLE →</div>
-        </div>
-
-        <div class="panel module" onclick="openPage('questsPage')">
-          <div class="emoji">⚡</div>
-          <h3>QUESTS</h3>
-          <p>Set goals and complete daily challenges.</p>
-          <div class="arrow">VIEW QUESTS →</div>
-        </div>
-
-        <div class="panel module" onclick="openPage('profilePage')">
-          <div class="emoji">👤</div>
-          <h3>PROFILE</h3>
-          <p>Your STRIDE identity and account details.</p>
-          <div class="arrow">VIEW PROFILE →</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FITNESS -->
-    <section id="fitnessPage" class="page">
-      <button class="outline back" onclick="openPage('homePage')">← HOME</button>
-      <div class="hero">
-        <div class="eyebrow">STRIDE TRAINING</div>
-        <h1>FITNESS</h1>
-        <p>Build consistency with balanced movement and recovery.</p>
-      </div>
-      <div class="panel">
-        <h2>Training Center</h2>
-        <p class="muted">Your fitness area is ready for workout plans, exercise tracking and progress features.</p>
-        <div class="quest"><span>Workout plans</span><span>COMING SOON</span></div>
-        <div class="quest"><span>Activity tracking</span><span>COMING SOON</span></div>
-        <div class="quest"><span>Workout history</span><span>COMING SOON</span></div>
-      </div>
-    </section>
-
-    <!-- STYLE -->
-    <section id="stylePage" class="page">
-      <button class="outline back" onclick="openPage('homePage')">← HOME</button>
-      <div class="hero">
-        <div class="eyebrow">STRIDE STYLE</div>
-        <h1>STYLE STUDIO</h1>
-        <p>Explore outfits and build your own digital wardrobe.</p>
-      </div>
-      <div class="modules">
-        <div class="panel module">
-          <div class="emoji">👕</div>
-          <h3>MY WARDROBE</h3>
-          <p>Your digital clothing collection.</p>
-        </div>
-        <div class="panel module">
-          <div class="emoji">📸</div>
-          <h3>OUTFIT SCANNER</h3>
-          <p>Photo-based outfit features can be added here.</p>
-        </div>
-        <div class="panel module">
-          <div class="emoji">✨</div>
-          <h3>OUTFIT BUILDER</h3>
-          <p>Put together outfit combinations.</p>
-        </div>
-        <div class="panel module">
-          <div class="emoji">🎨</div>
-          <h3>STYLE PROFILE</h3>
-          <p>Explore your personal style.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUESTS -->
-    <section id="questsPage" class="page">
-      <button class="outline back" onclick="openPage('homePage')">← HOME</button>
-      <div class="hero">
-        <div class="eyebrow">STRIDE PROGRESSION</div>
-        <h1>YOUR QUESTS</h1>
-        <p>Small steps. Consistent progress.</p>
-      </div>
-      <div class="panel">
-        <h2>Daily Quests</h2>
-        <div class="quest"><span>⚡ Plan one goal for today</span><strong>+10 XP</strong></div>
-        <div class="quest"><span>📚 Learn something new</span><strong>+10 XP</strong></div>
-        <div class="quest"><span>🚶 Take a movement break</span><strong>+10 XP</strong></div>
-        <p class="small muted">Quest completion and XP syncing will be added in a later update.</p>
-      </div>
-    </section>
-
-    <!-- PROFILE -->
-    <section id="profilePage" class="page">
-      <button class="outline back" onclick="openPage('homePage')">← HOME</button>
-      <div class="hero">
-        <div class="eyebrow">YOUR IDENTITY</div>
-        <h1>PLAYER PROFILE</h1>
-      </div>
-      <div class="panel">
-        <div class="profile-line">
-          <div class="avatar" id="avatar">S</div>
-          <div>
-            <h2 id="profileName" style="margin:0 0 5px">PLAYER</h2>
-            <span class="small muted" id="profileEmail"></span>
-          </div>
-        </div>
-        <div class="quest"><span>Level</span><strong id="profileLevel">1</strong></div>
-        <div class="quest"><span>Experience</span><strong id="profileXP">0 XP</strong></div>
-        <div class="quest"><span>Account</span><strong style="color:var(--green)">CONNECTED</strong></div>
-      </div>
-    </section>
-
-    <footer>STRIDE © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
+<header class="topbar">
+  <div class="logo">STR<span>I</span>DE</div>
+  <div style="text-align:right">
+    <div class="status">● ONLINE</div>
+    <button class="outline small" onclick="logout()">LOG OUT</button>
   </div>
+</header>
+
+<!-- HOME -->
+<section id="homePage" class="page active">
+  <div class="hero">
+    <div class="eyebrow">YOUR STRIDE JOURNEY</div>
+    <h1>Welcome back,<br><span id="welcomeName">PLAYER</span>.</h1>
+    <p>Build your skills. Complete your quests. Keep moving forward.</p>
+    <div class="small muted">STRIDE PLAYER DASHBOARD</div>
+  </div>
+
+  <div class="stats">
+    <div class="panel stat">
+      <span>LEVEL</span><strong id="levelStat">1</strong>
+      <span>YOUR RANK</span>
+    </div>
+    <div class="panel stat">
+      <span>XP</span><strong id="xpStat">0</strong>
+      <span>EXPERIENCE</span>
+    </div>
+    <div class="panel stat">
+      <span>WARDROBE</span><strong id="wardrobeCount">0</strong>
+      <span>ITEMS SAVED</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between">
+      <strong>LEVEL PROGRESS</strong>
+      <span class="small muted" id="progressText">0 / 100 XP</span>
+    </div>
+    <div class="progress"><div id="xpProgress"></div></div>
+  </div>
+
+  <div class="section-title">
+    <h2>YOUR WORLD</h2>
+    <span class="eyebrow">EXPLORE STRIDE</span>
+  </div>
+
+  <div class="modules">
+    <div class="panel module" onclick="openPage('fitnessPage')">
+      <div class="emoji">🏋️</div>
+      <h3>FITNESS</h3>
+      <p>Training, movement and workout progress.</p>
+      <div class="arrow">OPEN FITNESS →</div>
+    </div>
+
+    <div class="panel module" onclick="openPage('stylePage')">
+      <div class="emoji">👟</div>
+      <h3>STYLE STUDIO</h3>
+      <p>Outfits, wardrobe and personal style.</p>
+      <div class="arrow">OPEN STYLE →</div>
+    </div>
+
+    <div class="panel module" onclick="openPage('questsPage')">
+      <div class="emoji">⚡</div>
+      <h3>QUESTS</h3>
+      <p>Set goals and complete challenges.</p>
+      <div class="arrow">VIEW QUESTS →</div>
+    </div>
+
+    <div class="panel module" onclick="openPage('profilePage')">
+      <div class="emoji">👤</div>
+      <h3>PROFILE</h3>
+      <p>Your STRIDE identity and account details.</p>
+      <div class="arrow">VIEW PROFILE →</div>
+    </div>
+  </div>
+</section>
+
+<!-- FITNESS -->
+<section id="fitnessPage" class="page">
+  <button class="outline back" onclick="openPage('homePage')">← HOME</button>
+  <div class="hero">
+    <div class="eyebrow">STRIDE TRAINING</div>
+    <h1>FITNESS</h1>
+    <p>Build consistency with balanced movement and recovery.</p>
+  </div>
+  <div class="panel">
+    <h2>Training Center</h2>
+    <p class="muted">Your fitness area is ready for workout plans, exercise tracking and progress features.</p>
+    <div class="quest"><span>Workout plans</span><span>COMING SOON</span></div>
+    <div class="quest"><span>Activity tracking</span><span>COMING SOON</span></div>
+    <div class="quest"><span>Workout history</span><span>COMING SOON</span></div>
+  </div>
+</section>
+
+<!-- STYLE STUDIO -->
+<section id="stylePage" class="page">
+  <button class="outline back" onclick="openPage('homePage')">← HOME</button>
+  <div class="hero">
+    <div class="eyebrow">STRIDE STYLE</div>
+    <h1>STYLE STUDIO</h1>
+    <p>Your clothing collection, outfit ideas and personal style.</p>
+  </div>
+
+  <div class="modules">
+    <div class="panel module" onclick="openPage('wardrobePage')">
+      <div class="emoji">👕</div>
+      <h3>MY WARDROBE</h3>
+      <p>Browse all your saved clothing photos.</p>
+      <div class="arrow">OPEN WARDROBE →</div>
+    </div>
+
+    <div class="panel module" onclick="openPage('scannerPage')">
+      <div class="emoji">📸</div>
+      <h3>OUTFIT SCANNER</h3>
+      <p>Upload and organize clothing photos.</p>
+      <div class="arrow">OPEN SCANNER →</div>
+    </div>
+
+    <div class="panel module" onclick="openPage('wardrobePage')">
+      <div class="emoji">✨</div>
+      <h3>MY COLLECTION</h3>
+      <p>See your clothing collection in one place.</p>
+      <div class="arrow">VIEW COLLECTION →</div>
+    </div>
+
+    <div class="panel module">
+      <div class="emoji">🎨</div>
+      <h3>STYLE PROFILE</h3>
+      <p>More personal style tools coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUTFIT SCANNER -->
+<section id="scannerPage" class="page">
+  <button class="outline back" onclick="openPage('stylePage')">← STYLE STUDIO</button>
+
+  <div class="hero">
+    <div class="eyebrow">STRIDE VISUAL TOOLS</div>
+    <h1>OUTFIT SCANNER</h1>
+    <p>Upload a clothing photo, give it a name, choose a category and save it to your digital wardrobe.</p>
+  </div>
+
+  <div class="panel">
+    <h2>01 / SELECT PHOTO</h2>
+    <div class="upload-area">
+      <div class="upload-icon">📷</div>
+      <strong>Choose a clothing photo</strong>
+      <p>Take a new photo or choose one from your photo library.</p>
+      <input id="photoInput" type="file" accept="image/*"
+        capture="environment" style="display:none">
+      <button class="primary" type="button"
+        onclick="document.getElementById('photoInput').click()">
+        SELECT PHOTO
+      </button>
+    </div>
+
+    <div id="previewArea" class="hidden" style="margin-top:20px">
+      <h3>PHOTO PREVIEW</h3>
+      <img id="photoPreview" class="preview" alt="Clothing photo preview">
+
+      <div class="field">
+        <label>ITEM NAME</label>
+        <input id="itemName" maxlength="60" placeholder="Example: Black hoodie">
+      </div>
+
+      <div class="field">
+        <label>CATEGORY</label>
+        <select id="itemCategory">
+          <option value="Tops">Tops</option>
+          <option value="Bottoms">Bottoms</option>
+          <option value="Shoes">Shoes</option>
+          <option value="Outerwear">Outerwear</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Sportswear">Sportswear</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <button class="primary" id="saveItemButton" onclick="saveClothingItem()">
+        SAVE TO MY WARDROBE
+      </button>
+      <button class="secondary" style="width:100%;margin-top:10px"
+        onclick="clearPhoto()">CANCEL PHOTO</button>
+    </div>
+
+    <div id="scannerMessage" class="message"></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h3>Your digital clothing collection</h3>
+    <p class="muted small" style="line-height:1.7">
+      1. Select a clothing photo.<br>
+      2. Add a name and category.<br>
+      3. Save it to your wardrobe.<br>
+      4. Browse or delete your saved items.
+    </p>
+    <p class="small muted">
+      This version organizes uploaded photos. Automatic AI image recognition is not included yet.
+    </p>
+  </div>
+</section>
+
+<!-- DIGITAL WARDROBE -->
+<section id="wardrobePage" class="page">
+  <button class="outline back" onclick="openPage('stylePage')">← STYLE STUDIO</button>
+
+  <div class="hero">
+    <div class="eyebrow">YOUR PERSONAL COLLECTION</div>
+    <h1>DIGITAL WARDROBE</h1>
+    <p>Your clothing collection, organized in one place.</p>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div class="eyebrow">YOUR COLLECTION</div>
+        <h2 style="margin:7px 0" id="wardrobeHeading">0 ITEMS</h2>
+      </div>
+      <button class="secondary" onclick="openPage('scannerPage')">+ ADD ITEM</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>FILTER ITEMS</h2>
+  </div>
+
+  <div class="filter-row" id="filterRow">
+    <button class="filter-btn active" onclick="filterWardrobe('All',this)">ALL</button>
+    <button class="filter-btn" onclick="filterWardrobe('Tops',this)">TOPS</button>
+    <button class="filter-btn" onclick="filterWardrobe('Bottoms',this)">BOTTOMS</button>
+    <button class="filter-btn" onclick="filterWardrobe('Shoes',this)">SHOES</button>
+    <button class="filter-btn" onclick="filterWardrobe('Outerwear',this)">OUTERWEAR</button>
+    <button class="filter-btn" onclick="filterWardrobe('Accessories',this)">ACCESSORIES</button>
+    <button class="filter-btn" onclick="filterWardrobe('Sportswear',this)">SPORTSWEAR</button>
+    <button class="filter-btn" onclick="filterWardrobe('Other',this)">OTHER</button>
+  </div>
+
+  <div id="wardrobeGrid" class="wardrobe-grid"></div>
+</section>
+
+<!-- QUESTS -->
+<section id="questsPage" class="page">
+  <button class="outline back" onclick="openPage('homePage')">← HOME</button>
+  <div class="hero">
+    <div class="eyebrow">STRIDE PROGRESSION</div>
+    <h1>YOUR QUESTS</h1>
+    <p>Small steps. Consistent progress.</p>
+  </div>
+  <div class="panel">
+    <h2>Daily Quests</h2>
+    <div class="quest"><span>⚡ Plan one goal for today</span><strong>+10 XP</strong></div>
+    <div class="quest"><span>📚 Learn something new</span><strong>+10 XP</strong></div>
+    <div class="quest"><span>🚶 Take a movement break</span><strong>+10 XP</strong></div>
+    <p class="small muted">Quest completion and XP syncing are planned for a future update.</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="page">
+  <button class="outline back" onclick="openPage('homePage')">← HOME</button>
+  <div class="hero">
+    <div class="eyebrow">YOUR IDENTITY</div>
+    <h1>PLAYER PROFILE</h1>
+  </div>
+  <div class="panel">
+    <div class="profile-line">
+      <div class="avatar" id="avatar">S</div>
+      <div>
+        <h2 id="profileName" style="margin:0 0 5px">PLAYER</h2>
+        <span class="small muted" id="profileEmail"></span>
+      </div>
+    </div>
+    <div class="quest"><span>Level</span><strong id="profileLevel">1</strong></div>
+    <div class="quest"><span>Experience</span><strong id="profileXP">0 XP</strong></div>
+    <div class="quest"><span>Wardrobe items</span><strong id="profileWardrobe">0</strong></div>
+    <div class="quest"><span>Account</span><strong style="color:var(--green)">CONNECTED</strong></div>
+  </div>
+</section>
+
+<footer>STRIDE 11.0 © 2026 · YOUR LIFE. YOUR LEVEL.</footer>
+</div>
 </div>
 
 <script>
-/* =====================================
-   STRIDE SUPABASE CONFIGURATION
-   ===================================== */
+/* =========================================
+   SUPABASE CONFIGURATION
+   ========================================= */
 
 const STRIDE_SUPABASE_URL =
   'https://vpistdzsubaoxbffndlo.supabase.co';
@@ -444,7 +627,6 @@ function showAuth(mode) {
 
   document.getElementById('loginTab').classList.toggle('active',mode==='login');
   document.getElementById('signupTab').classList.toggle('active',mode==='signup');
-
   document.getElementById('usernameField').classList.toggle('hidden',mode!=='signup');
 
   submitButton.textContent =
@@ -462,10 +644,8 @@ function showApp(user) {
   currentUser = user;
 
   const metadata = user.user_metadata || {};
-  const username =
-    metadata.username ||
+  const username = metadata.username ||
     (user.email ? user.email.split('@')[0] : 'player');
-
   const displayName = metadata.display_name || username;
 
   authScreen.classList.add('hidden');
@@ -473,7 +653,6 @@ function showApp(user) {
 
   document.getElementById('welcomeName').textContent =
     displayName.toUpperCase();
-
   document.getElementById('profileName').textContent = displayName;
   document.getElementById('profileEmail').textContent = user.email || '';
   document.getElementById('avatar').textContent =
@@ -481,6 +660,7 @@ function showApp(user) {
 
   openPage('homePage');
   updateXP(0);
+  loadWardrobe();
 }
 
 function showLogin() {
@@ -498,6 +678,8 @@ function openPage(pageId) {
   const page = document.getElementById(pageId);
   if(page) page.classList.add('active');
 
+  if(pageId === 'wardrobePage') loadWardrobe();
+
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -511,7 +693,6 @@ function updateXP(xp) {
   document.getElementById('profileXP').textContent = xp + ' XP';
   document.getElementById('progressText').textContent =
     progress + ' / 100 XP';
-
   document.getElementById('xpProgress').style.width = progress + '%';
 }
 
@@ -528,12 +709,16 @@ async function logout() {
   showLogin();
 }
 
+/* =========================================
+   ACCOUNT SIGNUP AND LOGIN
+   ========================================= */
+
 document.getElementById('authForm').addEventListener('submit',async event => {
   event.preventDefault();
   clearMessage();
 
   if(!supabaseClient) {
-    showMessage('STRIDE is not connected to Supabase. Check your connection.','error');
+    showMessage('STRIDE is not connected to Supabase.','error');
     return;
   }
 
@@ -564,10 +749,10 @@ document.getElementById('authForm').addEventListener('submit',async event => {
       const {data,error} = await supabaseClient.auth.signUp({
         email,
         password,
-        options: {
-          data: {
-            username: username,
-            display_name: username
+        options:{
+          data:{
+            username:username,
+            display_name:username
           }
         }
       });
@@ -586,12 +771,10 @@ document.getElementById('authForm').addEventListener('submit',async event => {
 
     } else {
       const {data,error} = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
+        email,password
       });
 
       if(error) throw error;
-
       if(data.user) showApp(data.user);
     }
 
@@ -604,15 +787,323 @@ document.getElementById('authForm').addEventListener('submit',async event => {
   }
 });
 
-/* =====================================
+/* =========================================
+   DIGITAL WARDROBE DATABASE
+   IndexedDB stores the actual photo files
+   locally in this browser.
+   ========================================= */
+
+let wardrobeDB = null;
+let wardrobeItems = [];
+let selectedPhoto = null;
+let activeFilter = 'All';
+
+function openWardrobeDB() {
+  return new Promise((resolve,reject) => {
+    if(!window.indexedDB) {
+      reject(new Error('This browser does not support local photo storage.'));
+      return;
+    }
+
+    const request = indexedDB.open('STRIDE_WARDROBE_11',1);
+
+    request.onupgradeneeded = event => {
+      const db = event.target.result;
+
+      if(!db.objectStoreNames.contains('clothing')) {
+        const store = db.createObjectStore('clothing',{
+          keyPath:'id',
+          autoIncrement:true
+        });
+        store.createIndex('category','category',{unique:false});
+      }
+    };
+
+    request.onsuccess = () => {
+      wardrobeDB = request.result;
+      resolve(wardrobeDB);
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function getWardrobeDB() {
+  if(wardrobeDB) return wardrobeDB;
+  return await openWardrobeDB();
+}
+
+async function addWardrobeItem(item) {
+  const db = await getWardrobeDB();
+
+  return new Promise((resolve,reject) => {
+    const transaction = db.transaction('clothing','readwrite');
+    const request = transaction.objectStore('clothing').add(item);
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function getAllWardrobeItems() {
+  const db = await getWardrobeDB();
+
+  return new Promise((resolve,reject) => {
+    const transaction = db.transaction('clothing','readonly');
+    const request = transaction.objectStore('clothing').getAll();
+
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function deleteWardrobeItem(id) {
+  const db = await getWardrobeDB();
+
+  return new Promise((resolve,reject) => {
+    const transaction = db.transaction('clothing','readwrite');
+    const request = transaction.objectStore('clothing').delete(Number(id));
+
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/* =========================================
+   OUTFIT SCANNER
+   ========================================= */
+
+const photoInput = document.getElementById('photoInput');
+const previewArea = document.getElementById('previewArea');
+const photoPreview = document.getElementById('photoPreview');
+const scannerMessage = document.getElementById('scannerMessage');
+
+function scannerNotice(message,type) {
+  scannerMessage.textContent = message;
+  scannerMessage.className = 'message show ' + type;
+}
+
+photoInput.addEventListener('change',event => {
+  const file = event.target.files && event.target.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith('image/')) {
+    scannerNotice('Please choose an image file.','error');
+    return;
+  }
+
+  if(file.size > 8 * 1024 * 1024) {
+    scannerNotice('Please choose an image smaller than 8 MB.','error');
+    photoInput.value = '';
+    return;
+  }
+
+  selectedPhoto = file;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    photoPreview.src = reader.result;
+    previewArea.classList.remove('hidden');
+
+    const suggestedName = file.name
+      .replace(/\.[^/.]+$/,'')
+      .replace(/[_-]/g,' ');
+
+    document.getElementById('itemName').value = suggestedName;
+    scannerMessage.className = 'message';
+  };
+
+  reader.onerror = () => {
+    scannerNotice('Could not read this photo. Please try another.','error');
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function clearPhoto() {
+  selectedPhoto = null;
+  photoInput.value = '';
+  photoPreview.removeAttribute('src');
+  document.getElementById('itemName').value = '';
+  previewArea.classList.add('hidden');
+  scannerMessage.className = 'message';
+}
+
+async function saveClothingItem() {
+  if(!selectedPhoto) {
+    scannerNotice('Choose a photo first.','error');
+    return;
+  }
+
+  const name = document.getElementById('itemName').value.trim();
+  const category = document.getElementById('itemCategory').value;
+
+  if(!name) {
+    scannerNotice('Give your clothing item a name first.','error');
+    return;
+  }
+
+  const saveButton = document.getElementById('saveItemButton');
+  saveButton.disabled = true;
+  saveButton.textContent = 'SAVING ITEM...';
+
+  try {
+    await addWardrobeItem({
+      name,
+      category,
+      image:selectedPhoto,
+      createdAt:new Date().toISOString(),
+      owner:currentUser ? currentUser.id : null
+    });
+
+    scannerNotice('Item saved successfully to your wardrobe!','success');
+    clearPhoto();
+    await loadWardrobe();
+
+    setTimeout(() => {
+      openPage('wardrobePage');
+    },700);
+
+  } catch(error) {
+    scannerNotice(
+      'Could not save this item: ' + (error.message || 'Storage error'),
+      'error'
+    );
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = 'SAVE TO MY WARDROBE';
+  }
+}
+
+/* =========================================
+   WARDROBE DISPLAY AND FILTERS
+   ========================================= */
+
+async function loadWardrobe() {
+  try {
+    wardrobeItems = await getAllWardrobeItems();
+    wardrobeItems.sort((a,b) =>
+      new Date(b.createdAt) - new Date(a.createdAt)
+    );
+
+    document.getElementById('wardrobeCount').textContent =
+      wardrobeItems.length;
+
+    document.getElementById('profileWardrobe').textContent =
+      wardrobeItems.length;
+
+    document.getElementById('wardrobeHeading').textContent =
+      wardrobeItems.length + (wardrobeItems.length===1 ? ' ITEM' : ' ITEMS');
+
+    renderWardrobe();
+
+  } catch(error) {
+    const grid = document.getElementById('wardrobeGrid');
+    grid.textContent = 'Could not load your wardrobe. ' + error.message;
+  }
+}
+
+function filterWardrobe(category,button) {
+  activeFilter = category;
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+  renderWardrobe();
+}
+
+function renderWardrobe() {
+  const grid = document.getElementById('wardrobeGrid');
+  grid.replaceChildren();
+
+  const filtered = activeFilter === 'All'
+    ? wardrobeItems
+    : wardrobeItems.filter(item => item.category === activeFilter);
+
+  if(filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.style.gridColumn = '1 / -1';
+
+    const emoji = document.createElement('div');
+    emoji.className = 'emoji';
+    emoji.textContent = '👕';
+
+    const heading = document.createElement('strong');
+    heading.textContent = activeFilter === 'All'
+      ? 'Your wardrobe is empty'
+      : 'No items in this category';
+
+    const description = document.createElement('p');
+    description.textContent = 'Use the Outfit Scanner to add your first clothing photo.';
+
+    const addButton = document.createElement('button');
+    addButton.className = 'primary';
+    addButton.textContent = 'ADD CLOTHING';
+    addButton.onclick = () => openPage('scannerPage');
+
+    empty.append(emoji,heading,description,addButton);
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'clothing-card';
+
+    const image = document.createElement('img');
+    image.alt = item.name;
+
+    const objectURL = URL.createObjectURL(item.image);
+    image.src = objectURL;
+    image.addEventListener('load',() => URL.revokeObjectURL(objectURL),{once:true});
+
+    const info = document.createElement('div');
+    info.className = 'clothing-info';
+
+    const category = document.createElement('div');
+    category.className = 'category';
+    category.textContent = item.category;
+
+    const name = document.createElement('h3');
+    name.textContent = item.name;
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'DELETE ITEM';
+    remove.onclick = () => removeItem(item.id);
+
+    info.append(category,name,remove);
+    card.append(image,info);
+    grid.appendChild(card);
+  });
+}
+
+async function removeItem(id) {
+  const confirmed = confirm('Delete this clothing item from your wardrobe?');
+  if(!confirmed) return;
+
+  try {
+    await deleteWardrobeItem(id);
+    await loadWardrobe();
+  } catch(error) {
+    alert('Could not delete item: ' + error.message);
+  }
+}
+
+/* =========================================
    START STRIDE
-   ===================================== */
+   ========================================= */
 
 async function startStride() {
   try {
     if(!window.supabase || !window.supabase.createClient) {
       showMessage(
-        'Could not load the Supabase library. Check your internet connection.',
+        'Could not load Supabase. Check your internet connection.',
         'error'
       );
       return;
@@ -653,6 +1144,5 @@ async function startStride() {
 
 startStride();
 </script>
-
 </body>
 </html>
