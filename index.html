@@ -1,454 +1,325 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090911">
-<title>STRIDE 9.0 — Online</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<title>STRIDE 10 — Life OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090911;--panel:#141421;--line:#29293b;--text:#f5f5ff;--muted:#9292aa;--accent:#9b7bff;--green:#55e6a5}
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d40;--text:#f3f5fb;--muted:#929bb0;--orange:#ff7a36;--gold:#ffc45d;--cyan:#52d9e8;--green:#68dba1;--red:#ff6d7e;--radius:20px;--shadow:0 18px 55px #0007}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:22px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;letter-spacing:4px}
-.status{font-size:12px;color:var(--muted)}
-main{max-width:850px;margin:auto;padding:20px 15px 100px}
-h1{font-size:30px;margin:8px 0}
-h2{font-size:19px}
-p{color:var(--muted);line-height:1.5}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0}
-input,button{font:inherit}
-input{width:100%;padding:13px;margin:7px 0;background:#0c0c17;border:1px solid var(--line);border-radius:10px;color:white}
-button{border:0;border-radius:10px;padding:12px 15px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#29293b}
-button:disabled{opacity:.5}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#11111dee;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 2px;z-index:3}
-nav button{background:transparent;color:var(--muted);padding:10px 7px;font-size:12px}
-nav button.active{color:white;background:#29243f}
-.page{display:none}.page.active{display:block}
-.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.stat:last-child{border:0}
-.bar{height:7px;background:#29293b;border-radius:10px;margin-top:7px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--accent)}
-.big{font-size:36px;font-weight:900}
-.muted{color:var(--muted);font-size:13px}
-.message{padding:12px;border-radius:10px;background:#202033;margin-top:10px;white-space:pre-wrap}
-.good{color:var(--green)}.bad{color:#ff8585}
-.hidden{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 12% -5%,#312039 0,transparent 35%),radial-gradient(ellipse at 100% 5%,#142b3a 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:22px 22px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--orange),#ffb45d);display:grid;place-items:center;color:#171019;font:800 23px 'Space Grotesk';box-shadow:0 8px 25px #ff7a3640}
+.brand h1{font:700 22px 'Space Grotesk';letter-spacing:2px;margin:0}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.topright{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid var(--line);background:#111522cc;border-radius:999px;padding:9px 13px;color:var(--muted);font-size:12px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#ff9b58,#a75aff);font-weight:800;color:#160f1b}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}
+.sidebar{background:#101421c9;border:1px solid var(--line);border-radius:var(--radius);padding:14px;height:max-content;position:sticky;top:14px}
+.navlabel{font-size:10px;letter-spacing:2px;color:#667087;padding:12px 10px 7px}
+.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#aab3c6;padding:12px;border-radius:12px;text-align:left;margin:2px 0;font-weight:600}
+.navbtn span:first-child{width:22px;text-align:center;font-size:17px}
+.navbtn.active,.navbtn:hover{background:linear-gradient(90deg,#ff7a3624,#ff7a3608);color:#fff}
+.navbtn.active{box-shadow:inset 3px 0 var(--orange)}
+.main{min-width:0}.page{display:none;animation:fade .22s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:4px 0 20px}
+.eyebrow{color:var(--orange);font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.pagehead h2{font:700 clamp(25px,4vw,36px) 'Space Grotesk';margin:6px 0 4px}
+.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:15px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,#151b2aee,#101522f2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h3{font:650 15px 'Space Grotesk';margin:0 0 12px}
+.hero{position:relative;overflow:hidden;padding:25px;background:linear-gradient(110deg,#272035,#172b38 75%,#17212e);border:1px solid #4b3a49;border-radius:24px;margin-bottom:15px}
+.hero:after{content:'S';position:absolute;right:7%;top:-55px;font:800 250px 'Space Grotesk';color:#ffffff08;pointer-events:none}
+.hero h2{font:700 clamp(25px,4vw,40px) 'Space Grotesk';margin:8px 0}
+.hero p{color:#c1c7d4;max-width:510px;font-size:13px;line-height:1.6}
+.heroactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.btn{border:1px solid var(--line);background:#20283a;color:#f6f7fb;border-radius:12px;padding:10px 14px;font-weight:700;font-size:12px;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:#65718b}
+.btn.primary{background:linear-gradient(120deg,var(--orange),#ffab56);color:#21140e;border:0}
+.btn.ghost{background:transparent}.btn.good{background:#173c34;border-color:#286c59;color:#9cf0c6}.btn.danger{color:#ff9ca8}
+.statcard{padding:16px}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.statvalue{font:700 27px 'Space Grotesk';margin:8px 0 10px}
+.track{height:7px;border-radius:9px;background:#293145;overflow:hidden}
+.fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--orange),var(--gold));width:0;transition:width .4s}
+.mini{font-size:11px;color:var(--muted);margin-top:8px}
+.xpbar{height:9px;background:#2b3041;border-radius:99px;overflow:hidden;margin-top:10px}
+.xpbar>div{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));width:0}
+.sectionrow{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.sectionrow h3{font:700 17px 'Space Grotesk';margin:0}
+.muted{color:var(--muted)}.list{display:grid;gap:9px}
+.item{display:flex;align-items:center;gap:12px;background:#171e2d;border:1px solid #283146;border-radius:14px;padding:12px}
+.itemicon{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#293044;display:grid;place-items:center;font-size:19px}
+.itembody{min-width:0;flex:1}.itembody b{display:block;font-size:12px}.itembody small{color:var(--muted);font-size:10px}
+.tag{font-size:10px;border:1px solid #3a465d;border-radius:99px;padding:5px 8px;color:#c2cada;white-space:nowrap}
+.field{width:100%;border:1px solid #303a50;background:#0d1220;color:#f4f5fa;border-radius:11px;padding:11px 12px;outline:none}
+.field:focus{border-color:var(--orange)}
+label{display:block;font-size:11px;color:#aab3c6;margin:10px 0 6px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #394258;border-radius:14px}
+.workout{background:linear-gradient(135deg,#1d2738,#151a29);border:1px solid #303a50;border-radius:17px;padding:15px}
+.workout .emoji{font-size:25px}.workout h4{margin:9px 0 5px;font:650 14px 'Space Grotesk'}
+.workout p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.workoutfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.timer{font:700 clamp(40px,8vw,64px) 'Space Grotesk';text-align:center;letter-spacing:2px;margin:16px}
+.timercontrols{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff40}
+.wardrobeimg{width:100%;height:145px;object-fit:cover;border-radius:12px;background:#242c3d}
+.drop{border:1px dashed #46536d;border-radius:15px;padding:18px;text-align:center;color:var(--muted);font-size:12px}
+.drop input{max-width:100%;margin-top:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#f7f7f7;color:#171923;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;box-shadow:var(--shadow);transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalback{position:fixed;inset:0;background:#05070dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.modalback.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#141a29;border:1px solid #3a455e;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h3{font:700 18px 'Space Grotesk';margin:0}
+.close{border:0;background:#283044;color:white;border-radius:9px;padding:7px 10px}
+.bottomnav{display:none}.connection{display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#68758c}.dot.online{background:var(--green);box-shadow:0 0 10px var(--green)}.dot.bad{background:var(--red)}
+.badge{display:inline-block;background:#2b2730;color:#ffb078;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:700}
+.rank{font:700 20px 'Space Grotesk';color:var(--gold);width:26px}
+.questdone{opacity:.55}.questdone b{text-decoration:line-through}
+.note{font-size:10px;color:#8d98ae;line-height:1.5}
+.split{display:flex;gap:12px;align-items:center}.split>*{flex:1}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{background:#1a2131;border:1px solid #2a344a;border-radius:9px;text-align:center;padding:9px 2px;font-size:10px;color:#aeb8ca}
+.day.today{border-color:var(--orange);color:white;background:#38251f}
+.day.done:after{content:'•';display:block;color:var(--green);font-size:15px;height:7px}
+.hide{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0d111dee;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}.bottomnav button{border:0;background:none;color:#929bb0;font-size:9px;display:grid;gap:4px;justify-items:center;padding:5px}.bottomnav button span{font-size:19px}.bottomnav button.active{color:var(--orange)}.app{padding:14px 13px 100px}.top{margin-bottom:15px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.pagehead{align-items:flex-start}.topright .pill:first-child{display:none}.hero{padding:19px}.formgrid{grid-template-columns:1fr}.card{padding:15px}.statvalue{font-size:23px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">STRIDE</div>
- <div class="status" id="connection">Checking connection...</div>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="logo">S</div><div><h1>STRIDE</h1><small>YOUR LIFE. YOUR LEVEL.</small></div></div>
+<div class="topright"><div class="pill connection"><i class="dot" id="connectionDot"></i><span id="connectionText">LOCAL MODE</span></div><div class="pill" id="levelPill">LEVEL 1</div><div class="avatar" id="avatar">S</div></div>
 </header>
-
-<main>
-<section id="accountPage" class="page active">
- <div class="card">
-  <h1>Welcome to STRIDE</h1>
-  <p>Create an account to save your player profile online and access it on other devices.</p>
-  <label>Username</label>
-  <input id="username" placeholder="Choose a username" maxlength="20" autocomplete="username">
-  <label>Email</label>
-  <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
-  <label>Password</label>
-  <input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password">
-  <div class="actions">
-   <button onclick="signUp()">Create account</button>
-   <button class="secondary" onclick="signIn()">Sign in</button>
-  </div>
-  <div id="authMessage" class="message">Checking online connection...</div>
- </div>
- <div class="card">
-  <h2>Already signed in?</h2>
-  <p id="accountInfo">You are currently signed out.</p>
-  <button class="secondary" onclick="signOut()">Sign out</button>
- </div>
+<div class="layout">
+<aside class="sidebar">
+<div class="navlabel">MAIN SYSTEM</div>
+<button class="navbtn active" data-page="home"><span>⌂</span>Command Center</button>
+<button class="navbtn" data-page="fitness"><span>⚡</span>Training Lab</button>
+<button class="navbtn" data-page="style"><span>◈</span>Style Studio</button>
+<button class="navbtn" data-page="quests"><span>◇</span>Quests & Missions</button>
+<button class="navbtn" data-page="stats"><span>✦</span>Character Stats</button>
+<div class="navlabel">COMMUNITY</div>
+<button class="navbtn" data-page="social"><span>◎</span>Social World</button>
+<button class="navbtn" data-page="profile"><span>◉</span>Profile & Data</button>
+</aside>
+<main class="main">
+<section class="page active" id="page-home">
+<div class="hero"><div class="eyebrow">YOUR PERSONAL PROGRESSION SYSTEM</div><h2>Build your next level.</h2><p>Train with intention. Explore your style. Complete real-world quests. STRIDE turns everyday progress into your own evolving journey.</p><div class="heroactions"><button class="btn primary" onclick="navigate('fitness')">Start training →</button><button class="btn" onclick="navigate('quests')">View missions</button></div></div>
+<div class="grid g4">
+<div class="card statcard"><div class="stathead"><span>PLAYER LEVEL</span><span>✦</span></div><div class="statvalue" id="homeLevel">1</div><div class="mini" id="homeRank">ROOKIE</div></div>
+<div class="card statcard"><div class="stathead"><span>TOTAL XP</span><span>⚡</span></div><div class="statvalue" id="homeXP">0</div><div class="mini">Earn XP through activities</div></div>
+<div class="card statcard"><div class="stathead"><span>ACTIVE STREAK</span><span>🔥</span></div><div class="statvalue" id="homeStreak">0</div><div class="mini">Days with activity</div></div>
+<div class="card statcard"><div class="stathead"><span>SESSIONS</span><span>◷</span></div><div class="statvalue" id="homeSessions">0</div><div class="mini">Logged training sessions</div></div>
+</div>
+<div class="grid g2" style="margin-top:15px">
+<div class="card"><h3>Level progression</h3><div class="split"><b id="levelProgressText">0 / 100 XP</b><span class="tag" id="nextLevelTag">NEXT: LEVEL 2</span></div><div class="xpbar"><div id="levelProgressBar"></div></div><div class="mini" id="levelProgressHint">Every activity moves you forward.</div></div>
+<div class="card"><h3>Weekly consistency</h3><div class="split"><b id="weekCount">0 / 7</b><span class="tag">ACTIVE DAYS</span></div><div class="mini">Active days this week</div><div class="calendar" id="weekCalendar" style="margin-top:14px"></div></div>
+</div>
+<div class="sectionrow"><h3>Today's missions</h3><button class="btn ghost" onclick="navigate('quests')">All quests →</button></div>
+<div class="list" id="homeQuests"></div>
+<div class="sectionrow"><h3>Recent activity</h3><span class="muted" style="font-size:11px">YOUR JOURNEY</span></div>
+<div class="card list" id="activityList"></div>
 </section>
-
-<section id="homePage" class="page">
- <p class="muted">STRIDE 9.0 · YOUR PROGRESSION</p>
- <h1 id="welcome">Your journey starts here.</h1>
- <div class="card">
-  <div class="muted">TOTAL EXPERIENCE</div>
-  <div class="big" id="xp">0 XP</div>
-  <p id="level">Level 1 · Starter</p>
-  <div class="bar"><span id="xpBar" style="width:0%"></span></div>
- </div>
- <div class="card">
-  <h2>Player stats</h2>
-  <div id="stats"></div>
- </div>
- <div class="card">
-  <h2>Daily progress</h2>
-  <p>Complete a quest to earn experience and build your player profile.</p>
-  <button onclick="completeQuest()">Complete a daily quest +25 XP</button>
- </div>
+<section class="page" id="page-fitness">
+<div class="pagehead"><div><div class="eyebrow">PERFORMANCE MODULE</div><h2>Training Lab</h2><div class="sub">Train with good form, recover well, and build consistency.</div></div><span class="badge">FITNESS</span></div>
+<div class="grid g2">
+<div class="card"><h3>Session timer</h3><div class="timer" id="timerDisplay">00:00</div><div class="timercontrols"><button class="btn primary" id="timerStart">Start</button><button class="btn" id="timerPause">Pause</button><button class="btn ghost" id="timerReset">Reset</button></div><div class="mini" style="text-align:center">Use this for a workout block, rest period, or mobility break.</div></div>
+<div class="card"><h3>Log a completed session</h3><div class="formgrid">
+<div><label>Session name</label><input class="field" id="sessionName" placeholder="e.g. Full body basics"></div>
+<div><label>Minutes</label><input class="field" id="sessionMinutes" type="number" min="1" max="240" placeholder="25"></div>
+<div><label>Session type</label><select class="field" id="sessionType"><option>Strength</option><option>Cardio</option><option>Mobility</option><option>Sport</option><option>Recovery</option></select></div>
+<div><label>Effort</label><select class="field" id="sessionEffort"><option>Easy</option><option selected>Moderate</option><option>Challenging</option></select></div>
+</div><button class="btn primary" style="margin-top:14px;width:100%" onclick="logSession()">Save session + earn XP</button><p class="note">Choose a level that feels manageable. Stop if you feel pain, dizziness, or unwell.</p></div>
+</div>
+<div class="sectionrow"><h3>Choose a training track</h3><span class="muted" style="font-size:11px">GUIDED STARTERS</span></div>
+<div class="grid g3" id="workoutGrid"></div>
+<div class="sectionrow"><h3>Training history</h3><span class="muted" style="font-size:11px">RECENT SESSIONS</span></div>
+<div class="list" id="sessionHistory"></div>
 </section>
-
-<section id="questsPage" class="page">
- <h1>Quests</h1>
- <p>Small goals. Consistent progress.</p>
- <div class="card">
-  <h2>Daily quest</h2>
-  <p>Choose a healthy, achievable activity that fits your day.</p>
-  <button onclick="completeQuest()">Complete quest · +25 XP</button>
-  <p id="questMessage" class="muted"></p>
- </div>
- <div class="card">
-  <h2>Quest ideas</h2>
-  <p>• Take a movement break</p>
-  <p>• Organize one part of your wardrobe</p>
-  <p>• Practice a skill for a few minutes</p>
-  <p>• Finish a school or personal task</p>
- </div>
+<section class="page" id="page-style">
+<div class="pagehead"><div><div class="eyebrow">PERSONAL EXPRESSION MODULE</div><h2>Style Studio</h2><div class="sub">Organize your wardrobe and build outfits from pieces you own.</div></div><span class="badge">STYLE</span></div>
+<div class="grid g2">
+<div class="card"><h3>Add wardrobe item</h3><div class="formgrid">
+<div><label>Item name</label><input class="field" id="clothName" placeholder="Black hoodie"></div>
+<div><label>Category</label><select class="field" id="clothCategory"><option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option></select></div>
+<div><label>Main color</label><input class="field" id="clothColor" placeholder="Black"></div>
+<div><label>Style / occasion</label><select class="field" id="clothStyle"><option>Casual</option><option>Sport</option><option>Smart</option><option>Streetwear</option><option>Formal</option></select></div>
+</div><label>Photo (optional)</label><div class="drop">Add a photo of your clothing item<input type="file" id="clothPhoto" accept="image/*"></div><button class="btn primary" style="width:100%;margin-top:12px" onclick="addClothing()">Add to wardrobe</button></div>
+<div class="card"><h3>Outfit builder</h3><label>Outfit name</label><input class="field" id="outfitName" placeholder="Weekend fit"><label>Pick pieces from your wardrobe</label><div id="outfitPicker" class="list"><div class="empty">Add wardrobe pieces to start building.</div></div><button class="btn primary" style="width:100%;margin-top:12px" onclick="saveOutfit()">Save outfit</button><p class="note">Style is personal. Use this space to experiment with combinations you enjoy.</p></div>
+</div>
+<div class="sectionrow"><h3>My wardrobe</h3><span class="muted" id="wardrobeCount">0 ITEMS</span></div>
+<div class="grid g3" id="wardrobeGrid"></div>
+<div class="sectionrow"><h3>Saved outfits</h3></div>
+<div class="grid g3" id="outfitGrid"></div>
 </section>
-
-<section id="stylePage" class="page">
- <h1>Style Studio</h1>
- <p>Plan outfits and keep track of your style ideas.</p>
- <div class="card">
-  <h2>Outfit notes</h2>
-  <input id="outfit" placeholder="Describe an outfit idea">
-  <button onclick="saveOutfit()">Save outfit idea</button>
-  <div id="outfitList"></div>
- </div>
+<section class="page" id="page-quests">
+<div class="pagehead"><div><div class="eyebrow">PROGRESSION ENGINE</div><h2>Quests & missions</h2><div class="sub">Make progress through achievable real-life actions.</div></div><button class="btn primary" onclick="openQuestModal()">＋ Create quest</button></div>
+<div class="grid g3" id="questSummary"></div>
+<div class="sectionrow"><h3>Active quests</h3><span class="muted" style="font-size:11px">COMPLETE TO EARN XP</span></div>
+<div class="list" id="questList"></div>
 </section>
-
-<section id="trainingPage" class="page">
- <h1>Training Zone</h1>
- <p>Build consistency with safe, balanced movement.</p>
- <div class="card">
-  <h2>Activity log</h2>
-  <input id="activity" placeholder="What activity did you do?">
-  <button onclick="saveActivity()">Save activity</button>
-  <div id="activityList"></div>
- </div>
+<section class="page" id="page-stats">
+<div class="pagehead"><div><div class="eyebrow">CHARACTER DEVELOPMENT</div><h2>Character stats</h2><div class="sub">These are game-style progress indicators, not measurements of your worth.</div></div><span class="badge">PLAYER PROFILE</span></div>
+<div class="grid g2" id="characterStats"></div>
+<div class="card" style="margin-top:15px"><h3>How stats work</h3><p class="sub" style="line-height:1.7">Strength, endurance, agility, discipline, style, and creativity grow through a mix of training sessions, completed quests, and style activities. Progress is gradual. Rest and balance are part of the system.</p></div>
 </section>
-
-<section id="socialPage" class="page">
- <h1>Social World</h1>
- <p>Your online player profile and community leaderboard.</p>
- <div class="card">
-  <h2>Online leaderboard</h2>
-  <button onclick="loadLeaderboard()">Refresh leaderboard</button>
-  <div id="leaderboard">Sign in to load the leaderboard.</div>
- </div>
- <div class="card">
-  <h2>Your online profile</h2>
-  <p id="cloudProfile">Sign in to sync your profile.</p>
-  <button onclick="syncProfile()">Sync profile now</button>
- </div>
+<section class="page" id="page-social">
+<div class="pagehead"><div><div class="eyebrow">COMMUNITY NETWORK</div><h2>Social World</h2><div class="sub">Connect with friends and compare game progression.</div></div><span class="badge">BETA</span></div>
+<div class="grid g2">
+<div class="card"><h3>Account connection</h3><div class="connection"><i class="dot" id="socialDot"></i><span id="socialStatus" class="sub">Supabase not configured</span></div>
+<div id="authPanel">
+<label>Email</label><input class="field" id="authEmail" type="email" placeholder="you@example.com">
+<label>Password</label><input class="field" id="authPassword" type="password" placeholder="At least 6 characters">
+<label>Username (for new accounts)</label><input class="field" id="authUsername" placeholder="stride_player">
+<div class="grid g2" style="margin-top:12px"><button class="btn primary" onclick="signUp()">Create account</button><button class="btn" onclick="signIn()">Sign in</button></div>
+</div>
+<div id="signedPanel" class="hide"><p class="sub" id="signedEmail"></p><button class="btn danger" onclick="signOut()">Sign out</button></div>
+<p class="note">Only your username and game stats are synced. Wardrobe photos and journal entries stay on this device.</p>
+</div>
+<div class="card"><h3>Find a friend</h3><label>Exact username</label><input class="field" id="friendUsername" placeholder="friend_username"><button class="btn primary" style="margin-top:10px;width:100%" onclick="sendFriendRequest()">Send friend request</button><div id="friendStatus" class="mini"></div></div>
+</div>
+<div class="sectionrow"><h3>Friends leaderboard</h3><button class="btn ghost" onclick="loadLeaderboard()">Refresh</button></div>
+<div class="card list" id="leaderboard"><div class="empty">Sign in and add friends to see the leaderboard.</div></div>
+<div class="sectionrow"><h3>Friend requests</h3></div>
+<div class="card list" id="friendRequests"><div class="empty">No requests loaded.</div></div>
 </section>
-
-<section id="profilePage" class="page">
- <h1>Player profile</h1>
- <div class="card">
-  <h2 id="profileName">Player</h2>
-  <p id="profileEmail"></p>
-  <p id="profileLevel"></p>
-  <button onclick="syncProfile()">Save profile online</button>
-  <button class="secondary" onclick="signOut()">Sign out</button>
- </div>
+<section class="page" id="page-profile">
+<div class="pagehead"><div><div class="eyebrow">PLAYER CONFIGURATION</div><h2>Profile & data</h2><div class="sub">Customize your player card and manage your saved progress.</div></div></div>
+<div class="grid g2">
+<div class="card"><h3>Player identity</h3><label>Display name</label><input class="field" id="displayName" placeholder="Your player name"><label>Short bio</label><textarea class="field" id="playerBio" rows="3" placeholder="What are you working toward?"></textarea><button class="btn primary" style="margin-top:12px" onclick="saveProfile()">Save profile</button><div class="split" style="margin-top:17px"><div><div class="mini">JOINED THIS DEVICE</div><b id="joinedDate">—</b></div><div><div class="mini">TOTAL SESSIONS</div><b id="profileSessions">0</b></div></div></div>
+<div class="card"><h3>Data management</h3><p class="sub">Export a backup before switching devices. This backup contains your local STRIDE data.</p><div class="list"><button class="btn" onclick="exportData()">↓ Export backup (JSON)</button><label class="drop">Import a STRIDE backup<input type="file" id="importFile" accept="application/json" onchange="importData(event)"></label><button class="btn" onclick="resetStats()">Reset game progress</button><button class="btn danger" onclick="clearAllData()">Delete local STRIDE data</button></div><p class="note">Deleting local data cannot be undone. Export a backup first if you want to keep it.</p></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>About STRIDE 10</h3><p class="sub">A personal life-progression prototype. Local data is stored in this browser. Online accounts require your own Supabase project and publishable key.</p><div class="mini">BUILD 10.0.0 · LOCAL-FIRST · RESPONSIVE WEB APP</div></div>
 </section>
 </main>
-
-<nav>
- <button class="active" onclick="showPage('homePage',this)">Home</button>
- <button onclick="showPage('questsPage',this)">Quests</button>
- <button onclick="showPage('stylePage',this)">Style</button>
- <button onclick="showPage('trainingPage',this)">Training</button>
- <button onclick="showPage('socialPage',this)">Social</button>
- <button onclick="showPage('profilePage',this)">Profile</button>
+</div>
+</div>
+<nav class="bottomnav">
+<button class="active" data-page="home"><span>⌂</span>Home</button>
+<button data-page="fitness"><span>⚡</span>Train</button>
+<button data-page="style"><span>◈</span>Style</button>
+<button data-page="quests"><span>◇</span>Quests</button>
+<button data-page="social"><span>◎</span>Social</button>
+<button data-page="profile"><span>◉</span>Profile</button>
 </nav>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Create quest</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-/* STRIDE ONLINE CONFIGURATION */
-const SUPABASE_URL = "https://vpistdzsubaoxbffndlo.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
-
-let db = null;
-let currentUser = null;
-
-const defaultPlayer = {
- username:"Player",
- xp:0,
- strength:0,
- endurance:0,
- agility:0,
- discipline:0,
- style:0,
- creativity:0
-};
-
-let player = {...defaultPlayer};
-
-function message(id,text,good=false){
- const el=document.getElementById(id);
- if(!el)return;
- el.textContent=text;
- el.className="message "+(good?"good":"bad");
+'use strict';
+const STORE='stride10_life_os_v1';
+const DEFAULT={profile:{name:'STRIDE PLAYER',bio:'Building progress one day at a time.',joined:new Date().toISOString()},xp:0,stats:{strength:0,endurance:0,agility:0,discipline:0,style:0,creativity:0},streak:0,activity:[],sessions:[],quests:[],wardrobe:[],outfits:[],completedDays:[],lastActive:'',settings:{},friendCache:[]};
+let state=loadState(),supabaseClient=null,currentUser=null,timerSeconds=0,timerInterval=null,selectedOutfitItems=new Set();
+const statInfo={strength:{icon:'🏋️',name:'Strength',desc:'Strength-focused sessions'},endurance:{icon:'🏃',name:'Endurance',desc:'Cardio and sustained activity'},agility:{icon:'⚡',name:'Agility',desc:'Movement and coordination'},discipline:{icon:'🎯',name:'Discipline',desc:'Consistency and completed goals'},style:{icon:'◈',name:'Style',desc:'Wardrobe and outfit creativity'},creativity:{icon:'✦',name:'Creativity',desc:'Personal projects and ideas'}};
+const workouts=[
+{icon:'🌱',name:'Full-body foundations',time:'20–25 min',desc:'A balanced beginner-friendly session with controlled movements.',type:'Strength',moves:['Easy warm-up — 4 min','Chair squats — 2 × 8','Wall or incline push-ups — 2 × 8','Glute bridges — 2 × 10','Gentle cool-down — 3 min']},
+{icon:'🚶',name:'Cardio starter',time:'15–20 min',desc:'A comfortable walk or easy movement session.',type:'Cardio',moves:['Easy pace — 3 min','Comfortable steady pace — 10 min','Slow down — 3 min']},
+{icon:'🧘',name:'Mobility reset',time:'10–15 min',desc:'Gentle range-of-motion work and recovery.',type:'Mobility',moves:['Shoulder circles — 1 min','Cat-cow — 1 min','Hip mobility — 2 min','Ankle mobility — 2 min','Relaxed breathing — 2 min']},
+{icon:'⚽',name:'Skills & coordination',time:'15 min',desc:'Light footwork, balance, or a favorite sport skill.',type:'Sport',moves:['Easy warm-up — 3 min','Simple skill practice — 8 min','Cool-down — 4 min']},
+{icon:'🌙',name:'Recovery session',time:'8–12 min',desc:'An easy reset for a rest or lighter day.',type:'Recovery',moves:['Gentle walk — 3 min','Comfortable stretches — 4 min','Slow breathing — 2 min']}
+];
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORE)||'{}');return mergeDeep(structuredClone(DEFAULT),saved)}catch(e){return structuredClone(DEFAULT)}}
+function mergeDeep(base,extra){for(const k in extra){if(extra[k]&&typeof extra[k]==='object'&&!Array.isArray(extra[k])&&base[k]&&typeof base[k]==='object')mergeDeep(base[k],extra[k]);else base[k]=extra[k]}return base}
+function saveState(){localStorage.setItem(STORE,JSON.stringify(state));renderAll()}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
+function xpLevel(xp=state.xp){return Math.floor(Math.sqrt(Math.max(0,xp)/100))+1}
+function xpFloor(level){return (level-1)*(level-1)*100}
+function xpNext(level){return level*level*100}
+function rankName(level){return level>=25?'LEGEND':level>=15?'ELITE':level>=8?'VANGUARD':level>=4?'RISING':'ROOKIE'}
+function awardXP(amount,reason,stat=null,statAmount=1){state.xp+=amount;if(stat&&state.stats[stat]!==undefined)state.stats[stat]=Math.min(100,state.stats[stat]+statAmount);state.activity.unshift({id:crypto.randomUUID(),text:reason,xp:amount,date:new Date().toISOString()});state.activity=state.activity.slice(0,30);markActive();saveState();toast('+'+amount+' XP · '+reason)}
+function markActive(){const today=new Date().toISOString().slice(0,10);if(state.lastActive!==today){state.completedDays.push(today);state.completedDays=[...new Set(state.completedDays)].slice(-60);state.lastActive=today;const y=new Date();y.setDate(y.getDate()-1);const yesterday=y.toISOString().slice(0,10);state.streak=state.completedDays.includes(yesterday)?state.streak+1:1}}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='social')refreshSocial()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+function renderAll(){renderHome();renderFitness();renderStyle();renderQuests();renderStats();renderProfile()}
+function renderHome(){
+const level=xpLevel();document.getElementById('homeLevel').textContent=level;document.getElementById('homeXP').textContent=state.xp;document.getElementById('homeStreak').textContent=state.streak;document.getElementById('homeSessions').textContent=state.sessions.length;document.getElementById('homeRank').textContent=rankName(level);document.getElementById('levelPill').textContent='LEVEL '+level;document.getElementById('avatar').textContent=(state.profile.name||'S').trim().charAt(0).toUpperCase();
+const floor=xpFloor(level),next=xpNext(level),progress=state.xp-floor;document.getElementById('levelProgressText').textContent=progress+' / '+(next-floor)+' XP';document.getElementById('nextLevelTag').textContent='NEXT: LEVEL '+(level+1);document.getElementById('levelProgressBar').style.width=Math.min(100,progress/(next-floor)*100)+'%';document.getElementById('levelProgressHint').textContent=(next-state.xp)+' XP until your next level';
+const now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));let count=0;const cal=document.getElementById('weekCalendar');cal.innerHTML='';['M','T','W','T','F','S','S'].forEach((d,i)=>{const date=new Date(start);date.setDate(start.getDate()+i);const key=date.toISOString().slice(0,10),done=state.completedDays.includes(key);if(done)count++;const el=document.createElement('div');el.className='day'+(done?' done':'')+(key===now.toISOString().slice(0,10)?' today':'');el.textContent=d+' '+date.getDate();cal.appendChild(el)});document.getElementById('weekCount').textContent=count+' / 7';
+const quests=state.quests.filter(q=>!q.done).slice(0,4);document.getElementById('homeQuests').innerHTML=quests.length?quests.map(q=>`<div class="item"><div class="itemicon">◇</div><div class="itembody"><b>${escapeHTML(q.title)}</b><small>${escapeHTML(q.desc||'Personal mission')}</small></div><button class="btn good" onclick="completeQuest('${q.id}')">Complete</button></div>`).join(''):'<div class="empty">No active quests. Create a mission to get started.</div>';
+const activities=state.activity.slice(0,6);document.getElementById('activityList').innerHTML=activities.length?activities.map(a=>`<div class="item"><div class="itemicon">✦</div><div class="itembody"><b>${escapeHTML(a.text)}</b><small>${new Date(a.date).toLocaleString()}</small></div><span class="tag">+${a.xp} XP</span></div>`).join(''):'<div class="empty">Your activity log will appear here as you make progress.</div>';
 }
-
-function isConfigured(){
- return SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
- SUPABASE_PUBLISHABLE_KEY !== "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
+function renderFitness(){
+document.getElementById('workoutGrid').innerHTML=workouts.map((w,i)=>`<div class="workout"><div class="emoji">${w.icon}</div><h4>${w.name}</h4><p>${w.desc}</p><div class="workoutfoot"><span class="tag">${w.time}</span><button class="btn" onclick="showWorkout(${i})">View plan</button></div></div>`).join('');
+const sessions=state.sessions.slice(0,8);document.getElementById('sessionHistory').innerHTML=sessions.length?sessions.map(s=>`<div class="item"><div class="itemicon">⚡</div><div class="itembody"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.type)} · ${s.minutes} min · ${new Date(s.date).toLocaleDateString()}</small></div><span class="tag">+${s.xp} XP</span></div>`).join(''):'<div class="empty">No sessions logged yet.</div>';
 }
-
-async function initialize(){
- const status=document.getElementById("connection");
- try{
-  if(!window.supabase){
-   throw new Error("Supabase library did not load. Check your internet connection and reload.");
-  }
-  if(!isConfigured()){
-   throw new Error("Your publishable key has not been added to the code.");
-  }
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-  });
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  status.textContent="● ONLINE";
-  status.style.color="#55e6a5";
-  message("authMessage","Supabase connection successful. You can create an account.",true);
-  if(data.session){
-   currentUser=data.session.user;
-   await loadProfile();
-  }
-  db.auth.onAuthStateChange((event,session)=>{
-   currentUser=session?.user||null;
-   if(currentUser){
-    setTimeout(()=>loadProfile(),0);
-   }else{
-    updateAccount();
-   }
-  });
- }catch(error){
-  status.textContent="● OFFLINE";
-  status.style.color="#ff8585";
-  message("authMessage","Connection problem: "+error.message);
-  console.error("STRIDE connection error:",error);
- }
+function logSession(){
+const name=document.getElementById('sessionName').value.trim()||'Training session',minutes=Number(document.getElementById('sessionMinutes').value),type=document.getElementById('sessionType').value,effort=document.getElementById('sessionEffort').value;
+if(!Number.isFinite(minutes)||minutes<1||minutes>240){toast('Enter session minutes from 1 to 240.');return}
+const stat=type==='Strength'?'strength':type==='Cardio'?'endurance':type==='Mobility'?'agility':type==='Sport'?'agility':'discipline';const xp=Math.min(50,10+Math.floor(minutes/5)+(effort==='Challenging'?3:effort==='Moderate'?2:0));
+state.sessions.unshift({id:crypto.randomUUID(),name,minutes,type,effort,xp,date:new Date().toISOString()});awardXP(xp,'Completed '+name,stat,2);document.getElementById('sessionName').value='';document.getElementById('sessionMinutes').value='';if(currentUser)syncCloudProfile()
 }
-
-async function signUp(){
- if(!db){message("authMessage","Supabase is not connected. Check the key and reload.");return;}
- const username=document.getElementById("username").value.trim();
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){
-  message("authMessage","Username must be 3–20 letters, numbers, or underscores.");return;
- }
- if(!email||password.length<8){
-  message("authMessage","Enter a valid email and a password with at least 8 characters.");return;
- }
- message("authMessage","Creating your account...",true);
- try{
-  const {data,error}=await db.auth.signUp({
-   email,password,
-   options:{data:{username,display_name:username},
-   emailRedirectTo:location.origin+location.pathname}
-  });
-  if(error)throw error;
-  if(data.session){
-   currentUser=data.user;
-   player.username=username;
-   await saveProfile();
-   message("authMessage","Account created! You are online.",true);
-  }else{
-   message("authMessage","Account created. Check your email for the confirmation link, then return here and sign in.",true);
-  }
- }catch(error){
-  message("authMessage","Account error: "+error.message);
- }
+function showWorkout(index){const w=workouts[index];openModal(w.name,`<p class="sub">${w.desc}</p><div class="list">${w.moves.map((m,i)=>`<div class="item"><div class="rank">${i+1}</div><div class="itembody"><b>${m}</b></div></div>`).join('')}</div><p class="note">Adjust the plan to your comfort and ability. Take breaks whenever needed.</p><button class="btn primary" style="width:100%;margin-top:12px" onclick="closeModal();toast('Workout plan ready.')">Got it</button>`)}
+function renderStyle(){
+document.getElementById('wardrobeCount').textContent=state.wardrobe.length+' ITEMS';
+document.getElementById('wardrobeGrid').innerHTML=state.wardrobe.length?state.wardrobe.map(x=>`<div class="card"><img class="wardrobeimg" src="${x.photo||''}" alt="${escapeHTML(x.name)}" onerror="this.style.display='none'"><h3 style="margin-top:10px">${escapeHTML(x.name)}</h3><div class="mini">${escapeHTML(x.category)} · ${escapeHTML(x.color)} · ${escapeHTML(x.style)}</div><button class="btn danger" style="margin-top:10px" onclick="removeClothing('${x.id}')">Remove</button></div>`).join(''):'<div class="empty">Your wardrobe is empty. Add a clothing item to begin.</div>';
+document.getElementById('outfitPicker').innerHTML=state.wardrobe.length?state.wardrobe.map(x=>`<label class="item"><input type="checkbox" value="${x.id}" ${selectedOutfitItems.has(x.id)?'checked':''} onchange="toggleOutfitItem('${x.id}',this.checked)"><span class="itembody"><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.category)} · ${escapeHTML(x.color)}</small></span></label>`).join(''):'<div class="empty">Add wardrobe pieces to start building.</div>';
+document.getElementById('outfitGrid').innerHTML=state.outfits.length?state.outfits.map(o=>`<div class="card"><h3>${escapeHTML(o.name)}</h3><div class="mini">${o.items.length} wardrobe pieces</div><div class="list" style="margin-top:10px">${o.items.map(id=>{const x=state.wardrobe.find(y=>y.id===id);return x?`<div class="item"><div class="itemicon">◈</div><div class="itembody"><b>${escapeHTML(x.name)}</b></div></div>`:''}).join('')}</div><button class="btn danger" style="margin-top:10px" onclick="removeOutfit('${o.id}')">Delete outfit</button></div>`).join(''):'<div class="empty">Your saved outfits will appear here.</div>';
 }
-
-async function signIn(){
- if(!db){message("authMessage","Supabase is not connected. Check the key and reload.");return;}
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- if(!email||!password){message("authMessage","Enter your email and password.");return;}
- message("authMessage","Signing in...",true);
- try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  currentUser=data.user;
-  await loadProfile();
-  message("authMessage","You are signed in and online.",true);
- }catch(error){
-  message("authMessage","Sign-in error: "+error.message);
- }
+function toggleOutfitItem(id,checked){checked?selectedOutfitItems.add(id):selectedOutfitItems.delete(id)}
+function addClothing(){
+const name=document.getElementById('clothName').value.trim(),category=document.getElementById('clothCategory').value,color=document.getElementById('clothColor').value.trim()||'Unspecified',style=document.getElementById('clothStyle').value,file=document.getElementById('clothPhoto').files[0];
+if(!name){toast('Give your clothing item a name.');return}
+const add=photo=>{state.wardrobe.unshift({id:crypto.randomUUID(),name,category,color,style,photo:photo||''});document.getElementById('clothName').value='';document.getElementById('clothColor').value='';document.getElementById('clothPhoto').value='';awardXP(8,'Added wardrobe item','style',1)};
+if(file){if(file.size>1200000){toast('Choose a photo under 1.2 MB.');return}const reader=new FileReader();reader.onload=()=>add(reader.result);reader.readAsDataURL(file)}else add('');
 }
-
-async function signOut(){
- if(!db)return;
- const {error}=await db.auth.signOut();
- if(error){message("authMessage",error.message);return;}
- currentUser=null;
- updateAccount();
- showPage("accountPage");
- message("authMessage","You have signed out.",true);
+function removeClothing(id){state.wardrobe=state.wardrobe.filter(x=>x.id!==id);state.outfits.forEach(o=>o.items=o.items.filter(x=>x!==id));selectedOutfitItems.delete(id);saveState();toast('Wardrobe item removed.')}
+function saveOutfit(){const name=document.getElementById('outfitName').value.trim()||'My outfit';if(!selectedOutfitItems.size){toast('Select at least one wardrobe item.');return}state.outfits.unshift({id:crypto.randomUUID(),name,items:[...selectedOutfitItems]});selectedOutfitItems.clear();document.getElementById('outfitName').value='';awardXP(12,'Created outfit','creativity',2)}
+function removeOutfit(id){state.outfits=state.outfits.filter(x=>x.id!==id);saveState();toast('Outfit removed.')}
+function renderQuests(){
+const done=state.quests.filter(q=>q.done).length,active=state.quests.length-done;document.getElementById('questSummary').innerHTML=[['TOTAL QUESTS',state.quests.length,'◇'],['ACTIVE',active,'◷'],['COMPLETED',done,'✓']].map(x=>`<div class="card statcard"><div class="stathead">${x[0]}</div><div class="statvalue">${x[1]}</div><div class="mini">${x[2]} YOUR PROGRESS</div></div>`).join('');
+document.getElementById('questList').innerHTML=state.quests.length?state.quests.map(q=>`<div class="item ${q.done?'questdone':''}"><div class="itemicon">${q.done?'✓':'◇'}</div><div class="itembody"><b>${escapeHTML(q.title)}</b><small>${escapeHTML(q.desc||'Personal mission')} · ${q.xp} XP</small></div>${q.done?'<span class="tag">DONE</span>':`<button class="btn good" onclick="completeQuest('${q.id}')">Complete</button>`}</div>`).join(''):'<div class="empty">No quests yet. Create a mission that matters to you.</div>';
 }
+function openQuestModal(){openModal('Create a quest',`<label>Quest title</label><input class="field" id="newQuestTitle" placeholder="Read for 15 minutes"><label>Description</label><input class="field" id="newQuestDesc" placeholder="A small step toward a goal"><label>XP reward</label><select class="field" id="newQuestXP"><option value="10">10 XP · Easy</option><option value="20" selected>20 XP · Standard</option><option value="30">30 XP · Big step</option></select><button class="btn primary" style="width:100%;margin-top:14px" onclick="createQuest()">Create mission</button>`)}
+function createQuest(){const title=document.getElementById('newQuestTitle').value.trim(),desc=document.getElementById('newQuestDesc').value.trim(),xp=Number(document.getElementById('newQuestXP').value);if(!title){toast('Enter a quest title.');return}state.quests.unshift({id:crypto.randomUUID(),title,desc,xp,done:false,date:new Date().toISOString()});closeModal();saveState();toast('Quest created.')}
+function completeQuest(id){const q=state.quests.find(x=>x.id===id);if(!q||q.done)return;q.done=true;awardXP(q.xp,'Completed quest: '+q.title,'discipline',2);if(currentUser)syncCloudProfile()}
+function renderStats(){const box=document.getElementById('characterStats');box.innerHTML=Object.entries(statInfo).map(([key,s])=>`<div class="card"><div class="stathead"><span>${s.icon} ${s.name.toUpperCase()}</span><span>${state.stats[key]}/100</span></div><div class="statvalue">${state.stats[key]}</div><div class="track"><div class="fill" style="width:${state.stats[key]}%"></div></div><div class="mini">${s.desc}</div></div>`).join('')}
+function renderProfile(){document.getElementById('displayName').value=state.profile.name;document.getElementById('playerBio').value=state.profile.bio;document.getElementById('joinedDate').textContent=new Date(state.profile.joined).toLocaleDateString();document.getElementById('profileSessions').textContent=state.sessions.length}
+function saveProfile(){state.profile.name=document.getElementById('displayName').value.trim()||'STRIDE PLAYER';state.profile.bio=document.getElementById('playerBio').value.trim();saveState();if(currentUser)syncCloudProfile();toast('Profile saved.')}
+function openModal(title,content){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBack').classList.add('show')}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds++;renderTimer()},1000)}
+function pauseTimer(){clearInterval(timerInterval);timerInterval=null}
+function resetTimer(){pauseTimer();timerSeconds=0;renderTimer()}
+function renderTimer(){document.getElementById('timerDisplay').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
+document.getElementById('timerStart').onclick=startTimer;document.getElementById('timerPause').onclick=pauseTimer;document.getElementById('timerReset').onclick=resetTimer;
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stride-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Backup exported.')}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const incoming=JSON.parse(r.result);if(!incoming||typeof incoming!=='object'||!incoming.profile||!incoming.stats)throw Error('Invalid backup');state=mergeDeep(structuredClone(DEFAULT),incoming);saveState();toast('Backup imported.')}catch(err){toast('That file is not a valid STRIDE backup.')}e.target.value=''};r.readAsText(f)}
+function resetStats(){if(!confirm('Reset XP, stats, quests, and session history? Your wardrobe and profile will stay.'))return;state.xp=0;state.stats={strength:0,endurance:0,agility:0,discipline:0,style:0,creativity:0};state.sessions=[];state.quests=[];state.activity=[];state.streak=0;state.completedDays=[];saveState();toast('Game progress reset.')}
+function clearAllData(){if(!confirm('Delete all STRIDE data stored on this device? This cannot be undone.'))return;localStorage.removeItem(STORE);state=structuredClone(DEFAULT);saveState();toast('Local data deleted.')}
 
-async function loadProfile(){
- if(!currentUser||!db)return;
- try{
-  const {data,error}=await db.from("profiles")
-   .select("id,username,display_name,xp,strength,endurance,agility,discipline,style,creativity")
-   .eq("id",currentUser.id).maybeSingle();
-  if(error)throw error;
-  if(data){
-   player={
-    username:data.username||data.display_name||"Player",
-    xp:Number(data.xp)||0,
-    strength:Number(data.strength)||0,
-    endurance:Number(data.endurance)||0,
-    agility:Number(data.agility)||0,
-    discipline:Number(data.discipline)||0,
-    style:Number(data.style)||0,
-    creativity:Number(data.creativity)||0
-   };
-  }else{
-   await saveProfile();
-  }
-  updateUI();
-  updateAccount();
-  showPage("homePage");
-  document.getElementById("cloudProfile").textContent="Your profile is connected to Supabase.";
- }catch(error){
-  console.error(error);
-  message("authMessage","Profile loading error: "+error.message);
- }
-}
-
-async function saveProfile(){
- if(!currentUser||!db)return;
- const row={
-  id:currentUser.id,
-  username:player.username,
-  display_name:player.username,
-  xp:player.xp,
-  strength:player.strength,
-  endurance:player.endurance,
-  agility:player.agility,
-  discipline:player.discipline,
-  style:player.style,
-  creativity:player.creativity
- };
- const {error}=await db.from("profiles").upsert(row,{onConflict:"id"});
- if(error)throw error;
- updateUI();
-}
-
-async function syncProfile(){
- try{
-  await saveProfile();
-  message("authMessage","Your profile has synced online.",true);
-  document.getElementById("cloudProfile").textContent="Last synced successfully.";
- }catch(error){
-  document.getElementById("cloudProfile").textContent="Sync error: "+error.message;
- }
-}
-
-function updateAccount(){
- const signed=!!currentUser;
- document.getElementById("accountInfo").textContent=signed?
-  "Signed in as "+currentUser.email:"You are currently signed out.";
- document.getElementById("profileEmail").textContent=currentUser?.email||"Not signed in";
-}
-
-function updateUI(){
- const level=Math.floor(player.xp/100)+1;
- document.getElementById("welcome").textContent="Welcome, "+player.username;
- document.getElementById("xp").textContent=player.xp+" XP";
- document.getElementById("level").textContent="Level "+level;
- document.getElementById("xpBar").style.width=(player.xp%100)+"%";
- document.getElementById("profileName").textContent=player.username;
- document.getElementById("profileLevel").textContent="Level "+level+" · "+player.xp+" XP";
- const names=["Strength","Endurance","Agility","Discipline","Style","Creativity"];
- document.getElementById("stats").innerHTML=names.map(name=>{
-  const key=name.toLowerCase(),value=player[key]||0;
-  return `<div class="stat"><div>${name}<div class="bar"><span style="width:${Math.min(value,100)}%"></span></div></div><b>${value}</b></div>`;
- }).join("");
-}
-
-async function completeQuest(){
- player.xp+=25;
- player.discipline=Math.min(100,player.discipline+1);
- updateUI();
- document.getElementById("questMessage").textContent="Quest complete! +25 XP";
- if(currentUser)await syncProfile();
-}
-
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(id==="socialPage")loadLeaderboard();
-}
-
-function saveLocal(key,value){
- const arr=JSON.parse(localStorage.getItem(key)||"[]");
- arr.unshift(value);
- localStorage.setItem(key,JSON.stringify(arr.slice(0,30)));
- return arr;
-}
-
-function renderLocal(key,id){
- const arr=JSON.parse(localStorage.getItem(key)||"[]");
- document.getElementById(id).innerHTML=arr.map(x=>
-  `<div class="message">${escapeHTML(x)}</div>`).join("");
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function saveOutfit(){
- const value=document.getElementById("outfit").value.trim();
- if(!value)return;
- saveLocal("stride9_outfits",value);
- document.getElementById("outfit").value="";
- renderLocal("stride9_outfits","outfitList");
-}
-
-function saveActivity(){
- const value=document.getElementById("activity").value.trim();
- if(!value)return;
- saveLocal("stride9_activities",value);
- document.getElementById("activity").value="";
- renderLocal("stride9_activities","activityList");
-}
-
-async function loadLeaderboard(){
- const box=document.getElementById("leaderboard");
- if(!db||!currentUser){box.textContent="Sign in to see the online leaderboard.";return;}
- box.textContent="Loading players...";
- try{
-  const {data,error}=await db.from("profiles")
-   .select("username,display_name,xp")
-   .order("xp",{ascending:false}).limit(20);
-  if(error)throw error;
-  if(!data?.length){box.textContent="No players yet. Be the first!";return;}
-  box.innerHTML=data.map((p,i)=>
-   `<div class="stat"><span>#${i+1} · ${escapeHTML(p.username||p.display_name||"Player")}</span><b>${Number(p.xp)||0} XP</b></div>`
-  ).join("");
- }catch(error){
-  box.textContent="Leaderboard error: "+error.message;
- }
-}
-
-renderLocal("stride9_outfits","outfitList");
-renderLocal("stride9_activities","activityList");
-updateUI();
-updateAccount();
-initialize();
+// SUPABASE SETUP: replace the placeholder below with your project's sb_publishable_ key.
+// Never place a Supabase secret/service-role key in browser code.
+const STRIDE_SUPABASE_URL='https://vpistdzsubaoxbffndlo.supabase.co';
+const STRIDE_SUPABASE_PUBLISHABLE_KEY='PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE';
+function setConnection(mode,message){const dot=document.getElementById('connectionDot'),sdot=document.getElementById('socialDot');dot.className='dot '+(mode==='online'?'online':mode==='bad'?'bad':'');sdot.className=dot.className;document.getElementById('connectionText').textContent=message;document.getElementById('socialStatus').textContent=message}
+function initSupabase(){if(!window.supabase||!STRIDE_SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')){setConnection('','KEY NEEDED · LOCAL MODE');return}try{supabaseClient=window.supabase.createClient(STRIDE_SUPABASE_URL,STRIDE_SUPABASE_PUBLISHABLE_KEY);supabaseClient.auth.getSession().then(({data,error})=>{if(error)throw error;currentUser=data.session?.user||null;updateAuthUI();setConnection('online','SUPABASE READY');if(currentUser){syncCloudProfile();loadFriendRequests();loadLeaderboard()}}).catch(e=>{setConnection('bad','CONNECTION ERROR');console.error(e)});supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI();if(currentUser){syncCloudProfile();loadFriendRequests();loadLeaderboard()}else{document.getElementById('leaderboard').innerHTML='<div class="empty">Sign in and add friends to see the leaderboard.</div>'}})}catch(e){setConnection('bad','SUPABASE ERROR');console.error(e)}}
+function updateAuthUI(){document.getElementById('authPanel').classList.toggle('hide',!!currentUser);document.getElementById('signedPanel').classList.toggle('hide',!currentUser);document.getElementById('signedEmail').textContent=currentUser?`Signed in as ${currentUser.email}`:'';if(currentUser)setConnection('online','ONLINE · '+currentUser.email)}
+async function signUp(){if(!supabaseClient){toast('Add your Supabase publishable key first.');return}const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,username=document.getElementById('authUsername').value.trim().toLowerCase();if(!email||password.length<6||! /^[a-z0-9_]{3,20}$/.test(username)){toast('Enter an email, password (6+ chars), and username (3–20 letters/numbers/underscores).');return}const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username,display_name:state.profile.name}}});if(error){toast(error.message);return}if(data.session){currentUser=data.user;await syncCloudProfile();updateAuthUI();toast('Account created.')}else toast('Check your email to confirm your account, then sign in.')}
+async function signIn(){if(!supabaseClient){toast('Add your Supabase publishable key first.');return}const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){toast(error.message);return}currentUser=data.user;updateAuthUI();await syncCloudProfile();toast('Signed in successfully.')}
+async function signOut(){if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error){toast(error.message);return}currentUser=null;updateAuthUI();toast('Signed out.')}
+async function syncCloudProfile(){if(!supabaseClient||!currentUser)return;const username=(currentUser.user_metadata?.username||state.profile.name||'stride_player').toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,20);const row={username,display_name:state.profile.name||'STRIDE PLAYER',xp:state.xp,strength:state.stats.strength,endurance:state.stats.endurance,agility:state.stats.agility,discipline:state.stats.discipline,style:state.stats.style,creativity:state.stats.creativity};const {error}=await supabaseClient.from('profiles').update(row).eq('id',currentUser.id);if(error){console.warn('Profile sync:',error.message);document.getElementById('socialStatus').textContent='SIGNED IN · PROFILE SYNC ISSUE: '+error.message}else setConnection('online','ONLINE · PROFILE SYNCED')}
+async function sendFriendRequest(){if(!supabaseClient||!currentUser){toast('Sign in first.');return}const username=document.getElementById('friendUsername').value.trim().toLowerCase();if(!username){toast('Enter a username.');return}const {data:person,error:findError}=await supabaseClient.from('profiles').select('id,username,display_name').eq('username',username).maybeSingle();if(findError){toast(findError.message);return}if(!person){toast('No player found with that username.');return}if(person.id===currentUser.id){toast("You can't add yourself.");return}const {error}=await supabaseClient.from('friend_requests').insert({sender_id:currentUser.id,receiver_id:person.id,status:'pending'});if(error){toast(error.message);return}document.getElementById('friendStatus').textContent='Friend request sent.';toast('Friend request sent.')}
+async function loadFriendRequests(){if(!supabaseClient||!currentUser)return;const box=document.getElementById('friendRequests');const {data,error}=await supabaseClient.from('friend_requests').select('id,sender_id,receiver_id,status,created_at').eq('receiver_id',currentUser.id).eq('status','pending');if(error){box.innerHTML=`<div class="empty">${escapeHTML(error.message)}</div>`;return}if(!data?.length){box.innerHTML='<div class="empty">No pending friend requests.</div>';return}const ids=data.map(x=>x.sender_id);const {data:people}=await supabaseClient.from('profiles').select('id,username,display_name').in('id',ids);box.innerHTML=data.map(r=>{const p=people?.find(x=>x.id===r.sender_id);return `<div class="item"><div class="itemicon">◎</div><div class="itembody"><b>${escapeHTML(p?.display_name||p?.username||'STRIDE player')}</b><small>@${escapeHTML(p?.username||'player')}</small></div><button class="btn good" onclick="acceptRequest('${r.id}')">Accept</button></div>`}).join('')}
+async function acceptRequest(id){const {error}=await supabaseClient.from('friend_requests').update({status:'accepted'}).eq('id',id).eq('receiver_id',currentUser.id);if(error){toast(error.message);return}toast('Friend added.');loadFriendRequests();loadLeaderboard()}
+async function loadLeaderboard(){const box=document.getElementById('leaderboard');if(!supabaseClient||!currentUser){box.innerHTML='<div class="empty">Sign in to load your friends leaderboard.</div>';return}const {data:sent,error:e1}=await supabaseClient.from('friend_requests').select('receiver_id').eq('sender_id',currentUser.id).eq('status','accepted');const {data:received,error:e2}=await supabaseClient.from('friend_requests').select('sender_id').eq('receiver_id',currentUser.id).eq('status','accepted');if(e1||e2){box.innerHTML=`<div class="empty">${escapeHTML((e1||e2).message)}</div>`;return}const ids=[currentUser.id,...(sent||[]).map(x=>x.receiver_id),...(received||[]).map(x=>x.sender_id)];const {data,error}=await supabaseClient.from('profiles').select('id,username,display_name,xp').in('id',ids).order('xp',{ascending:false});if(error){box.innerHTML=`<div class="empty">${escapeHTML(error.message)}</div>`;return}box.innerHTML=(data||[]).map((p,i)=>`<div class="item"><div class="rank">#${i+1}</div><div class="itemicon">${i===0?'🏆':'◎'}</div><div class="itembody"><b>${escapeHTML(p.display_name||p.username||'Player')} ${p.id===currentUser.id?'(You)':''}</b><small>@${escapeHTML(p.username||'player')} · Level ${xpLevel(Number(p.xp)||0)}</small></div><span class="tag">${Number(p.xp)||0} XP</span></div>`).join('')||'<div class="empty">No leaderboard players yet.</div>'}
+function refreshSocial(){if(currentUser){loadFriendRequests();loadLeaderboard()}}
+renderAll();
+initSupabase();
 </script>
 </body>
 </html>
