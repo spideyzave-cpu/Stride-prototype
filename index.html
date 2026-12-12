@@ -868,5 +868,290 @@ sb.auth.onAuthStateChange((event,session)=>{
 })();
 </script>
 
+<!-- STRIDE 8.4 - SOCIAL WORLD -->
+<style>
+#stride84Button {
+  position:fixed;right:16px;bottom:20px;z-index:9998;
+  background:#8b5cf6;color:white;border:0;border-radius:14px;
+  padding:15px 20px;font-weight:800;font-size:15px;
+  box-shadow:0 5px 25px #8b5cf655;
+}
+#stride84Panel {
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#090911;color:white;overflow:auto;
+  padding:24px;font-family:Arial,sans-serif;
+}
+#stride84Panel input {
+  display:block;width:100%;box-sizing:border-box;
+  margin:9px 0;padding:13px;border-radius:10px;
+  border:1px solid #444;background:#171725;color:white;
+}
+#stride84Panel button {
+  padding:11px 15px;margin:5px;border:0;border-radius:9px;
+  background:#8b5cf6;color:white;font-weight:bold;
+}
+#stride84Panel .s84card {
+  background:#171725;border:1px solid #343449;
+  border-radius:13px;padding:15px;margin:12px 0;
+}
+#stride84Panel .s84muted {color:#aaa;font-size:13px}
+</style>
+
+<button id="stride84Button">🌐 Social World</button>
+
+<div id="stride84Panel">
+  <button id="s84Close">← Back to STRIDE</button>
+  <h1>🌐 SOCIAL WORLD</h1>
+  <p class="s84muted">STRIDE 8.4 · Connect. Compete. Progress.</p>
+
+  <div class="s84card" id="s84Account">
+    <h2>👤 Your Account</h2>
+    <input id="s84Email" type="email" placeholder="Email address">
+    <input id="s84Password" type="password" placeholder="Password">
+    <input id="s84Username" placeholder="Choose a username">
+    <button id="s84Signup">Create Account</button>
+    <button id="s84Login">Log In</button>
+    <button id="s84Logout" style="display:none">Log Out</button>
+    <p id="s84Status" class="s84muted">Checking connection...</p>
+  </div>
+
+  <div id="s84Social" style="display:none">
+    <div class="s84card">
+      <h2>🤝 Find Friends</h2>
+      <input id="s84Search" placeholder="Enter exact username">
+      <button id="s84Find">Search</button>
+      <div id="s84SearchResults"></div>
+    </div>
+
+    <div class="s84card">
+      <h2>📨 Friend Requests</h2>
+      <div id="s84Requests">Loading...</div>
+    </div>
+
+    <div class="s84card">
+      <h2>🏆 Friends Leaderboard</h2>
+      <div id="s84Leaderboard">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const client = window.strideSupabase;
+
+  const panel = $("stride84Panel");
+  $("stride84Button").onclick = () => {
+    panel.style.display = "block";
+    refresh();
+  };
+  $("s84Close").onclick = () => panel.style.display = "none";
+
+  function status(message){
+    $("s84Status").textContent = message;
+  }
+
+  function escapeText(value){
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  async function refresh(){
+    if(!client){
+      status("Online connection not found. Check your Supabase setup.");
+      return;
+    }
+
+    const {data:{session}} = await client.auth.getSession();
+
+    if(!session){
+      $("s84Social").style.display = "none";
+      $("s84Logout").style.display = "none";
+      status("Create an account or log in to enter Social World.");
+      return;
+    }
+
+    $("s84Social").style.display = "block";
+    $("s84Logout").style.display = "inline-block";
+    status("Logged in as " + session.user.email);
+
+    await loadRequests(session.user.id);
+    await loadLeaderboard(session.user.id);
+  }
+
+  $("s84Signup").onclick = async () => {
+    if(!client) return status("Supabase connection missing.");
+
+    const email = $("s84Email").value.trim();
+    const password = $("s84Password").value;
+    const username = $("s84Username").value.trim().toLowerCase();
+
+    if(!email || !password || !username)
+      return status("Enter your email, password and username.");
+
+    if(!/^[a-z0-9_]{3,20}$/.test(username))
+      return status("Username must be 3–20 letters, numbers or underscores.");
+
+    const {data,error} = await client.auth.signUp({
+      email,password,
+      options:{data:{username}}
+    });
+
+    if(error) return status(error.message);
+
+    if(data.session){
+      await client.from("profiles")
+        .update({username})
+        .eq("id",data.user.id);
+      status("Account created! Welcome to STRIDE.");
+    } else {
+      status("Check your email to confirm your account, then log in.");
+    }
+    await refresh();
+  };
+
+  $("s84Login").onclick = async () => {
+    if(!client) return status("Supabase connection missing.");
+
+    const {error} = await client.auth.signInWithPassword({
+      email:$("s84Email").value.trim(),
+      password:$("s84Password").value
+    });
+
+    if(error) return status(error.message);
+    status("Welcome back!");
+    await refresh();
+  };
+
+  $("s84Logout").onclick = async () => {
+    await client.auth.signOut();
+    status("You are logged out.");
+    await refresh();
+  };
+
+  $("s84Find").onclick = async () => {
+    const name = $("s84Search").value.trim().toLowerCase();
+    if(!name) return;
+
+    const {data:{user}} = await client.auth.getUser();
+    const {data,error} = await client.from("profiles")
+      .select("id,username,display_name")
+      .eq("username",name)
+      .neq("id",user.id)
+      .limit(1);
+
+    if(error) return $("s84SearchResults").textContent = error.message;
+
+    if(!data.length){
+      $("s84SearchResults").textContent = "No matching username found.";
+      return;
+    }
+
+    const friend = data[0];
+    $("s84SearchResults").innerHTML =
+      '<p>' + escapeText(friend.display_name || friend.username) +
+      ' (@' + escapeText(friend.username) + ')</p>' +
+      '<button id="s84SendRequest">Send Friend Request</button>';
+
+    $("s84SendRequest").onclick = async () => {
+      const {error} = await client.from("friend_requests").insert({
+        sender_id:user.id,
+        receiver_id:friend.id,
+        status:"pending"
+      });
+      status(error ? error.message : "Friend request sent!");
+    };
+  };
+
+  async function loadRequests(userId){
+    const {data,error} = await client.from("friend_requests")
+      .select("*")
+      .or("sender_id.eq." + userId + ",receiver_id.eq." + userId);
+
+    if(error){
+      $("s84Requests").textContent = error.message;
+      return;
+    }
+
+    const incoming = data.filter(r =>
+      r.receiver_id === userId && r.status === "pending"
+    );
+
+    const outgoing = data.filter(r =>
+      r.sender_id === userId && r.status === "pending"
+    );
+
+    $("s84Requests").innerHTML =
+      incoming.map(r =>
+        '<div>Incoming request ' +
+        '<button data-accept="' + escapeText(r.id) + '">Accept</button>' +
+        '</div>'
+      ).join("") +
+      outgoing.map(() => "<p>Request sent — waiting for a reply.</p>").join("") +
+      (incoming.length + outgoing.length === 0
+        ? "<p>No friend requests yet.</p>" : "");
+
+    $("s84Requests").querySelectorAll("[data-accept]").forEach(button => {
+      button.onclick = async () => {
+        const {error} = await client.from("friend_requests")
+          .update({status:"accepted"})
+          .eq("id",button.dataset.accept)
+          .eq("receiver_id",userId);
+
+        status(error ? error.message : "Friend request accepted!");
+        await refresh();
+      };
+    });
+  }
+
+  async function loadLeaderboard(userId){
+    const {data:requests,error} = await client.from("friend_requests")
+      .select("sender_id,receiver_id")
+      .eq("status","accepted")
+      .or("sender_id.eq." + userId + ",receiver_id.eq." + userId);
+
+    if(error){
+      $("s84Leaderboard").textContent = error.message;
+      return;
+    }
+
+    const ids = [userId];
+    requests.forEach(r => {
+      ids.push(r.sender_id === userId ? r.receiver_id : r.sender_id);
+    });
+
+    const {data:profiles,error:profileError} = await client
+      .from("profiles")
+      .select("id,username,display_name,xp")
+      .in("id",[...new Set(ids)]);
+
+    if(profileError){
+      $("s84Leaderboard").textContent = profileError.message;
+      return;
+    }
+
+    profiles.sort((a,b) => (b.xp || 0) - (a.xp || 0));
+
+    $("s84Leaderboard").innerHTML = profiles.map((p,i) =>
+      '<div class="s84card">' +
+      '<b>#' + (i+1) + ' ' +
+      escapeText(p.display_name || p.username || "Player") +
+      '</b><p>' + Number(p.xp || 0) + ' XP</p></div>'
+    ).join("");
+  }
+
+  if(client){
+    client.auth.onAuthStateChange(() => {
+      setTimeout(refresh,0);
+    });
+  }
+
+  refresh();
+})();
+</script>
+<!-- END STRIDE 8.4 -->
+
 </body>
 </html>
