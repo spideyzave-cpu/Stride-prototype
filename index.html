@@ -794,5 +794,19 @@ window.strideSupabase = window.supabase.createClient(
 console.log("STRIDE SUPABASE CONNECTED");
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const STRIDE_SUPABASE_URL = "https://vpistdzsubaoxbffndlo.supabase.co";
+
+const STRIDE_SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+window.strideSupabase = window.supabase.createClient(
+  STRIDE_SUPABASE_URL,
+  STRIDE_SUPABASE_KEY
+);
+
+console.log("STRIDE SUPABASE CONNECTED");
+</script>
+
 </body>
 </html>
