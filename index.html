@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090911">
-<title>STRIDE 8.3 — Character System</title>
+<title>STRIDE 8.4 — Social World</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--bg:#090911;--panel:#151522;--panel2:#1d1b2d;--text:#f5f4ff;--muted:#9998ad;--purple:#a17bff;--teal:#5ce3cf;--line:rgba(255,255,255,.09)}
+:root{--bg:#090911;--panel:#151522;--text:#f5f4ff;--muted:#9998ad;--purple:#a17bff;--teal:#5ce3cf;--line:rgba(255,255,255,.09)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.app{max-width:1250px;margin:auto;padding:0 22px 105px}
+.app{max-width:1250px;margin:auto;padding:0 22px 110px}
 header{height:75px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
 .brand{font:700 25px 'Space Grotesk';letter-spacing:4px}.brand span{color:var(--purple)}
 .avatar{background:linear-gradient(135deg,#a17bff,#53c9c5);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:bold}
@@ -64,14 +64,18 @@ textarea.field{min-height:90px}
 .photo-preview{max-width:100%;max-height:250px;border-radius:12px;display:block;margin:12px 0}
 .empty{text-align:center;padding:25px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
 .timer{font:700 58px 'Space Grotesk';text-align:center;margin:20px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(10,10,18,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
-.nav-btn{border:0;background:transparent;color:#9996aa;padding:7px 12px;min-width:54px;border-radius:10px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(10,10,18,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line);overflow-x:auto}
+.nav-btn{border:0;background:transparent;color:#9996aa;padding:7px 12px;min-width:54px;border-radius:10px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
 .nav-btn b{font-size:19px;font-weight:400}.nav-btn.active{background:#29233d;color:white}.nav-btn.active b{color:var(--purple)}
 .hidden{display:none!important}
 .rank{font:700 22px 'Space Grotesk';color:var(--purple);width:30px}
 .leader-row{display:flex;align-items:center;gap:12px;padding:13px 5px;border-bottom:1px solid var(--line)}
 .leader-row:last-child{border:0}
-@media(max-width:760px){.app{padding:0 14px 100px}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:27px}.nav-btn{padding:7px 8px;min-width:48px}}
+.social-card{background:#151522;border:1px solid var(--line);border-radius:17px;padding:19px;margin:14px 0}
+.social-card input{width:100%;background:#0e0e18;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;margin:7px 0 13px}
+.social-message{font-size:13px;color:var(--teal);min-height:20px;overflow-wrap:anywhere}
+.social-player{padding:13px 4px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:760px){.app{padding:0 14px 105px}.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:27px}.nav-btn{padding:7px 8px;min-width:47px}}
 @media(max-width:390px){.nav-btn{font-size:9px;padding:6px}.nav-btn b{font-size:17px}}
 </style>
 </head>
@@ -85,9 +89,9 @@ textarea.field{min-height:90px}
 <main>
 <section class="page active" id="home">
  <div class="hero">
-  <div class="eyebrow">STRIDE 8.3 · CHARACTER SYSTEM</div>
+  <div class="eyebrow">STRIDE 8.4 · SOCIAL WORLD</div>
   <h1>LEVEL UP<br><span>YOUR LIFE.</span></h1>
-  <p>Build your character. Improve your stats. Complete quests. Discover what you can achieve.</p>
+  <p>Build your character. Improve your stats. Complete quests. Connect with friends.</p>
   <button class="primary" onclick="showPage('character')">View my character ↗</button>
  </div>
  <div class="section-head"><div><h2>Your progression</h2><p class="muted">Every activity moves you forward.</p></div><span class="pill" id="homeRank">ROOKIE</span></div>
@@ -98,8 +102,7 @@ textarea.field{min-height:90px}
   <div class="stat"><small>QUESTS</small><strong id="homeQuests">0</strong><em>Challenges completed</em></div>
  </div>
  <div class="panel" style="margin-top:15px">
-  <div class="eyebrow">NEXT LEVEL</div>
-  <h3 id="homeXPText">0 / 100 XP</h3>
+  <div class="eyebrow">NEXT LEVEL</div><h3 id="homeXPText">0 / 100 XP</h3>
   <div class="bar"><span id="homeXPBar" style="width:0%"></span></div>
   <p class="muted">Earn XP by completing activities and challenges.</p>
  </div>
@@ -109,8 +112,9 @@ textarea.field{min-height:90px}
   <button class="feature" onclick="showPage('leaderboard')"><div class="symbol">♛</div><h3>LEADERBOARD</h3><p>Compare progression rankings.</p></button>
   <button class="feature" onclick="showPage('ai')"><div class="symbol">✧</div><h3>STRIDE AI</h3><p>Your built-in guide.</p></button>
   <button class="feature" onclick="showPage('style')"><div class="symbol">◈</div><h3>STYLE STUDIO</h3><p>Wardrobe and outfits.</p></button>
-  <button class="feature" onclick="showPage('workouts')"><div class="symbol">ϟ</div><h3>TRAINING</h3><p>Guided workouts and timer.</p></button>
+  <button class="feature" onclick="showPage('workouts')"><div class="symbol">ϟ</div><h3>TRAINING</h3><p>Guided activities and timer.</p></button>
   <button class="feature" onclick="showPage('quests')"><div class="symbol">◇</div><h3>QUESTS</h3><p>Complete challenges for XP.</p></button>
+  <button class="feature" onclick="showPage('socialPage')"><div class="symbol">◎</div><h3>SOCIAL WORLD</h3><p>Accounts, friends and rankings.</p></button>
  </div>
 </section>
 
@@ -128,37 +132,24 @@ textarea.field{min-height:90px}
  </div>
  <div class="section-head"><h2>Character stats</h2><span class="pill">MAX 100</span></div>
  <div class="stats-grid" id="statList"></div>
- <div class="panel" style="margin-top:15px">
-  <h3>How stats improve</h3>
-  <p class="muted">Complete activities in STRIDE to earn stat points. Points are awarded for app activities, not appearance or body measurements.</p>
- </div>
- <div class="section-head"><h2>Recent activity</h2></div>
- <div id="activityList"></div>
+ <div class="panel" style="margin-top:15px"><h3>How stats improve</h3><p class="muted">Complete activities in STRIDE to earn stat points. Points are awarded for app activities, not appearance or body measurements.</p></div>
+ <div class="section-head"><h2>Recent activity</h2></div><div id="activityList"></div>
 </section>
 
 <section class="page" id="leaderboard">
- <h1 class="page-title">LEADERBOARD</h1>
- <p class="page-intro">See how character progression is ranked.</p>
+ <h1 class="page-title">LEADERBOARD</h1><p class="page-intro">See how character progression is ranked.</p>
  <div class="panel">
-  <div class="eyebrow">GLOBAL RANKINGS · DEMO</div>
-  <h2>Top players</h2>
-  <p class="muted">Example players are shown until STRIDE has a real online account and leaderboard service.</p>
+  <div class="eyebrow">GLOBAL RANKINGS · DEMO</div><h2>Top players</h2>
+  <p class="muted">These example players are only demonstrations. Use Social World for your real friends leaderboard.</p>
   <div id="leaderList"></div>
  </div>
- <div class="panel">
-  <h3>Your ranking</h3>
-  <div class="row" style="justify-content:space-between"><strong id="myLeaderName">You</strong><strong id="myLeaderXP">0 XP</strong></div>
-  <p class="muted">Your personal score is calculated from your saved STRIDE progress.</p>
- </div>
- <div class="panel">
-  <h3>Leaderboard categories</h3>
-  <div class="row">
-   <button class="secondary" onclick="leaderMode='xp';renderLeaderboard()">Total XP</button>
-   <button class="secondary" onclick="leaderMode='strength';renderLeaderboard()">Strength</button>
-   <button class="secondary" onclick="leaderMode='endurance';renderLeaderboard()">Endurance</button>
-   <button class="secondary" onclick="leaderMode='style';renderLeaderboard()">Style</button>
-  </div>
- </div>
+ <div class="panel"><h3>Your ranking</h3><div class="row" style="justify-content:space-between"><strong id="myLeaderName">You</strong><strong id="myLeaderXP">0 XP</strong></div><p class="muted">Your personal score is calculated from your saved STRIDE progress.</p></div>
+ <div class="panel"><h3>Leaderboard categories</h3><div class="row">
+  <button class="secondary" onclick="leaderMode='xp';renderLeaderboard()">Total XP</button>
+  <button class="secondary" onclick="leaderMode='strength';renderLeaderboard()">Strength</button>
+  <button class="secondary" onclick="leaderMode='endurance';renderLeaderboard()">Endurance</button>
+  <button class="secondary" onclick="leaderMode='style';renderLeaderboard()">Style</button>
+ </div></div>
 </section>
 
 <section class="page" id="ai">
@@ -174,8 +165,7 @@ textarea.field{min-height:90px}
 <section class="page" id="style">
  <h1 class="page-title">STYLE STUDIO</h1><p class="page-intro">Build your wardrobe and develop your personal style.</p>
  <div class="panel">
-  <h3>Add wardrobe item</h3>
-  <label>Item name</label><input class="field" id="clothesName" placeholder="Black hoodie">
+  <h3>Add wardrobe item</h3><label>Item name</label><input class="field" id="clothesName" placeholder="Black hoodie">
   <label>Category</label><select class="field" id="clothesCategory"><option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option></select>
   <label>Color</label><input class="field" id="clothesColor" placeholder="Black">
   <button class="primary" onclick="addClothes()">Add item · +5 Style</button>
@@ -186,15 +176,12 @@ textarea.field{min-height:90px}
   <input class="field" type="file" id="scanFile" accept="image/*" onchange="previewScan(event)">
   <img id="scanPreview" class="photo-preview hidden" alt="Outfit preview">
   <input class="field" id="scanDescription" placeholder="Describe your outfit">
-  <button class="primary" onclick="saveScan()">Save outfit entry · +5 Style</button>
-  <div id="scanList"></div>
+  <button class="primary" onclick="saveScan()">Save outfit entry · +5 Style</button><div id="scanList"></div>
  </div>
  <div class="panel">
-  <h3>Outfit builder</h3>
-  <label>Outfit name</label><input class="field" id="outfitName" placeholder="Everyday look">
+  <h3>Outfit builder</h3><label>Outfit name</label><input class="field" id="outfitName" placeholder="Everyday look">
   <label>Choose wardrobe items</label><select class="field" id="outfitItems" multiple size="4"></select>
-  <button class="primary" onclick="saveOutfit()">Save outfit · +10 Style</button>
-  <div id="outfitList"></div>
+  <button class="primary" onclick="saveOutfit()">Save outfit · +10 Style</button><div id="outfitList"></div>
  </div>
 </section>
 
@@ -202,11 +189,9 @@ textarea.field{min-height:90px}
  <h1 class="page-title">TRAINING ZONE</h1><p class="page-intro">Explore activities and build your movement skills at your own pace.</p>
  <div class="section-head"><h2>Guided workouts</h2></div><div id="guidedList"></div>
  <div class="panel">
-  <h3>Create your own session</h3>
-  <input class="field" id="customName" placeholder="Session name">
+  <h3>Create your own session</h3><input class="field" id="customName" placeholder="Session name">
   <select class="field" id="customType"><option>Strength</option><option>Cardio</option><option>Mobility</option><option>Walking</option><option>Dance</option><option>Sports</option></select>
-  <button class="primary" onclick="addCustom()">Add session</button>
-  <div id="customList"></div>
+  <button class="primary" onclick="addCustom()">Add session</button><div id="customList"></div>
  </div>
  <div class="panel">
   <div class="eyebrow">SESSION TIMER</div><div class="timer" id="timer">00:00</div>
@@ -217,33 +202,59 @@ textarea.field{min-height:90px}
 
 <section class="page" id="quests">
  <h1 class="page-title">QUEST BOARD</h1><p class="page-intro">Complete challenges to earn XP and develop your character.</p>
- <div class="panel"><h3>Quest progression</h3><div class="bar"><span id="questBar" style="width:0%"></span></div><p class="muted" id="questProgress">0 completed</p></div>
- <div id="questList"></div>
+ <div class="panel"><h3>Quest progression</h3><div class="bar"><span id="questBar" style="width:0%"></span></div><p class="muted" id="questProgress">0 completed</p></div><div id="questList"></div>
 </section>
 
 <section class="page" id="journal">
  <h1 class="page-title">PRIVATE JOURNAL</h1><p class="page-intro">Save reflections and celebrate personal milestones.</p>
- <div class="panel">
-  <textarea class="field" id="journalText" placeholder="What did you learn or accomplish today?"></textarea>
-  <button class="primary" onclick="saveJournal()">Save reflection · +5 Discipline</button>
- </div>
- <div id="journalList"></div>
- <p class="muted">Entries are stored in this browser, not uploaded to a cloud account.</p>
+ <div class="panel"><textarea class="field" id="journalText" placeholder="What did you learn or accomplish today?"></textarea><button class="primary" onclick="saveJournal()">Save reflection · +5 Discipline</button></div>
+ <div id="journalList"></div><p class="muted">Entries are stored in this browser, not uploaded to a cloud account.</p>
 </section>
 
 <section class="page" id="profile">
  <h1 class="page-title">PROFILE & SETTINGS</h1><p class="page-intro">Personalize your STRIDE experience.</p>
- <div class="panel">
-  <label>Display name</label><input class="field" id="profileName" placeholder="Your player name">
-  <label>Favorite activity</label><input class="field" id="profileActivity" placeholder="Walking, basketball, dance...">
-  <button class="primary" onclick="saveProfile()">Save profile</button>
- </div>
- <div class="panel">
-  <h3>Data management</h3>
-  <button class="secondary" onclick="exportData()">Export backup</button>
+ <div class="panel"><label>Display name</label><input class="field" id="profileName" placeholder="Your player name"><label>Favorite activity</label><input class="field" id="profileActivity" placeholder="Walking, basketball, dance..."><button class="primary" onclick="saveProfile()">Save profile</button></div>
+ <div class="panel"><h3>Data management</h3><button class="secondary" onclick="exportData()">Export backup</button>
   <label class="secondary" style="padding:12px;border-radius:10px;display:inline-block">Import backup<input type="file" hidden accept="application/json" onchange="importData(event)"></label>
-  <p class="muted">Keep a backup before clearing browser data.</p>
-  <button class="quiet" onclick="resetData()">Reset app data</button>
+  <p class="muted">Keep a backup before clearing browser data.</p><button class="quiet" onclick="resetData()">Reset app data</button>
+ </div>
+</section>
+
+<section class="page" id="socialPage">
+ <h1 class="page-title">SOCIAL WORLD</h1>
+ <p class="page-intro">Connect with friends and follow your STRIDE journey together.</p>
+ <div class="social-card" id="accountCard">
+  <div class="eyebrow">PLAYER ACCOUNT</div><h2 id="accountHeading">Join STRIDE</h2>
+  <div id="accountForms">
+   <label>Username</label><input id="socialUsername" placeholder="Choose a username" maxlength="20" autocomplete="username">
+   <label>Email</label><input id="socialEmail" type="email" placeholder="Your email address" autocomplete="email">
+   <label>Password</label><input id="socialPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+   <button class="primary" onclick="strideSignUp()">Create account</button>
+   <button class="secondary" onclick="strideSignIn()">Sign in</button>
+  </div>
+  <div id="accountStatus" class="social-message"></div>
+  <button class="quiet hidden" id="signOutButton" onclick="strideSignOut()">Sign out</button>
+ </div>
+ <div id="socialTools" class="hidden">
+  <div class="social-card">
+   <div class="eyebrow">YOUR ONLINE PROFILE</div><h2 id="onlineName">PLAYER</h2>
+   <p class="muted" id="onlineStats">Your progress will sync here.</p>
+   <label>Change username</label><input id="changeUsername" maxlength="20" placeholder="Your username">
+   <button class="primary" onclick="strideSaveUsername()">Save username</button><div id="profileStatus" class="social-message"></div>
+  </div>
+  <div class="social-card">
+   <div class="eyebrow">FIND YOUR PEOPLE</div><h2>Find friends</h2>
+   <p class="muted">Search for a player's exact username.</p>
+   <input id="friendSearch" placeholder="Enter username"><button class="primary" onclick="strideFindFriend()">Search</button>
+   <div id="friendSearchResults"></div><div id="friendStatus" class="social-message"></div>
+  </div>
+  <div class="social-card"><div class="eyebrow">CONNECTIONS</div><h2>Friend requests</h2><div id="friendRequests"><p class="muted">Loading requests...</p></div></div>
+  <div class="social-card">
+   <div class="eyebrow">YOUR CIRCLE</div><h2>Friends leaderboard</h2>
+   <p class="muted">Rankings include your account and accepted friends.</p>
+   <button class="secondary" onclick="strideRenderLeaderboard()">Refresh leaderboard</button>
+   <div id="friendsLeaderboard"></div>
+  </div>
  </div>
 </section>
 </main>
@@ -256,18 +267,19 @@ textarea.field{min-height:90px}
  <button class="nav-btn" data-page="style" onclick="showPage('style')"><b>✦</b>Style</button>
  <button class="nav-btn" data-page="workouts" onclick="showPage('workouts')"><b>ϟ</b>Train</button>
  <button class="nav-btn" data-page="quests" onclick="showPage('quests')"><b>◇</b>Quests</button>
- <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><b>◎</b>Profile</button>
+ <button class="nav-btn" data-page="socialPage" onclick="showPage('socialPage')"><b>◎</b>Social</button>
+ <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><b>⚙</b>Profile</button>
 </nav>
 
 <script>
-const KEY='stride83';
+const KEY='stride84';
 const initial={
  xp:0,workouts:0,completed:[],clothes:[],outfits:[],scans:[],
  journal:[],custom:[],activity:[],aiUsed:false,
  stats:{strength:0,endurance:0,agility:0,discipline:0,style:0,creativity:0},
  profile:{name:'',activity:''}
 };
-let data={...initial};
+let data=JSON.parse(JSON.stringify(initial));
 let leaderMode='xp',timerSeconds=0,timerInterval=null,scanImage='';
 const statInfo=[
  {id:'strength',name:'STRENGTH',icon:'ϟ',desc:'Strength activity sessions',color:'#a17bff'},
@@ -283,12 +295,12 @@ function load(){
   let raw=localStorage.getItem(KEY);
   if(raw)data={...initial,...JSON.parse(raw)};
   else{
-   for(let k of ['stride82','stride81','stride80','stride71','stride70','stride69','stride68']){
+   for(let k of ['stride83','stride82','stride81','stride80','stride71','stride70','stride69','stride68']){
     let old=localStorage.getItem(k);
     if(old){try{data={...initial,...JSON.parse(old)};break}catch(e){}}
    }
   }
- }catch(e){data={...initial}}
+ }catch(e){data=JSON.parse(JSON.stringify(initial))}
  data.stats={...initial.stats,...(data.stats||{})};
  data.profile={...initial.profile,...(data.profile||{})};
  for(let k of ['completed','clothes','outfits','scans','journal','custom','activity'])data[k]=data[k]||[];
@@ -307,11 +319,11 @@ function addXP(n){data.xp+=n;save()}
 function improve(stat,n,reason){
  data.stats[stat]=Math.min(100,(data.stats[stat]||0)+n);
  data.activity.unshift({reason,stat,n,date:new Date().toLocaleDateString()});
- data.activity=data.activity.slice(0,15);
- save();
+ data.activity=data.activity.slice(0,15);save();
 }
 function reward(stat,xp,points,reason){
  addXP(xp);improve(stat,points,reason);renderAll();
+ if(window.strideSyncProfile)window.strideSyncProfile().catch(e=>console.warn('STRIDE sync:',e.message));
 }
 function renderStats(){
  let current=data.xp%100;
@@ -348,11 +360,10 @@ const demoPlayers=[
  {name:'EchoMotion',xp:5200,strength:68,endurance:81,style:80}
 ];
 function renderLeaderboard(){
- let key=leaderMode;
- let players=demoPlayers.map(x=>({...x}));
+ let key=leaderMode,players=demoPlayers.map(x=>({...x}));
  players.push({name:data.profile.name||'YOU',xp:data.xp,strength:data.stats.strength,endurance:data.stats.endurance,style:data.stats.style,you:true});
- let sorted=players.sort((a,b)=>(b[key]||0)-(a[key]||0));
- document.getElementById('leaderList').innerHTML=sorted.map((p,i)=>`<div class="leader-row"><div class="rank">${String(i+1).padStart(2,'0')}</div><div style="flex:1"><strong>${esc(p.name)} ${p.you?'(YOU)':''}</strong><div class="muted">${p.you?'Your character':'Demo player'}</div></div><strong style="color:#b69aff">${p[key]||0}${key==='xp'?' XP':' pts'}</strong></div>`).join('');
+ players.sort((a,b)=>(b[key]||0)-(a[key]||0));
+ document.getElementById('leaderList').innerHTML=players.map((p,i)=>`<div class="leader-row"><div class="rank">${String(i+1).padStart(2,'0')}</div><div style="flex:1"><strong>${esc(p.name)} ${p.you?'(YOU)':''}</strong><div class="muted">${p.you?'Your character':'Demo player'}</div></div><strong style="color:#b69aff">${p[key]||0}${key==='xp'?' XP':' pts'}</strong></div>`).join('');
  document.getElementById('myLeaderName').textContent=data.profile.name||'YOU';
  document.getElementById('myLeaderXP').textContent=data.xp+' XP';
 }
@@ -370,6 +381,7 @@ function renderWardrobe(){
 function previewScan(e){
  let f=e.target.files?.[0];if(!f)return;
  if(!f.type.startsWith('image/'))return alert('Choose an image.');
+ if(f.size>1500000)return alert('Choose an image smaller than 1.5 MB so it can be saved on your device.');
  let r=new FileReader();r.onload=()=>{scanImage=r.result;let p=document.getElementById('scanPreview');p.src=scanImage;p.classList.remove('hidden')};r.readAsDataURL(f);
 }
 function saveScan(){
@@ -384,16 +396,15 @@ function saveOutfit(){
  if(!ids.length)return alert('Choose at least one wardrobe item.');
  let items=ids.map(id=>data.clothes.find(x=>x.id==id)?.name).filter(Boolean);
  data.outfits.unshift({name:document.getElementById('outfitName').value.trim()||'My outfit',items});
- document.getElementById('outfitName').value='';
- reward('creativity',15,5,'Created an outfit');
+ document.getElementById('outfitName').value='';reward('creativity',15,5,'Created an outfit');
 }
 function renderOutfits(){document.getElementById('outfitList').innerHTML=data.outfits.map(x=>`<div class="item"><h4>${esc(x.name)}</h4><p>${x.items.map(esc).join(' · ')}</p></div>`).join('')}
 const guided=[
- {name:'Full Body Movement',type:'strength',desc:'Explore a balanced movement session.',xp:25},
- {name:'Cardio Starter',type:'endurance',desc:'Try a cardio-inspired activity.',xp:25},
- {name:'Mobility Flow',type:'agility',desc:'Explore comfortable mobility.',xp:20},
- {name:'Walk & Reset',type:'endurance',desc:'A simple walking session.',xp:20},
- {name:'Stretch & Unwind',type:'agility',desc:'A relaxed movement session.',xp:20}
+ {name:'Full Body Movement',type:'strength',desc:'Explore a balanced movement session.'},
+ {name:'Cardio Starter',type:'endurance',desc:'Try a cardio-inspired activity.'},
+ {name:'Mobility Flow',type:'agility',desc:'Explore comfortable mobility.'},
+ {name:'Walk & Reset',type:'endurance',desc:'A simple walking session.'},
+ {name:'Stretch & Unwind',type:'agility',desc:'A relaxed movement session.'}
 ];
 function renderWorkouts(){
  document.getElementById('guidedList').innerHTML=guided.map((x,i)=>`<div class="item"><div class="row"><div style="flex:1"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p><span class="pill">${x.type.toUpperCase()} ACTIVITY</span></div><button class="primary" onclick="chooseWorkout(${i})">Select</button></div></div>`).join('');
@@ -411,11 +422,9 @@ function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{tim
 function pauseTimer(){clearInterval(timerInterval);timerInterval=null}
 function resetTimer(){pauseTimer();timerSeconds=0;showTimer()}
 function finishWorkout(){
- pauseTimer();
- if(timerSeconds<30)return alert('Complete at least 30 seconds of your session before claiming it.');
+ pauseTimer();if(timerSeconds<30)return alert('Complete at least 30 seconds of your session before claiming it.');
  let type=selectedWorkout===null?'strength':guided[selectedWorkout].type;
- data.workouts++;
- reward(type,25,5,'Completed a training session');
+ data.workouts++;reward(type,25,5,'Completed a training session');
  timerSeconds=0;selectedWorkout=null;showTimer();alert('Session complete! You earned 25 XP and 5 stat points.');
 }
 const quests=[
@@ -461,6 +470,7 @@ function saveProfile(){
  data.profile.name=document.getElementById('profileName').value.trim();
  data.profile.activity=document.getElementById('profileActivity').value.trim();
  save();renderAll();alert('Profile saved.');
+ if(window.strideSyncProfile)window.strideSyncProfile().catch(e=>console.warn('STRIDE sync:',e.message));
 }
 function exportData(){
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
@@ -486,230 +496,87 @@ function init(){
 }
 init();
 </script>
- 
+
+<!-- SUPABASE CONNECTION -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const STRIDE_SUPABASE_URL =
-    "https://vpistdzsubaoxbffndlo.supabase.co";
+const STRIDE_SUPABASE_URL="https://vpistdzsubaoxbffndlo.supabase.co";
 
-  const STRIDE_SUPABASE_KEY =
-   PASTE_YOUR_EXISTING_SB_PUBLISHABLE_KEY_HERE";
-sb_publishable_tL9cNLWrvPwXSILNix7G-Q_mJ1FeR_u
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  window.strideSupabase = window.supabase.createClient(
-    STRIDE_SUPABASE_URL,
-    STRIDE_SUPABASE_KEY
-  );
+/* Replace the text below with your existing Supabase publishable key. */
+const STRIDE_SUPABASE_KEY="PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
-  console.log("STRIDE online connection initialized!");
+if(!window.supabase||!window.supabase.createClient){
+ console.error("STRIDE: Supabase library did not load.");
+}else if(STRIDE_SUPABASE_KEY==="PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE"){
+ console.warn("STRIDE: Add your Supabase publishable key to connect Social World.");
+}else{
+ window.strideSupabase=window.supabase.createClient(
+  STRIDE_SUPABASE_URL,
+  STRIDE_SUPABASE_KEY
+ );
+ console.log("STRIDE 8.4 online connection initialized.");
+}
 </script>
- window.strideSupabase.auth.getSession().then(({data,error}) => {
-  console.log("STRIDE connection test:", error || "Connected!");
-});
 
 <!-- STRIDE 8.4 SOCIAL WORLD -->
-<style>
-#socialPage .social-card{background:#151522;border:1px solid rgba(255,255,255,.09);border-radius:17px;padding:19px;margin:14px 0}
-#socialPage input{width:100%;background:#0e0e18;color:white;border:1px solid rgba(255,255,255,.12);padding:12px;border-radius:10px;margin:7px 0 13px}
-#socialPage label{font-size:12px;color:#bdb9d0}
-#socialPage .social-message{font-size:13px;color:#5ce3cf;min-height:20px}
-#socialPage .social-player{padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.09);display:flex;justify-content:space-between;align-items:center;gap:10px}
-</style>
-
 <script>
 (function(){
 const sb=window.strideSupabase;
-if(!sb){console.error("STRIDE: Supabase client not found.");return;}
-
-const social=document.createElement("section");
-social.className="page";
-social.id="socialPage";
-social.innerHTML=`
-<h1 class="page-title">SOCIAL WORLD</h1>
-<p class="page-intro">Connect with friends and follow your STRIDE journey together.</p>
-
-<div class="social-card" id="accountCard">
- <div class="eyebrow">PLAYER ACCOUNT</div>
- <h2 id="accountHeading">Join STRIDE</h2>
- <div id="accountForms">
-  <label>Username</label>
-  <input id="socialUsername" placeholder="Choose a username" maxlength="20">
-  <label>Email</label>
-  <input id="socialEmail" type="email" placeholder="Your email address" autocomplete="email">
-  <label>Password</label>
-  <input id="socialPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
-  <button class="primary" onclick="strideSignUp()">Create account</button>
-  <button class="secondary" onclick="strideSignIn()">Sign in</button>
- </div>
- <div id="accountStatus" class="social-message"></div>
- <button class="quiet hidden" id="signOutButton" onclick="strideSignOut()">Sign out</button>
-</div>
-
-<div id="socialTools" class="hidden">
- <div class="social-card">
-  <div class="eyebrow">YOUR ONLINE PROFILE</div>
-  <h2 id="onlineName">PLAYER</h2>
-  <p class="muted" id="onlineStats">Your progress will sync here.</p>
-  <label>Change username</label>
-  <input id="changeUsername" maxlength="20" placeholder="Your username">
-  <button class="primary" onclick="strideSaveUsername()">Save username</button>
-  <div id="profileStatus" class="social-message"></div>
- </div>
-
- <div class="social-card">
-  <div class="eyebrow">FIND YOUR PEOPLE</div>
-  <h2>Find friends</h2>
-  <p class="muted">Search for a player's exact username.</p>
-  <input id="friendSearch" placeholder="Enter username">
-  <button class="primary" onclick="strideFindFriend()">Search</button>
-  <div id="friendSearchResults"></div>
-  <div id="friendStatus" class="social-message"></div>
- </div>
-
- <div class="social-card">
-  <div class="eyebrow">CONNECTIONS</div>
-  <h2>Friend requests</h2>
-  <div id="friendRequests"><p class="muted">Loading requests...</p></div>
- </div>
-
- <div class="social-card">
-  <div class="eyebrow">YOUR CIRCLE</div>
-  <h2>Friends leaderboard</h2>
-  <p class="muted">Rankings include your account and accepted friends.</p>
-  <button class="secondary" onclick="strideRenderLeaderboard()">Refresh leaderboard</button>
-  <div id="friendsLeaderboard"></div>
- </div>
-</div>
-`;
-
-document.querySelector("main").appendChild(social);
-
-const nav=document.createElement("button");
-nav.className="nav-btn";
-nav.dataset.page="socialPage";
-nav.innerHTML="<b>◎</b>Social";
-nav.onclick=()=>showPage("socialPage");
-document.querySelector(".bottom-nav").appendChild(nav);
-
 let currentUser=null;
 let currentUsername="";
 
-function message(id,text){
- const el=document.getElementById(id);
- if(el)el.textContent=text;
-}
-function usernameValid(name){
- return /^[a-zA-Z0-9_]{3,20}$/.test(name);
-}
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+const $=id=>document.getElementById(id);
+function message(id,text){const el=$(id);if(el)el.textContent=text}
+function usernameValid(name){return /^[a-zA-Z0-9_]{3,20}$/.test(name)}
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 function showAccount(){
- document.getElementById("accountForms").classList.toggle("hidden",!!currentUser);
- document.getElementById("socialTools").classList.toggle("hidden",!currentUser);
- document.getElementById("signOutButton").classList.toggle("hidden",!currentUser);
- document.getElementById("accountHeading").textContent=currentUser?"You're connected":"Join STRIDE";
+ $('accountForms').classList.toggle('hidden',!!currentUser);
+ $('socialTools').classList.toggle('hidden',!currentUser);
+ $('signOutButton').classList.toggle('hidden',!currentUser);
+ $('accountHeading').textContent=currentUser?"You're connected":"Join STRIDE";
  if(currentUser){
-  document.getElementById("onlineName").textContent=currentUsername||"STRIDE PLAYER";
-  document.getElementById("changeUsername").value=currentUsername;
+  $('onlineName').textContent=currentUsername||"STRIDE PLAYER";
+  $('changeUsername').value=currentUsername;
  }
 }
-window.strideSignUp=async function(){
- const username=document.getElementById("socialUsername").value.trim().toLowerCase();
- const email=document.getElementById("socialEmail").value.trim();
- const password=document.getElementById("socialPassword").value;
- if(!usernameValid(username)){
-  message("accountStatus","Username must be 3–20 letters, numbers or underscores.");
-  return;
- }
- if(!email||password.length<8){
-  message("accountStatus","Enter your email and a password of at least 8 characters.");
-  return;
- }
- message("accountStatus","Creating your account...");
- try{
-  const {data,error}=await sb.auth.signUp({
-   email,password,
-   options:{data:{username:username,display_name:username}}
-  });
-  if(error)throw error;
-  localStorage.setItem("stride84_pending_username",username);
-  if(data.session){
-   currentUser=data.user;
-   await strideLoadProfile();
-   message("accountStatus","Account created. Welcome to STRIDE!");
-  }else{
-   message("accountStatus","Check your email for a confirmation link. Then return here and sign in.");
-  }
- }catch(e){message("accountStatus",e.message||"Could not create account.");}
-};
-window.strideSignIn=async function(){
- const email=document.getElementById("socialEmail").value.trim();
- const password=document.getElementById("socialPassword").value;
- if(!email||!password){message("accountStatus","Enter your email and password.");return;}
- message("accountStatus","Signing in...");
- try{
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  currentUser=data.user;
-  await strideLoadProfile();
-  message("accountStatus","You're signed in!");
- }catch(e){message("accountStatus",e.message||"Sign-in failed.");}
-};
-window.strideSignOut=async function(){
- const {error}=await sb.auth.signOut();
- if(error){message("accountStatus",error.message);return;}
- currentUser=null;
- currentUsername="";
- showAccount();
- message("accountStatus","You've signed out.");
-};
-async function strideLoadProfile(){
+
+async function loadProfile(){
  if(!currentUser)return;
  showAccount();
- message("accountStatus","Loading your player profile...");
+ message('accountStatus','Loading your player profile...');
  try{
-  const {data:profile,error}=await sb.from("profiles")
-   .select("id,username,display_name,xp,strength,endurance,agility,discipline,style,creativity")
-   .eq("id",currentUser.id).maybeSingle();
+  const {data:profile,error}=await sb.from('profiles')
+   .select('id,username,display_name,xp,strength,endurance,agility,discipline,style,creativity')
+   .eq('id',currentUser.id).maybeSingle();
   if(error)throw error;
   if(!profile){
-   message("accountStatus","Your profile is still being created. Please try again in a moment.");
+   message('accountStatus','Your profile is still being created. Please try signing in again shortly.');
    return;
   }
-  const pending=localStorage.getItem("stride84_pending_username");
-  currentUsername=profile.username||pending||profile.display_name||"";
-  const merged={
-   xp:Math.max(data.xp||0,profile.xp||0),
-   strength:Math.max(data.stats.strength||0,profile.strength||0),
-   endurance:Math.max(data.stats.endurance||0,profile.endurance||0),
-   agility:Math.max(data.stats.agility||0,profile.agility||0),
-   discipline:Math.max(data.stats.discipline||0,profile.discipline||0),
-   style:Math.max(data.stats.style||0,profile.style||0),
-   creativity:Math.max(data.stats.creativity||0,profile.creativity||0)
-  };
-  data.xp=merged.xp;
-  Object.keys(data.stats).forEach(k=>data.stats[k]=merged[k]);
+  const pending=localStorage.getItem('stride84_pending_username');
+  currentUsername=profile.username||pending||profile.display_name||'';
+  data.xp=Math.max(Number(data.xp)||0,Number(profile.xp)||0);
+  for(const k of Object.keys(data.stats)){
+   data.stats[k]=Math.max(Number(data.stats[k])||0,Number(profile[k])||0);
+  }
   save();
-  await strideSyncProfile();
-  showAccount();
-  renderAll();
-  document.getElementById("onlineStats").textContent=
-   data.xp+" XP · Level "+level()+" · "+rank();
-  message("accountStatus","Your STRIDE profile is online.");
-  await strideRenderRequests();
-  await strideRenderLeaderboard();
+  await window.strideSyncProfile();
+  showAccount();renderAll();
+  $('onlineStats').textContent=data.xp+' XP · Level '+level()+' · '+rank();
+  message('accountStatus','Your STRIDE profile is online.');
+  await window.strideRenderRequests();
+  await window.strideRenderLeaderboard();
  }catch(e){
-  message("accountStatus","Profile issue: "+(e.message||"Please try again."));
+  message('accountStatus','Profile issue: '+(e.message||'Please try again.'));
  }
 }
-async function strideSyncProfile(){
- if(!currentUser)return;
- const username=currentUsername||localStorage.getItem("stride84_pending_username");
+
+window.strideSyncProfile=async function(){
+ if(!sb||!currentUser)return;
+ const username=currentUsername||localStorage.getItem('stride84_pending_username');
  const payload={
-  display_name:data.profile.name||username||"STRIDE PLAYER",
+  display_name:data.profile.name||username||'STRIDE PLAYER',
   xp:data.xp,
   strength:data.stats.strength,
   endurance:data.stats.endurance,
@@ -719,440 +586,198 @@ async function strideSyncProfile(){
   creativity:data.stats.creativity
  };
  if(username)payload.username=username;
- const {error}=await sb.from("profiles").update(payload).eq("id",currentUser.id);
+ const {error}=await sb.from('profiles').update(payload).eq('id',currentUser.id);
  if(error)throw error;
-}
+};
+
+window.strideSignUp=async function(){
+ if(!sb){message('accountStatus','Supabase is not connected. Check the publishable key in the code.');return}
+ const username=$('socialUsername').value.trim().toLowerCase();
+ const email=$('socialEmail').value.trim();
+ const password=$('socialPassword').value;
+ if(!usernameValid(username)){message('accountStatus','Username must be 3–20 letters, numbers or underscores.');return}
+ if(!email||password.length<8){message('accountStatus','Enter your email and a password of at least 8 characters.');return}
+ message('accountStatus','Creating your account...');
+ try{
+  const {data:result,error}=await sb.auth.signUp({
+   email,password,
+   options:{data:{username,display_name:username}}
+  });
+  if(error)throw error;
+  localStorage.setItem('stride84_pending_username',username);
+  currentUsername=username;
+  if(result.session){
+   currentUser=result.user;
+   await loadProfile();
+   message('accountStatus','Account created. Welcome to STRIDE!');
+  }else{
+   message('accountStatus','Check your email for a confirmation link. Then return here and sign in.');
+  }
+ }catch(e){message('accountStatus',e.message||'Could not create account.')}
+};
+
+window.strideSignIn=async function(){
+ if(!sb){message('accountStatus','Supabase is not connected. Check the publishable key in the code.');return}
+ const email=$('socialEmail').value.trim();
+ const password=$('socialPassword').value;
+ if(!email||!password){message('accountStatus','Enter your email and password.');return}
+ message('accountStatus','Signing in...');
+ try{
+  const {data:result,error}=await sb.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  currentUser=result.user;
+  await loadProfile();
+  message('accountStatus','You are signed in!');
+ }catch(e){message('accountStatus',e.message||'Sign-in failed.')}
+};
+
+window.strideSignOut=async function(){
+ if(!sb)return;
+ const {error}=await sb.auth.signOut();
+ if(error){message('accountStatus',error.message);return}
+ currentUser=null;currentUsername='';
+ showAccount();message('accountStatus',"You've signed out.");
+};
+
 window.strideSaveUsername=async function(){
  if(!currentUser)return;
- const username=document.getElementById("changeUsername").value.trim().toLowerCase();
- if(!usernameValid(username)){
-  message("profileStatus","Use 3–20 letters, numbers or underscores.");
-  return;
- }
+ const username=$('changeUsername').value.trim().toLowerCase();
+ if(!usernameValid(username)){message('profileStatus','Use 3–20 letters, numbers or underscores.');return}
+ const previous=currentUsername;
+ currentUsername=username;
  try{
-  currentUsername=username;
-  await strideSyncProfile();
-  localStorage.setItem("stride84_pending_username",username);
-  showAccount();
-  message("profileStatus","Username saved!");
+  await window.strideSyncProfile();
+  localStorage.setItem('stride84_pending_username',username);
+  showAccount();message('profileStatus','Username saved!');
  }catch(e){
-  message("profileStatus",e.message||"Could not save username. It may already be taken.");
+  currentUsername=previous;
+  message('profileStatus',e.message||'Could not save username. It may already be taken.');
  }
 };
+
 window.strideFindFriend=async function(){
  if(!currentUser)return;
- const name=document.getElementById("friendSearch").value.trim().toLowerCase();
- if(!usernameValid(name)){
-  message("friendStatus","Enter a valid username (3–20 characters).");
-  return;
- }
- const results=document.getElementById("friendSearchResults");
+ const name=$('friendSearch').value.trim().toLowerCase();
+ if(!usernameValid(name)){message('friendStatus','Enter a valid username (3–20 characters).');return}
+ const results=$('friendSearchResults');
  results.innerHTML='<p class="muted">Searching...</p>';
  try{
-  const {data:matches,error}=await sb.from("profiles")
-   .select("id,username,display_name")
-   .ilike("username",name).limit(10);
+  const {data:matches,error}=await sb.from('profiles')
+   .select('id,username,display_name')
+   .ilike('username',name).limit(10);
   if(error)throw error;
   const people=(matches||[]).filter(p=>p.id!==currentUser.id);
-  if(!people.length){results.innerHTML='<p class="muted">No matching player found.</p>';return;}
+  if(!people.length){results.innerHTML='<p class="muted">No matching player found.</p>';return}
   results.innerHTML=people.map(p=>`
    <div class="social-player">
-    <div><strong>${escapeHTML(p.username||p.display_name||"Player")}</strong></div>
-    <button class="primary" onclick="strideSendRequest('${p.id}')">Add friend</button>
-   </div>`).join("");
- }catch(e){results.innerHTML='<p class="muted">'+escapeHTML(e.message)+'</p>';}
+    <div><strong>${safe(p.username||p.display_name||'Player')}</strong></div>
+    <button class="primary" onclick="strideSendRequest('${safe(p.id)}')">Add friend</button>
+   </div>`).join('');
+ }catch(e){results.innerHTML='<p class="muted">'+safe(e.message)+'</p>'}
 };
+
 window.strideSendRequest=async function(receiverId){
  if(!currentUser||receiverId===currentUser.id)return;
  try{
-  const {data:existing,error:checkError}=await sb.from("friend_requests")
-   .select("id,status")
-   .or("and(sender_id.eq."+currentUser.id+",receiver_id.eq."+receiverId+"),and(sender_id.eq."+receiverId+",receiver_id.eq."+currentUser.id+")")
+  const {data:existing,error:checkError}=await sb.from('friend_requests')
+   .select('id,status')
+   .or('and(sender_id.eq.'+currentUser.id+',receiver_id.eq.'+receiverId+'),and(sender_id.eq.'+receiverId+',receiver_id.eq.'+currentUser.id+')')
    .limit(1);
   if(checkError)throw checkError;
-  if(existing&&existing.length){
-   message("friendStatus","A request or friendship already exists.");
-   return;
-  }
-  const {error}=await sb.from("friend_requests").insert({
-   sender_id:currentUser.id,receiver_id:receiverId,status:"pending"
+  if(existing&&existing.length){message('friendStatus','A request or friendship already exists.');return}
+  const {error}=await sb.from('friend_requests').insert({
+   sender_id:currentUser.id,receiver_id:receiverId,status:'pending'
   });
   if(error)throw error;
-  message("friendStatus","Friend request sent!");
-  await strideRenderRequests();
- }catch(e){message("friendStatus",e.message||"Could not send request.");}
+  message('friendStatus','Friend request sent!');
+  await window.strideRenderRequests();
+ }catch(e){message('friendStatus',e.message||'Could not send request.')}
 };
+
 window.strideRenderRequests=async function(){
  if(!currentUser)return;
- const box=document.getElementById("friendRequests");
+ const box=$('friendRequests');
  try{
-  const {data:requests,error}=await sb.from("friend_requests")
-   .select("id,sender_id,receiver_id,status")
-   .or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id)
-   .order("created_at",{ascending:false});
+  const {data:requests,error}=await sb.from('friend_requests')
+   .select('id,sender_id,receiver_id,status')
+   .or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id)
+   .order('created_at',{ascending:false});
   if(error)throw error;
-  const pending=(requests||[]).filter(r=>r.status==="pending");
-  if(!pending.length){box.innerHTML='<p class="muted">No pending friend requests.</p>';return;}
+  const pending=(requests||[]).filter(r=>r.status==='pending');
+  if(!pending.length){box.innerHTML='<p class="muted">No pending friend requests.</p>';return}
   const ids=[...new Set(pending.map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))];
-  const {data:profiles,error:profileError}=await sb.from("profiles")
-   .select("id,username,display_name").in("id",ids);
+  const {data:profiles,error:profileError}=await sb.from('profiles')
+   .select('id,username,display_name').in('id',ids);
   if(profileError)throw profileError;
   box.innerHTML=pending.map(r=>{
    const incoming=r.receiver_id===currentUser.id;
    const otherId=incoming?r.sender_id:r.receiver_id;
    const p=(profiles||[]).find(x=>x.id===otherId)||{};
-   const name=p.username||p.display_name||"STRIDE player";
-   return `<div class="social-player"><div><strong>${escapeHTML(name)}</strong><div class="muted">${incoming?"Incoming request":"Request sent"}</div></div>
-   ${incoming?`<button class="primary" onclick="strideAcceptRequest('${r.id}')">Accept</button>`:"<span class='pill'>Pending</span>"}</div>`;
-  }).join("");
- }catch(e){box.innerHTML='<p class="muted">'+escapeHTML(e.message)+'</p>';}
+   const name=p.username||p.display_name||'STRIDE player';
+   return `<div class="social-player"><div><strong>${safe(name)}</strong><div class="muted">${incoming?'Incoming request':'Request sent'}</div></div>
+   ${incoming?`<button class="primary" onclick="strideAcceptRequest('${safe(r.id)}')">Accept</button>`:'<span class="pill">Pending</span>'}</div>`;
+  }).join('');
+ }catch(e){box.innerHTML='<p class="muted">'+safe(e.message)+'</p>'}
 };
+
 window.strideAcceptRequest=async function(id){
+ if(!currentUser)return;
  try{
-  const {error}=await sb.from("friend_requests").update({status:"accepted"})
-   .eq("id",id).eq("receiver_id",currentUser.id).eq("status","pending");
+  const {error}=await sb.from('friend_requests').update({status:'accepted'})
+   .eq('id',id).eq('receiver_id',currentUser.id).eq('status','pending');
   if(error)throw error;
-  message("friendStatus","Friend request accepted!");
-  await strideRenderRequests();
-  await strideRenderLeaderboard();
- }catch(e){message("friendStatus",e.message||"Could not accept request.");}
+  message('friendStatus','Friend request accepted!');
+  await window.strideRenderRequests();
+  await window.strideRenderLeaderboard();
+ }catch(e){message('friendStatus',e.message||'Could not accept request.')}
 };
+
 window.strideRenderLeaderboard=async function(){
  if(!currentUser)return;
- const box=document.getElementById("friendsLeaderboard");
+ const box=$('friendsLeaderboard');
  box.innerHTML='<p class="muted">Loading friends leaderboard...</p>';
  try{
-  const {data:requests,error}=await sb.from("friend_requests")
-   .select("sender_id,receiver_id")
-   .eq("status","accepted")
-   .or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id);
+  const {data:requests,error}=await sb.from('friend_requests')
+   .select('sender_id,receiver_id')
+   .eq('status','accepted')
+   .or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id);
   if(error)throw error;
-  const ids=[currentUser.id,...(requests||[]).map(r=>
-   r.sender_id===currentUser.id?r.receiver_id:r.sender_id)];
-  const unique=[...new Set(ids)];
-  const {data:players,error:playerError}=await sb.from("profiles")
-   .select("id,username,display_name,xp")
-   .in("id",unique);
+  const ids=[currentUser.id,...(requests||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id)];
+  const {data:players,error:playerError}=await sb.from('profiles')
+   .select('id,username,display_name,xp')
+   .in('id',[...new Set(ids)]);
   if(playerError)throw playerError;
-  const sorted=(players||[]).sort((a,b)=>(b.xp||0)-(a.xp||0));
-  if(!sorted.length){box.innerHTML='<p class="muted">No players found yet.</p>';return;}
+  const sorted=(players||[]).sort((a,b)=>(Number(b.xp)||0)-(Number(a.xp)||0));
+  if(!sorted.length){box.innerHTML='<p class="muted">No players found yet.</p>';return}
   box.innerHTML=sorted.map((p,i)=>`
    <div class="social-player">
-    <div><strong>${String(i+1).padStart(2,"0")} · ${escapeHTML(p.username||p.display_name||"Player")}${p.id===currentUser.id?" (YOU)":""}</strong></div>
+    <div><strong>${String(i+1).padStart(2,'0')} · ${safe(p.username||p.display_name||'Player')}${p.id===currentUser.id?' (YOU)':''}</strong></div>
     <strong style="color:#b69aff">${Number(p.xp)||0} XP</strong>
-   </div>`).join("");
- }catch(e){box.innerHTML='<p class="muted">'+escapeHTML(e.message)+'</p>';}
+   </div>`).join('');
+ }catch(e){box.innerHTML='<p class="muted">'+safe(e.message)+'</p>'}
 };
-const oldReward=window.reward;
-if(typeof oldReward==="function"){
- window.reward=function(stat,xp,points,reason){
-  oldReward(stat,xp,points,reason);
-  if(currentUser)strideSyncProfile().catch(e=>console.warn("STRIDE sync:",e.message));
- };
-}
-const oldSaveProfile=window.saveProfile;
-window.saveProfile=function(){
- oldSaveProfile();
- if(currentUser)strideSyncProfile().catch(e=>console.warn("STRIDE sync:",e.message));
-};
-sb.auth.getSession().then(({data,error})=>{
- if(error){message("accountStatus",error.message);return;}
- currentUser=data.session?.user||null;
- if(currentUser)strideLoadProfile();
+
+if(sb){
+ sb.auth.getSession().then(({data,error})=>{
+  if(error){message('accountStatus',error.message);return}
+  currentUser=data.session?.user||null;
+  if(currentUser)loadProfile();
+  showAccount();
+ });
+ sb.auth.onAuthStateChange((event,session)=>{
+  currentUser=session?.user||null;
+  if(currentUser){
+   currentUsername=localStorage.getItem('stride84_pending_username')||'';
+   loadProfile();
+  }else{
+   currentUsername='';showAccount();
+  }
+ });
+}else{
+ message('accountStatus','Online connection not found. Add your Supabase publishable key in the connection section of this code.');
  showAccount();
-});
-sb.auth.onAuthStateChange((event,session)=>{
- currentUser=session?.user||null;
- if(currentUser)strideLoadProfile();
- else{currentUsername="";showAccount();}
-});
+}
 })();
 </script>
-
-<!-- STRIDE 8.4 - SOCIAL WORLD -->
-<style>
-#stride84Button {
-  position:fixed;right:16px;bottom:20px;z-index:9998;
-  background:#8b5cf6;color:white;border:0;border-radius:14px;
-  padding:15px 20px;font-weight:800;font-size:15px;
-  box-shadow:0 5px 25px #8b5cf655;
-}
-#stride84Panel {
-  display:none;position:fixed;inset:0;z-index:9999;
-  background:#090911;color:white;overflow:auto;
-  padding:24px;font-family:Arial,sans-serif;
-}
-#stride84Panel input {
-  display:block;width:100%;box-sizing:border-box;
-  margin:9px 0;padding:13px;border-radius:10px;
-  border:1px solid #444;background:#171725;color:white;
-}
-#stride84Panel button {
-  padding:11px 15px;margin:5px;border:0;border-radius:9px;
-  background:#8b5cf6;color:white;font-weight:bold;
-}
-#stride84Panel .s84card {
-  background:#171725;border:1px solid #343449;
-  border-radius:13px;padding:15px;margin:12px 0;
-}
-#stride84Panel .s84muted {color:#aaa;font-size:13px}
-</style>
-
-<button id="stride84Button">🌐 Social World</button>
-
-<div id="stride84Panel">
-  <button id="s84Close">← Back to STRIDE</button>
-  <h1>🌐 SOCIAL WORLD</h1>
-  <p class="s84muted">STRIDE 8.4 · Connect. Compete. Progress.</p>
-
-  <div class="s84card" id="s84Account">
-    <h2>👤 Your Account</h2>
-    <input id="s84Email" type="email" placeholder="Email address">
-    <input id="s84Password" type="password" placeholder="Password">
-    <input id="s84Username" placeholder="Choose a username">
-    <button id="s84Signup">Create Account</button>
-    <button id="s84Login">Log In</button>
-    <button id="s84Logout" style="display:none">Log Out</button>
-    <p id="s84Status" class="s84muted">Checking connection...</p>
-  </div>
-
-  <div id="s84Social" style="display:none">
-    <div class="s84card">
-      <h2>🤝 Find Friends</h2>
-      <input id="s84Search" placeholder="Enter exact username">
-      <button id="s84Find">Search</button>
-      <div id="s84SearchResults"></div>
-    </div>
-
-    <div class="s84card">
-      <h2>📨 Friend Requests</h2>
-      <div id="s84Requests">Loading...</div>
-    </div>
-
-    <div class="s84card">
-      <h2>🏆 Friends Leaderboard</h2>
-      <div id="s84Leaderboard">Loading...</div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  const $ = id => document.getElementById(id);
-  const client = window.strideSupabase;
-
-  const panel = $("stride84Panel");
-  $("stride84Button").onclick = () => {
-    panel.style.display = "block";
-    refresh();
-  };
-  $("s84Close").onclick = () => panel.style.display = "none";
-
-  function status(message){
-    $("s84Status").textContent = message;
-  }
-
-  function escapeText(value){
-    return String(value ?? "").replace(/[&<>"']/g, c => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",
-      '"':"&quot;","'":"&#39;"
-    }[c]));
-  }
-
-  async function refresh(){
-    if(!client){
-      status("Online connection not found. Check your Supabase setup.");
-      return;
-    }
-
-    const {data:{session}} = await client.auth.getSession();
-
-    if(!session){
-      $("s84Social").style.display = "none";
-      $("s84Logout").style.display = "none";
-      status("Create an account or log in to enter Social World.");
-      return;
-    }
-
-    $("s84Social").style.display = "block";
-    $("s84Logout").style.display = "inline-block";
-    status("Logged in as " + session.user.email);
-
-    await loadRequests(session.user.id);
-    await loadLeaderboard(session.user.id);
-  }
-
-  $("s84Signup").onclick = async () => {
-    if(!client) return status("Supabase connection missing.");
-
-    const email = $("s84Email").value.trim();
-    const password = $("s84Password").value;
-    const username = $("s84Username").value.trim().toLowerCase();
-
-    if(!email || !password || !username)
-      return status("Enter your email, password and username.");
-
-    if(!/^[a-z0-9_]{3,20}$/.test(username))
-      return status("Username must be 3–20 letters, numbers or underscores.");
-
-    const {data,error} = await client.auth.signUp({
-      email,password,
-      options:{data:{username}}
-    });
-
-    if(error) return status(error.message);
-
-    if(data.session){
-      await client.from("profiles")
-        .update({username})
-        .eq("id",data.user.id);
-      status("Account created! Welcome to STRIDE.");
-    } else {
-      status("Check your email to confirm your account, then log in.");
-    }
-    await refresh();
-  };
-
-  $("s84Login").onclick = async () => {
-    if(!client) return status("Supabase connection missing.");
-
-    const {error} = await client.auth.signInWithPassword({
-      email:$("s84Email").value.trim(),
-      password:$("s84Password").value
-    });
-
-    if(error) return status(error.message);
-    status("Welcome back!");
-    await refresh();
-  };
-
-  $("s84Logout").onclick = async () => {
-    await client.auth.signOut();
-    status("You are logged out.");
-    await refresh();
-  };
-
-  $("s84Find").onclick = async () => {
-    const name = $("s84Search").value.trim().toLowerCase();
-    if(!name) return;
-
-    const {data:{user}} = await client.auth.getUser();
-    const {data,error} = await client.from("profiles")
-      .select("id,username,display_name")
-      .eq("username",name)
-      .neq("id",user.id)
-      .limit(1);
-
-    if(error) return $("s84SearchResults").textContent = error.message;
-
-    if(!data.length){
-      $("s84SearchResults").textContent = "No matching username found.";
-      return;
-    }
-
-    const friend = data[0];
-    $("s84SearchResults").innerHTML =
-      '<p>' + escapeText(friend.display_name || friend.username) +
-      ' (@' + escapeText(friend.username) + ')</p>' +
-      '<button id="s84SendRequest">Send Friend Request</button>';
-
-    $("s84SendRequest").onclick = async () => {
-      const {error} = await client.from("friend_requests").insert({
-        sender_id:user.id,
-        receiver_id:friend.id,
-        status:"pending"
-      });
-      status(error ? error.message : "Friend request sent!");
-    };
-  };
-
-  async function loadRequests(userId){
-    const {data,error} = await client.from("friend_requests")
-      .select("*")
-      .or("sender_id.eq." + userId + ",receiver_id.eq." + userId);
-
-    if(error){
-      $("s84Requests").textContent = error.message;
-      return;
-    }
-
-    const incoming = data.filter(r =>
-      r.receiver_id === userId && r.status === "pending"
-    );
-
-    const outgoing = data.filter(r =>
-      r.sender_id === userId && r.status === "pending"
-    );
-
-    $("s84Requests").innerHTML =
-      incoming.map(r =>
-        '<div>Incoming request ' +
-        '<button data-accept="' + escapeText(r.id) + '">Accept</button>' +
-        '</div>'
-      ).join("") +
-      outgoing.map(() => "<p>Request sent — waiting for a reply.</p>").join("") +
-      (incoming.length + outgoing.length === 0
-        ? "<p>No friend requests yet.</p>" : "");
-
-    $("s84Requests").querySelectorAll("[data-accept]").forEach(button => {
-      button.onclick = async () => {
-        const {error} = await client.from("friend_requests")
-          .update({status:"accepted"})
-          .eq("id",button.dataset.accept)
-          .eq("receiver_id",userId);
-
-        status(error ? error.message : "Friend request accepted!");
-        await refresh();
-      };
-    });
-  }
-
-  async function loadLeaderboard(userId){
-    const {data:requests,error} = await client.from("friend_requests")
-      .select("sender_id,receiver_id")
-      .eq("status","accepted")
-      .or("sender_id.eq." + userId + ",receiver_id.eq." + userId);
-
-    if(error){
-      $("s84Leaderboard").textContent = error.message;
-      return;
-    }
-
-    const ids = [userId];
-    requests.forEach(r => {
-      ids.push(r.sender_id === userId ? r.receiver_id : r.sender_id);
-    });
-
-    const {data:profiles,error:profileError} = await client
-      .from("profiles")
-      .select("id,username,display_name,xp")
-      .in("id",[...new Set(ids)]);
-
-    if(profileError){
-      $("s84Leaderboard").textContent = profileError.message;
-      return;
-    }
-
-    profiles.sort((a,b) => (b.xp || 0) - (a.xp || 0));
-
-    $("s84Leaderboard").innerHTML = profiles.map((p,i) =>
-      '<div class="s84card">' +
-      '<b>#' + (i+1) + ' ' +
-      escapeText(p.display_name || p.username || "Player") +
-      '</b><p>' + Number(p.xp || 0) + ' XP</p></div>'
-    ).join("");
-  }
-
-  if(client){
-    client.auth.onAuthStateChange(() => {
-      setTimeout(refresh,0);
-    });
-  }
-
-  refresh();
-})();
-</script>
-<!-- END STRIDE 8.4 -->
-
 </body>
 </html>
