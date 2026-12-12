@@ -502,6 +502,9 @@ sb_publishable_tL9cNLWrvPwXSILNix7G-Q_mJ1FeR_u
 
   console.log("STRIDE online connection initialized!");
 </script>
+ window.strideSupabase.auth.getSession().then(({data,error}) => {
+  console.log("STRIDE connection test:", error || "Connected!");
+});
 
 </body>
 </html>
