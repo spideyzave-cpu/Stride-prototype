@@ -3,446 +3,874 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<title>STRIDE 7.1 — AI Evolution</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>STRIDE 8.0 — The Next Dimension</title>
+
 <style>
-:root{
---bg:#090d18;--panel:#111827;--panel2:#1a263a;
---text:#f5f7ff;--muted:#9ba9c0;--accent:#8978ff;
---accent2:#48dcca;--border:rgba(255,255,255,.09);
+:root {
+  --bg:#080b16;
+  --panel:#11182a;
+  --panel2:#172139;
+  --text:#f3f6ff;
+  --muted:#8d9ab5;
+  --accent:#8b7cff;
+  --accent2:#25e0c2;
+  --border:rgba(255,255,255,.09);
+  --danger:#ff718b;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:system-ui,-apple-system,Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:15px 15px 105px}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 22px}
-.logo{font-size:25px;font-weight:950;letter-spacing:3px}
-.logo span{color:var(--accent)}
-.version{font-size:10px;color:var(--muted);letter-spacing:1.5px}
-.avatar{height:42px;width:42px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#09101b}
-.page{display:none}.page.active{display:block}
-.hero{padding:25px;border-radius:25px;background:radial-gradient(circle at 90% 10%,rgba(137,120,255,.35),transparent 40%),linear-gradient(135deg,#1b2943,#111827);border:1px solid var(--border);margin-bottom:18px}
-.eyebrow{font-size:10px;color:var(--accent2);font-weight:900;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(29px,6vw,43px);line-height:1.1;margin:12px 0}
-h2{font-size:20px;margin:0}
-h3{font-size:16px;margin:0 0 8px}
-p{font-size:13px;color:var(--muted);line-height:1.6}
-.section{margin:25px 0}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:17px;min-width:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}
-.stat{background:rgba(255,255,255,.07);border-radius:15px;padding:12px}
-.stat strong{font-size:22px;display:block}
-.stat small{color:var(--muted)}
-.progress{height:8px;background:#29354b;border-radius:20px;overflow:hidden;margin-top:10px}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white;font-weight:800}
-.btn.secondary{background:#26334a;color:var(--text);border:1px solid var(--border)}
-.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn.danger{background:#552b39;color:#ffe2e8}
-.btn.full{width:100%}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.field{display:block;width:100%;padding:12px;border-radius:12px;background:#0c1423;border:1px solid var(--border);color:var(--text);margin:7px 0 13px}
-label{font-size:12px;color:var(--muted);font-weight:700}
-.tag{font-size:10px;padding:5px 9px;border-radius:30px;background:rgba(137,120,255,.17);color:#d2ccff}
-.muted{color:var(--muted)}
-.small{font-size:11px}
-.list{display:grid;gap:10px}
-.item{background:var(--panel2);border:1px solid var(--border);border-radius:15px;padding:13px}
-.item-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:2px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(9,13,24,.96);backdrop-filter:blur(16px);border-top:1px solid var(--border)}
-.nav button{flex:1;max-width:100px;min-width:0;border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 1px;border-radius:10px}
-.nav button span{display:block;font-size:18px;margin-bottom:3px}
-.nav button.active{background:rgba(137,120,255,.16);color:var(--accent2)}
-.ai-header{background:linear-gradient(130deg,#28204e,#142d42);border:1px solid rgba(155,140,255,.3);border-radius:23px;padding:20px;margin-bottom:15px}
-.ai-orb{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#a38bff,#46dcca);display:grid;place-items:center;font-size:25px;color:#09101b}
-.chat-window{height:350px;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:12px;background:#0b1321;border-radius:16px;border:1px solid var(--border)}
-.message{max-width:90%;padding:12px 14px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap}
-.message.ai{align-self:flex-start;background:#202b43;border:1px solid var(--border)}
-.message.user{align-self:flex-end;background:#51449e}
-.chat-input{display:flex;gap:7px;margin-top:10px}
-.chat-input input{flex:1;min-width:0;margin:0}
-.quick-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
-.quick-prompts button{background:#202b43;color:#d9d5ff;border:1px solid var(--border);border-radius:20px;padding:8px 10px;font-size:11px}
-.tile{display:flex;align-items:center;gap:12px}
-.tile-icon{width:45px;height:45px;border-radius:14px;background:#202c43;display:grid;place-items:center;font-size:22px;flex-shrink:0}
-.wardrobe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.clothing{background:var(--panel2);padding:11px;border-radius:15px;min-width:0}
-.clothing img{width:100%;height:120px;object-fit:cover;border-radius:10px}
-.photo{max-width:100%;max-height:230px;border-radius:13px;display:none;margin-top:10px}
-.timer{font-size:48px;font-weight:950;text-align:center;padding:18px}
-.empty{text-align:center;padding:23px;color:var(--muted)}
-.toast{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;background:#1d3040;border:1px solid var(--accent2);padding:12px 17px;border-radius:13px}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.hero{padding:20px}.app{padding:12px 12px 100px}}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(93,72,210,.2),transparent 38%),
+    radial-gradient(ellipse at 95% 30%,rgba(20,190,180,.1),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.app {max-width:1250px;margin:auto;padding:18px 18px 100px}
+header {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 0 24px;
+}
+.logo {font-size:27px;font-weight:950;letter-spacing:4px}
+.logo span {color:var(--accent2)}
+.version {font-size:10px;color:var(--muted);letter-spacing:2px}
+.header-right {display:flex;align-items:center;gap:10px}
+.level-pill,.icon-button {
+  border:1px solid var(--border);background:rgba(255,255,255,.05);
+  color:var(--text);border-radius:14px;padding:10px 13px;
+}
+.icon-button {font-size:18px}
+.hero {
+  position:relative;overflow:hidden;border:1px solid var(--border);
+  border-radius:28px;padding:26px;
+  background:linear-gradient(125deg,rgba(91,76,207,.28),rgba(19,208,184,.08),rgba(255,255,255,.025));
+  min-height:245px;
+}
+.hero:after {
+  content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+  right:-45px;top:-65px;border:1px solid rgba(139,124,255,.35);
+  box-shadow:0 0 0 25px rgba(139,124,255,.035),0 0 0 55px rgba(139,124,255,.025);
+}
+.eyebrow {font-size:11px;letter-spacing:3px;color:var(--accent2);font-weight:800}
+.hero h1 {font-size:clamp(30px,6vw,54px);line-height:1.02;margin:14px 0 10px;max-width:650px}
+.hero p {color:#bac5dc;max-width:520px;line-height:1.6}
+.primary,.secondary,.danger {
+  border:0;border-radius:13px;padding:12px 16px;font-weight:800;
+}
+.primary {background:linear-gradient(110deg,var(--accent),#5e9bff);color:white}
+.secondary {background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border)}
+.danger {background:rgba(255,113,139,.13);color:#ff9bad;border:1px solid rgba(255,113,139,.25)}
+.hero .primary {margin-top:8px}
+.section {margin-top:28px}
+.section-head {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.section-head h2 {font-size:19px;margin:0}
+.section-head span {font-size:12px;color:var(--muted)}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card {
+  background:linear-gradient(145deg,rgba(24,34,57,.95),rgba(13,19,34,.95));
+  border:1px solid var(--border);border-radius:21px;padding:17px;
+  min-width:0;
+}
+.card h3 {margin:8px 0;font-size:16px}
+.card p {color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0}
+.zone {
+  min-height:155px;position:relative;overflow:hidden;cursor:pointer;
+  transition:transform .2s,border-color .2s;
+}
+.zone:active {transform:scale(.98)}
+.zone .zone-icon {font-size:28px}
+.zone .zone-number {font-size:10px;letter-spacing:2px;color:var(--accent2)}
+.zone:after {
+  content:"";position:absolute;width:100px;height:100px;border-radius:50%;
+  right:-30px;bottom:-45px;background:var(--glow,rgba(139,124,255,.2));
+  filter:blur(12px);
+}
+.zone button {position:relative;z-index:1;margin-top:10px}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat {padding:14px 10px;text-align:center}
+.stat strong {font-size:23px;display:block}
+.stat small {font-size:10px;color:var(--muted);letter-spacing:1px}
+.progress {height:8px;background:#252e45;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div {height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}
+.mission {display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px;background:rgba(255,255,255,.035);border-radius:14px}
+.mission input {accent-color:var(--accent2);width:19px;height:19px}
+.mission label {flex:1;font-size:13px}
+.mission small {color:var(--accent2);white-space:nowrap}
+.panel {display:none}
+.panel.active {display:block}
+.back {margin-bottom:18px}
+.field {
+  width:100%;background:#0b1120;color:white;border:1px solid var(--border);
+  padding:12px;border-radius:12px;margin:7px 0 12px;outline:none;
+}
+textarea.field {min-height:85px;resize:vertical}
+.actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.chatbox {
+  height:300px;overflow-y:auto;background:#090f1d;border:1px solid var(--border);
+  border-radius:16px;padding:12px;margin:14px 0;
+}
+.message {padding:11px 13px;border-radius:14px;margin:9px 0;max-width:90%;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.message.ai {background:#1b2540;color:#e8eaff}
+.message.user {background:#5147a5;margin-left:auto}
+.tag {
+  display:inline-block;background:rgba(37,224,194,.1);color:var(--accent2);
+  padding:6px 9px;border-radius:20px;font-size:11px;margin:3px;
+}
+.item-row {display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item-row strong {font-size:13px}
+.muted {color:var(--muted);font-size:12px}
+.exercise {padding:12px 0;border-bottom:1px solid var(--border)}
+.timer {font-size:54px;font-weight:900;text-align:center;padding:20px;color:var(--accent2)}
+.photo-preview {width:100%;max-height:240px;object-fit:contain;border-radius:15px;margin-top:10px;background:#080d18}
+.bottom-nav {
+  position:fixed;z-index:10;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-around;gap:3px;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(8,11,22,.94);backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);
+}
+.bottom-nav button {
+  border:0;background:none;color:var(--muted);font-size:10px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;
+}
+.bottom-nav button span {font-size:19px}
+.bottom-nav button.selected {color:var(--accent2)}
+.empty {text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.toast {
+  position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
+  background:#202b43;padding:12px 18px;border-radius:13px;
+  border:1px solid var(--border);display:none;z-index:20;font-size:13px;
+}
+@media(min-width:760px) {
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wide {grid-column:span 2}
+  .hero {padding:38px}
+  .app {padding-bottom:35px}
+  .bottom-nav {position:static;border:1px solid var(--border);border-radius:18px;margin-top:25px}
+}
+@media(max-width:420px) {
+  .app {padding-left:12px;padding-right:12px}
+  .hero {padding:20px}
+  .grid {gap:9px}
+  .card {padding:13px}
+  .bottom-nav button {font-size:9px}
+}
 </style>
 </head>
+
 <body>
-<div class="toast" id="toast"></div>
 <div class="app">
 <header>
- <div><div class="logo">STR<span>IDE</span></div><div class="version">VERSION 7.1 · AI EVOLUTION</div></div>
- <div class="avatar" id="avatar">S</div>
+  <div>
+    <div class="logo">STRIDE<span>.</span></div>
+    <div class="version">THE NEXT DIMENSION · 8.0</div>
+  </div>
+  <div class="header-right">
+    <div class="level-pill" id="levelPill">LEVEL 1</div>
+    <button class="icon-button" onclick="openPanel('profile')" aria-label="Profile">◉</button>
+  </div>
 </header>
 
-<main>
+<main id="home" class="panel active">
+  <section class="hero">
+    <div class="eyebrow">YOUR WORLD. YOUR PROGRESS.</div>
+    <h1>Welcome to your next dimension.</h1>
+    <p>Your fitness, style, goals, and personal growth come together in one world. Every move takes you forward.</p>
+    <button class="primary" onclick="openPanel('ai')">✦ Enter STRIDE AI</button>
+  </section>
 
-<section class="page active" id="home">
- <div class="hero">
-  <div class="eyebrow">Welcome to your world</div>
-  <h1>Your journey.<br>Your evolution.</h1>
-  <p>Fitness, fashion, personal goals, and your own AI assistant. Everything works together inside STRIDE.</p>
-  <div class="stats">
-   <div class="stat"><strong id="homeLevel">1</strong><small>Level</small></div>
-   <div class="stat"><strong id="homeXP">0</strong><small>XP</small></div>
-   <div class="stat"><strong id="homeWorkouts">0</strong><small>Workouts</small></div>
-  </div>
-  <div class="progress"><span id="homeProgress" style="width:0%"></span></div>
-  <div class="small muted" id="progressText">100 XP to next level</div>
- </div>
- <div class="section">
-  <div class="section-title"><h2>Meet STRIDE AI</h2><span class="tag">7.1 FEATURE</span></div>
-  <div class="ai-header">
-   <div class="row">
-    <div class="row" style="justify-content:flex-start">
-     <div class="ai-orb">✦</div>
-     <div><strong>STRIDE AI</strong><div class="small muted">Your personal assistant</div></div>
+  <section class="section">
+    <div class="section-head"><h2>Your progression</h2><span id="rankText">Rookie</span></div>
+    <div class="card">
+      <div class="item-row"><strong id="xpText">0 XP</strong><span class="muted" id="nextLevel">100 XP to next level</span></div>
+      <div class="progress"><div id="xpBar"></div></div>
+      <div class="muted">Keep completing missions to unlock new levels.</div>
     </div>
-    <button class="btn" onclick="showPage('ai')">Open AI →</button>
-   </div>
-   <p>Ask about outfits, workouts, goals, or your STRIDE journey.</p>
-  </div>
- </div>
- <div class="section">
-  <div class="section-title"><h2>Your STRIDE world</h2></div>
-  <div class="grid">
-   <div class="card tile"><div class="tile-icon">🏋️</div><div><h3>Fitness Hub</h3><p>Guided workouts and exercise library.</p><button class="btn secondary" onclick="showPage('fitness')">Explore</button></div></div>
-   <div class="card tile"><div class="tile-icon">👟</div><div><h3>Style Studio</h3><p>Wardrobe and outfit builder.</p><button class="btn secondary" onclick="showPage('style')">Explore</button></div></div>
-   <div class="card tile"><div class="tile-icon">🎯</div><div><h3>Quest Center</h3><p>Goals, XP, and achievements.</p><button class="btn secondary" onclick="showPage('quests')">Explore</button></div></div>
-   <div class="card tile"><div class="tile-icon">🌐</div><div><h3>Connected World</h3><p>Challenges and community posts.</p><button class="btn secondary" onclick="showPage('community')">Explore</button></div></div>
-  </div>
- </div>
- <div class="section"><div class="section-title"><h2>Daily mission</h2></div><div class="card" id="dailyMission"></div></div>
-</section>
+  </section>
 
-<section class="page" id="ai">
- <div class="section-title"><h2>✦ STRIDE AI</h2><span class="tag">AI HUB</span></div>
- <div class="ai-header">
-  <div class="row" style="justify-content:flex-start">
-   <div class="ai-orb">✦</div>
-   <div><h2>How can I help?</h2><div class="small muted">Your fitness and style assistant</div></div>
-  </div>
-  <p>Ask a question or choose a specialist below. STRIDE AI can use the information you've saved in this app.</p>
- </div>
- <div class="section">
-  <div class="section-title"><h2>Choose an AI specialist</h2></div>
-  <div class="grid">
-   <button class="card" onclick="aiPrompt('stylist')"><div class="tile"><div class="tile-icon">👕</div><div><h3>AI Stylist</h3><p>Outfit ideas from your wardrobe.</p></div></div></button>
-   <button class="card" onclick="aiPrompt('fitness')"><div class="tile"><div class="tile-icon">🏋️</div><div><h3>AI Fitness Coach</h3><p>Workout ideas and guidance.</p></div></div></button>
-   <button class="card" onclick="aiPrompt('quest')"><div class="tile"><div class="tile-icon">🎯</div><div><h3>AI Quest Planner</h3><p>Ideas for your next goals.</p></div></div></button>
-   <button class="card" onclick="aiPrompt('wardrobe')"><div class="tile"><div class="tile-icon">🧥</div><div><h3>Wardrobe Assistant</h3><p>Make more use of your clothes.</p></div></div></button>
-  </div>
- </div>
- <div class="section">
-  <div class="section-title"><h2>AI conversation</h2><button class="btn ghost" onclick="clearChat()">Clear</button></div>
-  <div class="chat-window" id="chatWindow"></div>
-  <div class="chat-input">
-   <input class="field" id="chatInput" placeholder="Ask STRIDE AI anything..." onkeydown="if(event.key==='Enter')sendChat()">
-   <button class="btn" onclick="sendChat()">Send</button>
-  </div>
-  <div class="quick-prompts">
-   <button onclick="askQuick('Give me an outfit idea')">Outfit idea</button>
-   <button onclick="askQuick('Suggest a workout')">Workout idea</button>
-   <button onclick="askQuick('Help me choose a quest')">Choose a quest</button>
-   <button onclick="askQuick('How am I progressing?')">My progress</button>
-  </div>
-  <p class="small muted">This prototype uses built-in responses, not a connected generative AI model.</p>
- </div>
- <div class="section">
-  <div class="section-title"><h2>AI outfit photo assistant</h2></div>
-  <div class="card">
-   <p>Upload a clothing image, preview it, and tell the assistant what you'd like help with. This prototype does not automatically identify objects in the photo.</p>
-   <input class="field" type="file" accept="image/*" id="aiPhoto" onchange="previewAIPhoto(event)">
-   <img id="aiPhotoPreview" class="photo" alt="Uploaded outfit preview">
-   <input class="field" id="aiPhotoQuestion" placeholder="What would you like help with?">
-   <button class="btn full" onclick="askAboutPhoto()">Ask STRIDE AI</button>
-  </div>
- </div>
- <div class="section">
-  <div class="section-title"><h2>Recent conversations</h2></div>
-  <div class="list" id="chatHistory"></div>
- </div>
-</section>
+  <section class="section">
+    <div class="section-head"><h2>Command Center</h2><span>CHOOSE YOUR DESTINATION</span></div>
+    <div class="grid">
+      <div class="card zone" style="--glow:rgba(37,224,194,.25)" onclick="openPanel('ai')">
+        <div class="zone-number">01 / INTELLIGENCE</div><div class="zone-icon">✦</div>
+        <h3>STRIDE AI</h3><p>Your personal assistant for style, fitness, and goals.</p>
+        <span class="tag">Explore →</span>
+      </div>
+      <div class="card zone" style="--glow:rgba(255,116,165,.25)" onclick="openPanel('style')">
+        <div class="zone-number">02 / STYLE UNIVERSE</div><div class="zone-icon">◈</div>
+        <h3>Style Studio</h3><p>Build outfits and organize your digital wardrobe.</p>
+        <span class="tag">Explore →</span>
+      </div>
+      <div class="card zone" style="--glow:rgba(80,150,255,.25)" onclick="openPanel('fitness')">
+        <div class="zone-number">03 / PERFORMANCE</div><div class="zone-icon">⌁</div>
+        <h3>Fitness World</h3><p>Guided workouts, exercise library, and training logs.</p>
+        <span class="tag">Explore →</span>
+      </div>
+      <div class="card zone" style="--glow:rgba(255,194,90,.25)" onclick="openPanel('quests')">
+        <div class="zone-number">04 / MISSIONS</div><div class="zone-icon">⚑</div>
+        <h3>Quest Dimension</h3><p>Complete challenges and earn experience.</p>
+        <span class="tag">Explore →</span>
+      </div>
+      <div class="card zone" style="--glow:rgba(150,115,255,.25)" onclick="openPanel('community')">
+        <div class="zone-number">05 / CONNECTION</div><div class="zone-icon">◎</div>
+        <h3>Community</h3><p>Personal challenges and a local activity board.</p>
+        <span class="tag">Explore →</span>
+      </div>
+      <div class="card zone" style="--glow:rgba(37,224,194,.2)" onclick="openPanel('profile')">
+        <div class="zone-number">06 / IDENTITY</div><div class="zone-icon">⬡</div>
+        <h3>Your Identity</h3><p>Personalize your profile and your STRIDE world.</p>
+        <span class="tag">Explore →</span>
+      </div>
+    </div>
+  </section>
 
-<section class="page" id="fitness">
- <div class="section-title"><h2>🏋️ Fitness Hub</h2></div>
- <div class="hero"><div class="eyebrow">Move with purpose</div><h1>Find your rhythm.</h1><p>Choose a guided workout, explore exercises, or ask STRIDE AI for an idea.</p><button class="btn" onclick="aiPrompt('fitness')">Ask AI Coach</button></div>
- <div class="section"><div class="section-title"><h2>Guided workouts</h2></div><div class="grid" id="guidedList"></div></div>
- <div class="section"><div class="section-title"><h2>Workout timer</h2></div><div class="card"><div class="timer" id="timerDisplay">00:00</div><div class="row"><button class="btn" onclick="startTimer()">Start</button><button class="btn secondary" onclick="pauseTimer()">Pause</button><button class="btn ghost" onclick="resetTimer()">Reset</button></div></div></div>
- <div class="section"><div class="section-title"><h2>Exercise library</h2></div><input class="field" id="exerciseSearch" placeholder="Search exercises..." oninput="renderExercises()"><div class="list" id="exerciseList"></div></div>
- <div class="section"><div class="section-title"><h2>Log a workout</h2></div><div class="card"><label>Workout name</label><input class="field" id="workoutName" placeholder="My workout"><label>Workout type</label><select class="field" id="workoutType"><option>Full body</option><option>Upper body</option><option>Lower body</option><option>Cardio</option><option>Core</option><option>Mobility</option></select><label>Duration in minutes</label><input class="field" id="workoutDuration" type="number" min="1" value="20"><button class="btn full" onclick="logWorkout()">Save workout · +30 XP</button></div></div>
- <div class="section"><div class="section-title"><h2>Workout history</h2></div><div class="list" id="workoutHistory"></div></div>
-</section>
+  <section class="section">
+    <div class="section-head"><h2>Daily mission control</h2><span>YOUR NEXT STEPS</span></div>
+    <div class="card" id="homeMissions"></div>
+  </section>
 
-<section class="page" id="style">
- <div class="section-title"><h2>👟 Style Studio</h2></div>
- <div class="hero"><div class="eyebrow">Your wardrobe, your rules</div><h1>Build your look.</h1><p>Save your clothing, mix outfits, and ask STRIDE AI for ideas.</p><button class="btn" onclick="aiPrompt('stylist')">Ask AI Stylist</button></div>
- <div class="section"><div class="section-title"><h2>Outfit Scanner</h2></div>
-  <div class="card"><p>Upload a clothing photo and enter its details to save it to your wardrobe.</p><input class="field" type="file" id="scannerFile" accept="image/*" onchange="previewClothing(event)"><img class="photo" id="scannerPreview" alt="Clothing preview"><label>Item name</label><input class="field" id="itemName" placeholder="Blue jacket"><label>Category</label><select class="field" id="itemCategory"><option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option><option>Other</option></select><label>Color</label><input class="field" id="itemColor" placeholder="Blue"><button class="btn full" onclick="addClothing()">Add to wardrobe</button></div>
- </div>
- <div class="section"><div class="section-title"><h2>Digital wardrobe</h2><span class="tag" id="wardrobeCount">0 ITEMS</span></div><select class="field" id="wardrobeFilter" onchange="renderWardrobe()"><option>All</option><option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option><option>Other</option></select><div class="wardrobe-grid" id="wardrobeGrid"></div></div>
- <div class="section"><div class="section-title"><h2>Outfit builder</h2></div><div class="card"><label>Top</label><select class="field" id="outfitTop"></select><label>Bottom</label><select class="field" id="outfitBottom"></select><label>Shoes</label><select class="field" id="outfitShoes"></select><label>Extra</label><select class="field" id="outfitExtra"></select><button class="btn full" onclick="saveOutfit()">Save outfit</button><div class="item" id="outfitResult" style="margin-top:10px">Your look will appear here.</div></div></div>
- <div class="section"><div class="section-title"><h2>Saved outfits</h2></div><div class="list" id="savedOutfits"></div></div>
-</section>
-
-<section class="page" id="quests">
- <div class="section-title"><h2>🎯 Quest Center</h2></div>
- <div class="hero"><div class="eyebrow">Every step counts</div><h1>Level up your journey.</h1><p>Complete activities and collect XP. Ask STRIDE AI for ideas about your next goal.</p><button class="btn" onclick="aiPrompt('quest')">Ask AI Quest Planner</button><div class="stats"><div class="stat"><strong id="questXP">0</strong><small>XP</small></div><div class="stat"><strong id="questLevel">1</strong><small>Level</small></div><div class="stat"><strong id="questDone">0</strong><small>Quests</small></div></div></div>
- <div class="section"><div class="section-title"><h2>Available quests</h2></div><div class="list" id="questList"></div></div>
- <div class="section"><div class="section-title"><h2>Achievements</h2></div><div class="grid" id="achievementList"></div></div>
-</section>
-
-<section class="page" id="community">
- <div class="section-title"><h2>🌐 Connected World</h2></div>
- <div class="hero"><div class="eyebrow">Grow together</div><h1>Your world is bigger.</h1><p>Try community-style challenges and share updates. Posts are saved locally on this device in this prototype.</p></div>
- <div class="section"><div class="section-title"><h2>Challenges</h2></div><div class="grid" id="challengeList"></div></div>
- <div class="section"><div class="section-title"><h2>Community feed</h2></div><div class="card"><textarea class="field" id="postText" placeholder="Share a goal or a win..." rows="3"></textarea><button class="btn full" onclick="publishPost()">Publish update</button></div><div class="list" id="feed" style="margin-top:12px"></div></div>
-</section>
-
-<section class="page" id="profile">
- <div class="section-title"><h2>⚙️ Profile & Settings</h2></div>
- <div class="card"><div class="avatar" id="profileAvatar" style="width:60px;height:60px">S</div><label>Display name</label><input class="field" id="profileName" placeholder="Your name"><label>About you</label><textarea class="field" id="profileBio" rows="3"></textarea><button class="btn full" onclick="saveProfile()">Save profile</button></div>
- <div class="section"><div class="section-title"><h2>Personalize</h2></div><div class="card"><div class="row"><button class="btn" style="background:#8978ff" onclick="setTheme('#8978ff')">Purple</button><button class="btn" style="background:#28bfa8" onclick="setTheme('#28bfa8')">Teal</button><button class="btn" style="background:#ed906d" onclick="setTheme('#ed906d')">Coral</button><button class="btn" style="background:#5599f3" onclick="setTheme('#5599f3')">Blue</button></div></div></div>
- <div class="section"><div class="section-title"><h2>Data management</h2></div><div class="card"><p>Your information is stored in this browser. Export a backup before clearing browser data.</p><div class="actions"><button class="btn secondary" onclick="exportData()">Export data</button><label class="btn secondary">Import data<input type="file" hidden accept="application/json" onchange="importData(event)"></label></div><button class="btn danger full" style="margin-top:14px" onclick="resetData()">Reset data</button></div></div>
- <div class="section"><div class="card"><h3>STRIDE 7.1 · AI Evolution</h3><p>Built-in AI-style assistance is rule-based in this prototype. Real generative AI, automatic image recognition, live community, and cloud accounts require secure service connections.</p></div></div>
-</section>
-
+  <section class="section">
+    <div class="section-head"><h2>Your activity</h2><span>ALL-TIME</span></div>
+    <div class="stats">
+      <div class="card stat"><strong id="workoutCount">0</strong><small>WORKOUTS</small></div>
+      <div class="card stat"><strong id="wardrobeCount">0</strong><small>WARDROBE</small></div>
+      <div class="card stat"><strong id="questCount">0</strong><small>QUESTS DONE</small></div>
+    </div>
+  </section>
 </main>
-</div>
 
-<nav class="nav">
-<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
-<button data-page="ai" onclick="showPage('ai')"><span>✦</span>AI</button>
-<button data-page="fitness" onclick="showPage('fitness')"><span>🏋️</span>Fitness</button>
-<button data-page="style" onclick="showPage('style')"><span>👟</span>Style</button>
-<button data-page="quests" onclick="showPage('quests')"><span>🎯</span>Quests</button>
-<button data-page="community" onclick="showPage('community')"><span>🌐</span>World</button>
-<button data-page="profile" onclick="showPage('profile')"><span>⚙️</span>Profile</button>
+<!-- AI -->
+<section id="ai" class="panel">
+  <button class="secondary back" onclick="openPanel('home')">← Command Center</button>
+  <div class="eyebrow">STRIDE INTELLIGENCE SYSTEM</div>
+  <h1>Meet STRIDE AI.</h1>
+  <p class="muted">Your built-in guide for training, outfits, wardrobe organization, and personal quests.</p>
+  <div class="grid">
+    <div class="card" onclick="quickAI('Give me an outfit idea using my wardrobe.')"><div class="zone-icon">◈</div><h3>AI Stylist</h3><p>Get outfit inspiration.</p></div>
+    <div class="card" onclick="quickAI('Suggest a beginner-friendly workout.')"><div class="zone-icon">⌁</div><h3>Fitness Coach</h3><p>Find a workout to try.</p></div>
+    <div class="card" onclick="quickAI('Help me plan my goals for today.')"><div class="zone-icon">⚑</div><h3>Quest Guide</h3><p>Plan your next steps.</p></div>
+  </div>
+  <div class="card section">
+    <div class="item-row"><h3>AI conversation</h3><span class="tag">STRIDE ASSISTANT</span></div>
+    <div class="chatbox" id="chatbox"></div>
+    <form onsubmit="sendChat(event)">
+      <input class="field" id="chatInput" placeholder="Ask STRIDE anything..." autocomplete="off">
+      <button class="primary" type="submit">Send message ↗</button>
+    </form>
+    <p class="muted">This prototype uses built-in responses and your locally saved app data. It is not connected to a live AI service.</p>
+  </div>
+</section>
+
+<!-- STYLE -->
+<section id="style" class="panel">
+  <button class="secondary back" onclick="openPanel('home')">← Command Center</button>
+  <div class="eyebrow">STYLE UNIVERSE</div><h1>Your Style Studio.</h1>
+  <p class="muted">Create a digital wardrobe, preview outfit photos, and build combinations.</p>
+
+  <div class="card section">
+    <h3>Outfit Scanner</h3>
+    <p>Add a photo to preview it in your style studio. You can enter the garment details yourself.</p>
+    <input class="field" type="file" id="scanFile" accept="image/*" onchange="previewPhoto(event)">
+    <img id="photoPreview" class="photo-preview" style="display:none" alt="Selected outfit preview">
+    <label class="muted">What item is this?</label>
+    <input class="field" id="scanName" placeholder="e.g. Black hoodie">
+    <select class="field" id="scanType">
+      <option>Tops</option><option>Bottoms</option><option>Shoes</option><option>Outerwear</option><option>Accessories</option>
+    </select>
+    <input class="field" id="scanColor" placeholder="Color">
+    <button class="primary" onclick="addWardrobeItem()">＋ Add to wardrobe</button>
+  </div>
+
+  <div class="section-head"><h2>Digital wardrobe</h2><span id="wardrobeLabel">0 ITEMS</span></div>
+  <div class="grid" id="wardrobeList"></div>
+
+  <div class="card section">
+    <h3>Outfit Builder</h3>
+    <p>Choose items from your wardrobe to create a saved combination.</p>
+    <input class="field" id="outfitName" placeholder="Name your outfit">
+    <div id="outfitChoices"></div>
+    <button class="primary" onclick="saveOutfit()">Save outfit</button>
+  </div>
+  <div class="section-head"><h2>Saved outfits</h2></div>
+  <div id="outfitList" class="grid"></div>
+</section>
+
+<!-- FITNESS -->
+<section id="fitness" class="panel">
+  <button class="secondary back" onclick="openPanel('home')">← Command Center</button>
+  <div class="eyebrow">PERFORMANCE DIMENSION</div><h1>Fitness World.</h1>
+  <p class="muted">Choose a guided session, explore exercises, or create your own workout.</p>
+
+  <div class="grid">
+    <div class="card"><div class="zone-icon">⚡</div><h3>Quick Start</h3><p>A short movement session.</p><button class="primary" onclick="startWorkout('Quick Start',5)">Start</button></div>
+    <div class="card"><div class="zone-icon">◉</div><h3>Mobility Flow</h3><p>A gentle mobility session.</p><button class="primary" onclick="startWorkout('Mobility Flow',8)">Start</button></div>
+    <div class="card"><div class="zone-icon">⬡</div><h3>Core Basics</h3><p>A beginner-friendly core session.</p><button class="primary" onclick="startWorkout('Core Basics',6)">Start</button></div>
+  </div>
+
+  <div class="card section">
+    <h3>Guided workout timer</h3>
+    <div class="timer" id="timerDisplay">00:00</div>
+    <p class="muted" id="timerStatus" style="text-align:center">Choose a guided workout to begin.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="primary" onclick="toggleTimer()" id="timerButton">Start timer</button>
+      <button class="secondary" onclick="resetTimer()">Reset</button>
+      <button class="secondary" onclick="finishWorkout()">Finish session</button>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h3>Create your own workout</h3>
+    <input class="field" id="customWorkoutName" placeholder="Workout name">
+    <input class="field" id="customWorkoutMinutes" type="number" min="1" max="180" placeholder="Duration in minutes">
+    <button class="primary" onclick="startCustomWorkout()">Start custom workout</button>
+  </div>
+
+  <div class="card section">
+    <h3>Exercise library</h3>
+    <div id="exerciseList"></div>
+  </div>
+  <div class="card section">
+    <h3>Workout history</h3><div id="workoutHistory"></div>
+  </div>
+</section>
+
+<!-- QUESTS -->
+<section id="quests" class="panel">
+  <button class="secondary back" onclick="openPanel('home')">← Command Center</button>
+  <div class="eyebrow">QUEST DIMENSION</div><h1>Your missions await.</h1>
+  <p class="muted">Small steps add up. Complete missions to earn XP and unlock higher levels.</p>
+  <div class="card">
+    <div class="item-row"><strong>Current level</strong><strong id="questLevel">1</strong></div>
+    <div class="progress"><div id="questProgress"></div></div>
+    <div class="muted" id="questXP">0 XP earned</div>
+  </div>
+  <div class="section-head section"><h2>Daily missions</h2><span>COMPLETE TO EARN XP</span></div>
+  <div class="card" id="questList"></div>
+  <div class="section-head section"><h2>Achievements</h2></div>
+  <div class="grid" id="achievements"></div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="panel">
+  <button class="secondary back" onclick="openPanel('home')">← Command Center</button>
+  <div class="eyebrow">CONNECTION DIMENSION</div><h1>Community Hub.</h1>
+  <p class="muted">A local prototype space for personal challenges and community-style updates.</p>
+  <div class="grid">
+    <div class="card"><div class="zone-icon">🏁</div><h3>Consistency challenge</h3><p>Set a goal to make time for movement throughout your week.</p><button class="primary" onclick="joinChallenge('Consistency challenge')">Join challenge</button></div>
+    <div class="card"><div class="zone-icon">◈</div><h3>Style challenge</h3><p>Create a new outfit combination from your wardrobe.</p><button class="primary" onclick="joinChallenge('Style challenge')">Join challenge</button></div>
+    <div class="card"><div class="zone-icon">⚑</div><h3>Personal growth</h3><p>Choose one meaningful goal to work toward.</p><button class="primary" onclick="joinChallenge('Personal growth')">Join challenge</button></div>
+  </div>
+  <div class="card section">
+    <h3>Your challenge board</h3><div id="challengeList"></div>
+  </div>
+  <div class="card section">
+    <h3>Share a progress update</h3>
+    <textarea class="field" id="communityPost" placeholder="Write a positive update about your progress..."></textarea>
+    <button class="primary" onclick="addPost()">Post update</button>
+    <div id="communityFeed"></div>
+  </div>
+  <p class="muted">Community posts and challenges are stored only on this device. There are no live users or online sharing in this prototype.</p>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="panel">
+  <button class="secondary back" onclick="openPanel('home')">← Command Center</button>
+  <div class="eyebrow">YOUR IDENTITY</div><h1>Personalize STRIDE.</h1>
+  <div class="card">
+    <h3>Your profile</h3>
+    <input class="field" id="profileName" placeholder="Your display name">
+    <input class="field" id="profileGoal" placeholder="Your main goal">
+    <button class="primary" onclick="saveProfile()">Save profile</button>
+  </div>
+  <div class="card section">
+    <h3>Choose your world theme</h3>
+    <div class="actions">
+      <button class="secondary" onclick="setTheme('#8b7cff','#25e0c2')">Neon Pulse</button>
+      <button class="secondary" onclick="setTheme('#4da3ff','#a5d8ff')">Cyber Blue</button>
+      <button class="secondary" onclick="setTheme('#ff79ae','#ffc078')">Solar Pink</button>
+      <button class="secondary" onclick="setTheme('#9bdb75','#25e0c2')">Emerald</button>
+    </div>
+  </div>
+  <div class="card section">
+    <h3>Data and progress</h3>
+    <p>Export your STRIDE data or restore it later on this device.</p>
+    <div class="actions">
+      <button class="primary" onclick="exportData()">Export data</button>
+      <label class="secondary">Import data<input type="file" accept="application/json" onchange="importData(event)" hidden></label>
+    </div>
+    <button class="danger" style="margin-top:15px" onclick="resetData()">Reset all app data</button>
+  </div>
+</section>
+
+<nav class="bottom-nav">
+  <button class="selected" data-panel="home" onclick="openPanel('home')"><span>⌂</span>Home</button>
+  <button data-panel="ai" onclick="openPanel('ai')"><span>✦</span>AI</button>
+  <button data-panel="style" onclick="openPanel('style')"><span>◈</span>Style</button>
+  <button data-panel="fitness" onclick="openPanel('fitness')"><span>⌁</span>Fitness</button>
+  <button data-panel="quests" onclick="openPanel('quests')"><span>⚑</span>Quests</button>
 </nav>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const KEY="stride71";
-const defaults={
-xp:0,workouts:[],wardrobe:[],outfits:[],questsDone:[],
-posts:[],chat:[],challengeDone:[],activity:[],
-profile:{name:"",bio:""},accent:"#8978ff",timerSeconds:0
-};
-let data=loadData(),timerInterval=null,scannerImage="",aiImage="";
-function loadData(){
- try{
-  const saved=localStorage.getItem(KEY);
-  if(saved)return {...defaults,...JSON.parse(saved)};
-  for(const k of ["stride70","stride69","stride68"]){
-   const old=localStorage.getItem(k);
-   if(old){const d=JSON.parse(old);return {...defaults,...d,chat:d.chat||[]}}
-  }
- }catch(e){console.warn(e)}
- return JSON.parse(JSON.stringify(defaults));
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function toast(s){const e=document.getElementById("toast");e.textContent=s;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function level(){return Math.floor(data.xp/100)+1}
-function activity(s){data.activity.unshift({text:s,date:new Date().toLocaleDateString()});data.activity=data.activity.slice(0,10)}
-function award(n,why){data.xp+=n;activity(why+" · +"+n+" XP");save();renderAll();toast("+"+n+" XP earned")}
-function showPage(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- window.scrollTo({top:0,behavior:"smooth"});
-}
-const exerciseData=[
- ["Bodyweight squat","Lower body","Beginner"],["Wall push-up","Upper body","Beginner"],
- ["Incline push-up","Upper body","Beginner"],["Glute bridge","Lower body","Beginner"],
- ["Bird dog","Core","Beginner"],["Dead bug","Core","Beginner"],
- ["March in place","Cardio","Beginner"],["Standing calf raise","Lower body","Beginner"],
- ["Reverse lunge","Lower body","Intermediate"],["Plank","Core","Intermediate"],
- ["Step-up","Cardio","Beginner"],["Arm circles","Mobility","Beginner"],
- ["Cat-cow stretch","Mobility","Beginner"],["Standing side stretch","Mobility","Beginner"],
- ["Shoulder taps","Core","Intermediate"]
-];
-const guided=[
- {name:"Full Body Starter",type:"Full body",minutes:15,moves:["March in place","Bodyweight squat","Wall push-up","Glute bridge"]},
- {name:"Core & Stability",type:"Core",minutes:12,moves:["Dead bug","Bird dog","Plank"]},
- {name:"Lower Body Basics",type:"Lower body",minutes:18,moves:["Bodyweight squat","Reverse lunge","Glute bridge"]},
- {name:"Mobility Reset",type:"Mobility",minutes:10,moves:["Arm circles","Cat-cow stretch","Standing side stretch"]},
- {name:"Cardio Break",type:"Cardio",minutes:12,moves:["March in place","Step-up"]},
- {name:"Upper Body Basics",type:"Upper body",minutes:15,moves:["Wall push-up","Incline push-up","Arm circles"]}
-];
-const quests=[
- {id:"first",title:"Start your journey",desc:"Complete your first workout.",xp:50,check:()=>data.workouts.length>=1},
- {id:"wardrobe",title:"Build your style",desc:"Add a wardrobe item.",xp:30,check:()=>data.wardrobe.length>=1},
- {id:"look",title:"Create a look",desc:"Save an outfit.",xp:40,check:()=>data.outfits.length>=1},
- {id:"three",title:"Keep moving",desc:"Complete three workouts.",xp:60,check:()=>data.workouts.length>=3},
- {id:"social",title:"Say hello",desc:"Publish a community update.",xp:25,check:()=>data.posts.length>=1}
-];
-function renderHome(){
- document.getElementById("homeLevel").textContent=level();
- document.getElementById("homeXP").textContent=data.xp;
- document.getElementById("homeWorkouts").textContent=data.workouts.length;
- document.getElementById("homeProgress").style.width=(data.xp%100)+"%";
- document.getElementById("progressText").textContent=(100-data.xp%100)+" XP to next level";
- const q=quests.find(q=>!data.questsDone.includes(q.id));
- document.getElementById("dailyMission").innerHTML=q?`<h3>${q.title}</h3><p>${q.desc}</p><span class="tag">+${q.xp} XP</span><button class="btn secondary full" style="margin-top:12px" onclick="showPage('quests')">View quest</button>`:"<h3>All current quests completed!</h3><p>Great progress. Keep exploring your STRIDE world.</p>";
-}
-function renderGuided(){
- document.getElementById("guidedList").innerHTML=guided.map((w,i)=>`<div class="card"><div class="eyebrow">${w.minutes} MIN · ${w.type}</div><h3>${w.name}</h3><p>${w.moves.join(" · ")}</p><button class="btn full" onclick="startGuided(${i})">Start session</button></div>`).join("");
-}
-function startGuided(i){const w=guided[i];document.getElementById("timerStatus")?.textContent;resetTimer();startTimer();toast(w.name+" started")}
-function renderExercises(){
- const q=(document.getElementById("exerciseSearch")?.value||"").toLowerCase();
- document.getElementById("exerciseList").innerHTML=exerciseData.filter(e=>e.join(" ").toLowerCase().includes(q)).map(e=>`<div class="item"><strong>${e[0]}</strong><p>${e[1]} · ${e[2]}</p></div>`).join("")||'<div class="empty">No exercises found.</div>';
-}
-function logWorkout(){
- const name=document.getElementById("workoutName").value.trim()||"My workout";
- const type=document.getElementById("workoutType").value;
- const duration=Math.max(1,Math.min(300,Number(document.getElementById("workoutDuration").value)||1));
- data.workouts.unshift({name,type,duration,date:new Date().toLocaleDateString()});
- award(30,"Completed "+name);renderWorkoutHistory();
-}
-function renderWorkoutHistory(){document.getElementById("workoutHistory").innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="item"><strong>${esc(w.name)}</strong><p>${esc(w.type)} · ${w.duration} min · ${w.date}</p></div>`).join(""):'<div class="empty">Your workouts will appear here.</div>'}
-function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{data.timerSeconds++;updateTimer()},1000)}
-function pauseTimer(){clearInterval(timerInterval);timerInterval=null}
-function resetTimer(){pauseTimer();data.timerSeconds=0;updateTimer()}
-function updateTimer(){const s=data.timerSeconds||0;document.getElementById("timerDisplay").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function previewClothing(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{scannerImage=r.result;const img=document.getElementById("scannerPreview");img.src=scannerImage;img.style.display="block"};r.readAsDataURL(f)}
-function addClothing(){
- const name=document.getElementById("itemName").value.trim();if(!name){toast("Enter an item name");return}
- data.wardrobe.unshift({id:Date.now(),name,category:document.getElementById("itemCategory").value,color:document.getElementById("itemColor").value,image:scannerImage});
- scannerImage="";document.getElementById("scannerPreview").style.display="none";
- document.getElementById("itemName").value="";document.getElementById("itemColor").value="";
- award(10,"Added "+name+" to wardrobe");renderWardrobe();
-}
-function renderWardrobe(){
- const f=document.getElementById("wardrobeFilter")?.value||"All";
- const items=data.wardrobe.filter(x=>f==="All"||x.category===f);
- document.getElementById("wardrobeCount").textContent=data.wardrobe.length+" ITEMS";
- document.getElementById("wardrobeGrid").innerHTML=items.length?items.map(x=>`<div class="clothing">${x.image?`<img src="${x.image}" alt="${esc(x.name)}">`:'<div style="height:120px;display:grid;place-items:center;font-size:35px">👕</div>'}<h3>${esc(x.name)}</h3><p>${esc(x.category)} · ${esc(x.color)}</p><button class="btn danger full" onclick="deleteClothing(${x.id})">Remove</button></div>`).join(""):'<div class="empty" style="grid-column:1/-1">Your wardrobe is waiting for its first item.</div>';
- renderSelects();
-}
-function deleteClothing(id){if(!confirm("Remove this item?"))return;data.wardrobe=data.wardrobe.filter(x=>x.id!==id);save();renderAll()}
-function renderSelects(){
- [["outfitTop","Tops"],["outfitBottom","Bottoms"],["outfitShoes","Shoes"],["outfitExtra",null]].forEach(([id,cat])=>{
- const e=document.getElementById(id);if(!e)return;
- e.innerHTML='<option value="">Choose item</option>'+data.wardrobe.filter(x=>!cat||x.category===cat).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");
- });
-}
-function saveOutfit(){
- const ids=["outfitTop","outfitBottom","outfitShoes","outfitExtra"].map(id=>Number(document.getElementById(id).value)).filter(Boolean);
- if(!ids.length){toast("Choose at least one item");return}
- const pieces=ids.map(id=>data.wardrobe.find(x=>x.id===id)).filter(Boolean);
- data.outfits.unshift({id:Date.now(),pieces:ids,date:new Date().toLocaleDateString()});
- document.getElementById("outfitResult").textContent="Saved: "+pieces.map(x=>x.name).join(" + ");
- award(15,"Saved a new outfit");renderSavedOutfits();
-}
-function renderSavedOutfits(){document.getElementById("savedOutfits").innerHTML=data.outfits.length?data.outfits.map(o=>`<div class="item"><strong>✨ Saved outfit</strong><p>${o.pieces.map(id=>data.wardrobe.find(x=>x.id===id)?.name||"Removed item").map(esc).join(" · ")}</p><small class="muted">${o.date}</small></div>`).join(""):'<div class="empty">No saved outfits yet.</div>'}
-function renderQuests(){
- document.getElementById("questXP").textContent=data.xp;
- document.getElementById("questLevel").textContent=level();
- document.getElementById("questDone").textContent=data.questsDone.length;
- document.getElementById("questList").innerHTML=quests.map(q=>{const done=data.questsDone.includes(q.id);return `<div class="item"><div class="item-top"><strong>${done?"✓ ":""}${q.title}</strong><span class="tag">+${q.xp} XP</span></div><p>${q.desc}</p>${done?"<span class='small muted'>Completed</span>":`<button class="btn secondary" onclick="completeQuest('${q.id}')">Claim quest</button>`}</div>`}).join("");
- const ach=[["🏁","First workout",data.workouts.length>=1],["👕","Style starter",data.wardrobe.length>=1],["✨","Look creator",data.outfits.length>=1],["🔥","Three workouts",data.workouts.length>=3],["🌐","Community voice",data.posts.length>=1]];
- document.getElementById("achievementList").innerHTML=ach.map(a=>`<div class="card"><div style="font-size:25px">${a[0]}</div><h3>${a[1]} ${a[2]?"✓":"🔒"}</h3></div>`).join("");
-}
-function completeQuest(id){const q=quests.find(x=>x.id===id);if(!q||data.questsDone.includes(id))return;if(!q.check()){toast("Complete the activity first");return}data.questsDone.push(id);award(q.xp,"Completed quest: "+q.title)}
-function renderCommunity(){
- const ch=[["move","Move More","Complete a workout.",25,()=>data.workouts.length>0],["style","Style Explorer","Add a wardrobe item.",15,()=>data.wardrobe.length>0],["look","Create a Look","Save an outfit.",20,()=>data.outfits.length>0]];
- document.getElementById("challengeList").innerHTML=ch.map(c=>`<div class="card"><h3>${c[1]}</h3><p>${c[2]}</p><span class="tag">+${c[3]} XP</span><button class="btn secondary full" style="margin-top:12px" onclick="challenge('${c[0]}')">Complete</button></div>`).join("");
- document.getElementById("feed").innerHTML=data.posts.length?data.posts.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.text)}</p><small class="muted">${p.date}</small></div>`).join(""):'<div class="empty">No updates yet.</div>';
-}
-function challenge(id){const c={move:[25,()=>data.workouts.length],style:[15,()=>data.wardrobe.length],look:[20,()=>data.outfits.length]}[id];if(data.challengeDone.includes(id)){toast("Already completed");return}if(!c[1]()){toast("Complete the related activity first");return}data.challengeDone.push(id);award(c[0],"Completed community challenge")}
-function publishPost(){const text=document.getElementById("postText").value.trim();if(!text){toast("Write an update first");return}data.posts.unshift({name:data.profile.name||"STRIDE member",text,date:new Date().toLocaleDateString()});document.getElementById("postText").value="";award(10,"Published a community update");renderCommunity()}
+const STORAGE_KEY = "stride80";
+const oldKeys = ["stride71","stride70","stride69","stride68"];
 
-/* STRIDE AI — built-in contextual assistant */
-function addMessage(role,text){
- data.chat.push({role,text,time:new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})});
- data.chat=data.chat.slice(-60);save();renderChat();
+const defaultData = {
+  xp:0,
+  wardrobe:[],
+  outfits:[],
+  workouts:[],
+  questsDone:[],
+  challenges:[],
+  posts:[],
+  chat:[],
+  profile:{name:"",goal:""},
+  theme:{accent:"#8b7cff",accent2:"#25e0c2"}
+};
+
+let data = loadData();
+let timerSeconds = 0;
+let timerInterval = null;
+let timerRunning = false;
+let activeWorkout = "";
+
+const missions = [
+  {id:"move",name:"Make time for movement",xp:30},
+  {id:"style",name:"Create an outfit combination",xp:25},
+  {id:"goal",name:"Write down one personal goal",xp:20},
+  {id:"explore",name:"Explore a STRIDE feature",xp:15}
+];
+
+const exercises = [
+  ["March in place","A simple way to get moving."],
+  ["Bodyweight squats","Practice a comfortable range of motion."],
+  ["Wall push-ups","A supported upper-body movement."],
+  ["Standing knee raises","A simple coordination exercise."],
+  ["Shoulder rolls","Gentle shoulder mobility."],
+  ["Standing side bends","Gentle side-body mobility."],
+  ["Bird dog","A controlled stability movement."],
+  ["Glute bridges","A basic floor-based movement."]
+];
+
+function loadData() {
+  try {
+    let saved = localStorage.getItem(STORAGE_KEY);
+    if(saved) return {...structuredClone(defaultData),...JSON.parse(saved)};
+    for(const key of oldKeys) {
+      const old = localStorage.getItem(key);
+      if(old) {
+        const parsed = JSON.parse(old);
+        const migrated = {...structuredClone(defaultData),...parsed};
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));
+        return migrated;
+      }
+    }
+  } catch(e) { console.warn("Could not load saved STRIDE data",e); }
+  return structuredClone(defaultData);
 }
-function renderChat(){
- const box=document.getElementById("chatWindow");
- if(!data.chat.length)data.chat=[{role:"ai",text:"Welcome to STRIDE AI! ✦\\n\\nI can help you explore your wardrobe, find a workout idea, plan quests, and understand your STRIDE progress. What would you like to work on?"}];
- box.innerHTML=data.chat.map(m=>`<div class="message ${m.role}">${esc(m.text)}</div>`).join("");
- box.scrollTop=box.scrollHeight;
- document.getElementById("chatHistory").innerHTML=data.chat.filter(m=>m.role==="user").slice(-5).reverse().map(m=>`<div class="item">${esc(m.text)}</div>`).join("")||'<div class="empty">Your conversations will appear here.</div>';
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  renderAll();
 }
-function sendChat(){
- const input=document.getElementById("chatInput"),text=input.value.trim();if(!text)return;
- input.value="";addMessage("user",text);
- setTimeout(()=>addMessage("ai",getAIResponse(text)),180);
+
+function toast(message) {
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(toast.timeout);
+  toast.timeout=setTimeout(()=>el.style.display="none",2200);
 }
-function askQuick(text){document.getElementById("chatInput").value=text;sendChat()}
-function aiPrompt(type){
- showPage("ai");
- const prompts={
- stylist:"Act as my STRIDE AI Stylist. Suggest an outfit using my wardrobe.",
- fitness:"Act as my STRIDE AI Fitness Coach. Suggest a balanced beginner-friendly workout.",
- quest:"Act as my STRIDE AI Quest Planner. Suggest my next achievable goals.",
- wardrobe:"Help me make better use of my digital wardrobe."
- };
- document.getElementById("chatInput").value=prompts[type]||"Help me with STRIDE.";
- sendChat();
+
+function openPanel(id) {
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".bottom-nav button").forEach(b=>{
+    b.classList.toggle("selected",b.dataset.panel===id);
+  });
+  renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function getAIResponse(input){
- const t=input.toLowerCase();
- const items=data.wardrobe;
- const tops=items.filter(x=>x.category==="Tops");
- const bottoms=items.filter(x=>x.category==="Bottoms");
- const shoes=items.filter(x=>x.category==="Shoes");
- const pick=a=>a.length?a[Math.floor(Math.random()*a.length)].name:"a piece you already own";
- if(/hello|hi |hey|what's up/.test(t))return "Hello! ✦ I'm STRIDE AI. I can help with your style, workouts, quests, and progress. What are you interested in today?";
- if(/outfit|stylist|style|clothes|wear|look/.test(t)){
-  if(!items.length)return "Let's build your style! Your wardrobe is empty right now. Open Style Studio, add a few clothing items, and come back. I'll use those items to suggest combinations.";
-  return "✦ YOUR STRIDE OUTFIT IDEA\\n\\nTop: "+pick(tops)+"\\nBottom: "+pick(bottoms)+"\\nShoes: "+pick(shoes)+"\\n\\nTry this combination and adjust it to your own taste. Your style should feel like you.";
- }
- if(/workout|fitness|exercise|train|move|gym/.test(t)){
-  const w=guided[Math.floor(Math.random()*guided.length)];
-  return "✦ STRIDE FITNESS COACH\\n\\nTry: "+w.name+"\\nDuration: about "+w.minutes+" minutes\\nFocus: "+w.type+"\\n\\nExercises: "+w.moves.join(", ")+".\\n\\nTake breaks when you need them, and choose movements that feel comfortable. You can find this session in Fitness Hub.";
- }
- if(/quest|goal|challenge|next step/.test(t)){
-  const q=quests.find(q=>!data.questsDone.includes(q.id));
-  return q?"✦ YOUR NEXT QUEST\\n\\n"+q.title+"\\n"+q.desc+"\\nReward: "+q.xp+" XP\\n\\nOpen Quest Center to see your available goals.":"You've completed all the current quests! Try adding a new wardrobe item, logging a workout, or saving an outfit.";
- }
- if(/progress|level|xp|how am i doing/.test(t)){
-  return "✦ YOUR STRIDE PROGRESS\\n\\nLevel: "+level()+"\\nXP: "+data.xp+"\\nWorkouts: "+data.workouts.length+"\\nWardrobe items: "+data.wardrobe.length+"\\nSaved outfits: "+data.outfits.length+"\\nQuests completed: "+data.questsDone.length+"\\n\\nYou're building your STRIDE journey one step at a time.";
- }
- if(/wardrobe|closet/.test(t))return "Your digital wardrobe currently has "+items.length+" items. Categories include "+[...new Set(items.map(x=>x.category))].join(", ")+". Add more pieces in Style Studio and I can suggest outfit combinations.";
- if(/help|what can you do|who are you/.test(t))return "I'm STRIDE AI, the built-in assistant for this prototype. I can suggest outfits from your saved wardrobe, recommend a guided workout, help choose quests, and summarize your progress. Ask me about style, fitness, goals, or your wardrobe.";
- if(/photo|picture|image|scan/.test(t))return "You can upload a clothing photo in the AI Outfit Photo Assistant. This prototype can preview your image and use the description you provide, but automatic visual recognition requires a connected AI vision service.";
- return "I can help with your STRIDE style, fitness, wardrobe, quests, and progress. Try asking: 'Give me an outfit idea', 'Suggest a workout', or 'Help me choose a quest'.";
+
+function level() { return Math.floor(data.xp/100)+1; }
+function addXP(amount) {
+  const before=level();
+  data.xp+=amount;
+  if(level()>before) toast("LEVEL UP! You reached level "+level()+"!");
+  saveData();
 }
-function clearChat(){if(!confirm("Clear your STRIDE AI conversation?"))return;data.chat=[];save();renderChat()}
-function previewAIPhoto(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{aiImage=r.result;const img=document.getElementById("aiPhotoPreview");img.src=aiImage;img.style.display="block"};r.readAsDataURL(f)}
-function askAboutPhoto(){
- if(!aiImage){toast("Upload a photo first");return}
- const question=document.getElementById("aiPhotoQuestion").value.trim();
- showPage("ai");
- addMessage("user","I uploaded an outfit photo. "+(question||"Help me think about this clothing item."));
- addMessage("ai","I can help you plan how to use this piece, but I can't visually identify the garment in this prototype. Tell me its color, type of clothing, and the occasion you're dressing for, and I'll suggest combinations using your wardrobe.");
+
+function renderProgress() {
+  const current=level();
+  const remainder=data.xp%100;
+  document.getElementById("levelPill").textContent="LEVEL "+current;
+  document.getElementById("xpText").textContent=data.xp+" XP";
+  document.getElementById("nextLevel").textContent=(100-remainder)+" XP to next level";
+  document.getElementById("xpBar").style.width=remainder+"%";
+  document.getElementById("questProgress").style.width=remainder+"%";
+  document.getElementById("questLevel").textContent=current;
+  document.getElementById("questXP").textContent=data.xp+" XP earned";
+  document.getElementById("rankText").textContent=
+    current>=10?"Legend":current>=5?"Trailblazer":current>=3?"Explorer":"Rookie";
 }
-function saveProfile(){data.profile.name=document.getElementById("profileName").value.trim();data.profile.bio=document.getElementById("profileBio").value.trim();save();renderProfile();toast("Profile saved")}
-function renderProfile(){const n=data.profile.name||"S";document.getElementById("avatar").textContent=n[0].toUpperCase();document.getElementById("profileAvatar").textContent=n[0].toUpperCase();document.getElementById("profileName").value=data.profile.name||"";document.getElementById("profileBio").value=data.profile.bio||"";document.documentElement.style.setProperty("--accent",data.accent||"#8978ff")}
-function setTheme(c){data.accent=c;save();renderProfile();toast("Theme updated")}
-function exportData(){const b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="stride-backup.json";a.click();URL.revokeObjectURL(u)}
-function importData(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);data={...defaults,...d};save();renderAll();toast("Data imported")}catch(x){toast("Could not import this file")}};r.readAsText(f)}
-function resetData(){if(!confirm("Erase all STRIDE data saved in this browser?"))return;localStorage.removeItem(KEY);data=JSON.parse(JSON.stringify(defaults));save();renderAll();toast("Data reset")}
-function renderAll(){
- renderHome();renderGuided();renderExercises();renderWorkoutHistory();
- renderWardrobe();renderSavedOutfits();renderQuests();renderCommunity();
- renderProfile();renderChat();updateTimer();save();
+
+function renderMissions() {
+  const html=missions.map(m=>{
+    const done=data.questsDone.includes(m.id);
+    return `<div class="mission">
+      <input type="checkbox" ${done?"checked":""} ${done?"disabled":""} onchange="completeMission('${m.id}')">
+      <label>${m.name}</label><small>${done?"DONE":"+"+m.xp+" XP"}</small>
+    </div>`;
+  }).join("");
+  document.getElementById("homeMissions").innerHTML=html;
+  document.getElementById("questList").innerHTML=html;
+  document.getElementById("questCount").textContent=data.questsDone.length;
 }
+
+function completeMission(id) {
+  if(data.questsDone.includes(id)) return;
+  const mission=missions.find(m=>m.id===id);
+  if(!mission) return;
+  data.questsDone.push(id);
+  data.xp+=mission.xp;
+  toast("Mission complete! +"+mission.xp+" XP");
+  saveData();
+}
+
+function renderWardrobe() {
+  document.getElementById("wardrobeCount").textContent=data.wardrobe.length;
+  document.getElementById("wardrobeLabel").textContent=data.wardrobe.length+" ITEMS";
+  document.getElementById("wardrobeList").innerHTML=data.wardrobe.length?
+    data.wardrobe.map((item,i)=>`<div class="card">
+      <div class="item-row"><span class="tag">${escapeHTML(item.type)}</span>
+      <button class="danger" onclick="removeItem(${i})">Remove</button></div>
+      <h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.color||"Color not specified")}</p>
+    </div>`).join(""):'<div class="card empty">Your wardrobe is waiting for its first item.</div>';
+
+  document.getElementById("outfitChoices").innerHTML=data.wardrobe.length?
+    data.wardrobe.map((item,i)=>`<div class="mission">
+      <input type="checkbox" class="outfit-check" value="${i}">
+      <label>${escapeHTML(item.name)} · ${escapeHTML(item.type)}</label>
+    </div>`).join(""):'<p class="muted">Add wardrobe items before building an outfit.</p>';
+
+  document.getElementById("outfitList").innerHTML=data.outfits.length?
+    data.outfits.map(o=>`<div class="card"><span class="tag">SAVED LOOK</span><h3>${escapeHTML(o.name)}</h3><p>${o.items.map(escapeHTML).join(" · ")}</p></div>`).join(""):'<div class="card empty">No saved outfits yet.</div>';
+}
+
+function previewPhoto(event) {
+  const file=event.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")) {toast("Please choose an image.");return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById("photoPreview");
+    img.src=e.target.result;
+    img.style.display="block";
+  };
+  reader.readAsDataURL(file);
+}
+
+function addWardrobeItem() {
+  const name=document.getElementById("scanName").value.trim();
+  if(!name) {toast("Enter an item name first.");return;}
+  data.wardrobe.push({
+    name,
+    type:document.getElementById("scanType").value,
+    color:document.getElementById("scanColor").value.trim()
+  });
+  document.getElementById("scanName").value="";
+  document.getElementById("scanColor").value="";
+  document.getElementById("photoPreview").style.display="none";
+  document.getElementById("scanFile").value="";
+  addXP(5);
+  toast("Added to your digital wardrobe!");
+  saveData();
+}
+
+function removeItem(i) {
+  data.wardrobe.splice(i,1);
+  saveData();
+  toast("Wardrobe item removed.");
+}
+
+function saveOutfit() {
+  const name=document.getElementById("outfitName").value.trim()||"My outfit";
+  const selected=[...document.querySelectorAll(".outfit-check:checked")].map(c=>data.wardrobe[Number(c.value)]).filter(Boolean);
+  if(!selected.length) {toast("Choose at least one wardrobe item.");return;}
+  data.outfits.push({name,items:selected.map(i=>i.name)});
+  document.getElementById("outfitName").value="";
+  addXP(10);
+  toast("Outfit saved!");
+  saveData();
+}
+
+function renderFitness() {
+  document.getElementById("workoutCount").textContent=data.workouts.length;
+  document.getElementById("exerciseList").innerHTML=exercises.map(e=>
+    `<div class="exercise"><strong>${e[0]}</strong><p class="muted">${e[1]}</p></div>`
+  ).join("");
+  document.getElementById("workoutHistory").innerHTML=data.workouts.length?
+    data.workouts.slice().reverse().map(w=>
+      `<div class="mission"><label>${escapeHTML(w.name)}</label><small>${w.minutes} min</small></div>`
+    ).join(""):'<p class="muted">Your completed sessions will appear here.</p>';
+}
+
+function startWorkout(name,minutes) {
+  activeWorkout=name;
+  timerSeconds=minutes*60;
+  updateTimerDisplay();
+  document.getElementById("timerStatus").textContent=name+" · "+minutes+" minutes";
+  timerRunning=false;
+  clearInterval(timerInterval);
+  document.getElementById("timerButton").textContent="Start timer";
+  toast(name+" is ready!");
+  openPanel("fitness");
+}
+
+function startCustomWorkout() {
+  const name=document.getElementById("customWorkoutName").value.trim();
+  const minutes=Number(document.getElementById("customWorkoutMinutes").value);
+  if(!name||!minutes||minutes<1||minutes>180) {
+    toast("Enter a workout name and a duration from 1 to 180 minutes.");return;
+  }
+  startWorkout(name,minutes);
+}
+
+function updateTimerDisplay() {
+  const m=Math.floor(timerSeconds/60).toString().padStart(2,"0");
+  const s=(timerSeconds%60).toString().padStart(2,"0");
+  document.getElementById("timerDisplay").textContent=m+":"+s;
+}
+
+function toggleTimer() {
+  if(timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning=false;
+    document.getElementById("timerButton").textContent="Resume timer";
+    return;
+  }
+  if(timerSeconds<=0) {toast("Choose a workout first.");return;}
+  timerRunning=true;
+  document.getElementById("timerButton").textContent="Pause timer";
+  timerInterval=setInterval(()=>{
+    timerSeconds--;
+    updateTimerDisplay();
+    if(timerSeconds<=0) {
+      clearInterval(timerInterval);
+      timerRunning=false;
+      document.getElementById("timerButton").textContent="Start timer";
+      document.getElementById("timerStatus").textContent="Session timer complete!";
+      toast("Your session timer is complete!");
+    }
+  },1000);
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning=false;
+  timerSeconds=0;
+  activeWorkout="";
+  updateTimerDisplay();
+  document.getElementById("timerStatus").textContent="Choose a guided workout to begin.";
+  document.getElementById("timerButton").textContent="Start timer";
+}
+
+function finishWorkout() {
+  if(!activeWorkout) {toast("Start a session first.");return;}
+  clearInterval(timerInterval);
+  timerRunning=false;
+  const minutes=Math.max(1,Math.round(timerSeconds/60) || 1);
+  data.workouts.push({name:activeWorkout,minutes,date:new Date().toLocaleDateString()});
+  data.xp+=20;
+  activeWorkout="";
+  timerSeconds=0;
+  updateTimerDisplay();
+  document.getElementById("timerStatus").textContent="Session saved. Great work!";
+  document.getElementById("timerButton").textContent="Start timer";
+  toast("Workout saved! +20 XP");
+  saveData();
+}
+
+function renderAchievements() {
+  const achievements=[
+    ["First steps",data.workouts.length>=1,"Complete your first workout."],
+    ["Style explorer",data.wardrobe.length>=3,"Add three wardrobe items."],
+    ["Mission maker",data.questsDone.length>=2,"Complete two missions."],
+    ["Level climber",level()>=3,"Reach level three."]
+  ];
+  document.getElementById("achievements").innerHTML=achievements.map(a=>
+    `<div class="card"><div class="zone-icon">${a[1]?"🏆":"◇"}</div><h3>${a[0]}</h3><p>${a[2]}</p><span class="tag">${a[1]?"UNLOCKED":"LOCKED"}</span></div>`
+  ).join("");
+}
+
+function joinChallenge(name) {
+  if(data.challenges.includes(name)) {toast("You already joined this challenge.");return;}
+  data.challenges.push(name);
+  addXP(5);
+  toast("Challenge added!");
+  saveData();
+}
+
+function addPost() {
+  const post=document.getElementById("communityPost").value.trim();
+  if(!post) {toast("Write an update first.");return;}
+  data.posts.push({text:post,date:new Date().toLocaleString()});
+  document.getElementById("communityPost").value="";
+  saveData();
+  toast("Update added to your local board.");
+}
+
+function renderCommunity() {
+  document.getElementById("challengeList").innerHTML=data.challenges.length?
+    data.challenges.map(c=>`<div class="mission"><label>${escapeHTML(c)}</label><small>JOINED</small></div>`).join(""):'<p class="muted">You have not joined a challenge yet.</p>';
+  document.getElementById("communityFeed").innerHTML=data.posts.slice().reverse().map(p=>
+    `<div class="mission"><div><p>${escapeHTML(p.text)}</p><small class="muted">${escapeHTML(p.date)}</small></div></div>`
+  ).join("");
+}
+
+function saveProfile() {
+  data.profile.name=document.getElementById("profileName").value.trim();
+  data.profile.goal=document.getElementById("profileGoal").value.trim();
+  saveData();
+  toast("Profile saved!");
+}
+
+function setTheme(a,b) {
+  data.theme={accent:a,accent2:b};
+  applyTheme();
+  saveData();
+  toast("Your STRIDE theme has changed.");
+}
+
+function applyTheme() {
+  document.documentElement.style.setProperty("--accent",data.theme.accent||"#8b7cff");
+  document.documentElement.style.setProperty("--accent2",data.theme.accent2||"#25e0c2");
+}
+
+function renderChat() {
+  const box=document.getElementById("chatbox");
+  if(!data.chat.length) {
+    box.innerHTML='<div class="message ai">Welcome to STRIDE AI. I can help you explore your wardrobe, plan a workout, or organize your goals. What would you like to work on?</div>';
+  } else {
+    box.innerHTML=data.chat.map(m=>
+      `<div class="message ${m.role==="user"?"user":"ai"}">${escapeHTML(m.text)}</div>`
+    ).join("");
+  }
+  box.scrollTop=box.scrollHeight;
+}
+
+function quickAI(text) {
+  document.getElementById("chatInput").value=text;
+  sendChat(new Event("submit"));
+}
+
+function sendChat(event) {
+  if(event) event.preventDefault();
+  const input=document.getElementById("chatInput");
+  const text=input.value.trim();
+  if(!text) return;
+  data.chat.push({role:"user",text});
+  const answer=getAIResponse(text);
+  data.chat.push({role:"ai",text:answer});
+  input.value="";
+  saveData();
+}
+
+function getAIResponse(message) {
+  const q=message.toLowerCase();
+
+  if(q.includes("wardrobe")||q.includes("outfit")||q.includes("style")||q.includes("wear")) {
+    if(data.wardrobe.length) {
+      const items=data.wardrobe.slice(0,5).map(i=>i.name).join(", ");
+      return "Let's work with what you already own. Your wardrobe includes: "+items+". Try combining pieces with different colors or layers. Add more items in Style Studio and I can use them in future suggestions.";
+    }
+    return "Let's build your style universe. Add a few pieces to your digital wardrobe in Style Studio, including their type and color. Then I can suggest combinations based on your saved items.";
+  }
+
+  if(q.includes("workout")||q.includes("fitness")||q.includes("exercise")||q.includes("train")) {
+    return "A good starting point is a comfortable, beginner-friendly session. Try Mobility Flow or Quick Start in Fitness World. Take breaks whenever you need them, and choose movements that feel comfortable for you.";
+  }
+
+  if(q.includes("goal")||q.includes("plan")||q.includes("quest")||q.includes("productive")) {
+    return "Let's make today manageable. Choose one small goal, one activity you enjoy, and one thing you want to learn. Add them to your missions and work through them at your own pace.";
+  }
+
+  if(q.includes("level")||q.includes("xp")||q.includes("progress")) {
+    return "You're currently level "+level()+" with "+data.xp+" XP. Complete missions, save outfits, and log workouts to earn more experience. Your progress is saved on this device.";
+  }
+
+  if(q.includes("hello")||q.includes("hi")) {
+    return "Welcome back to STRIDE. What would you like to explore today: style, fitness, or your next personal goal?";
+  }
+
+  return "I'm your STRIDE assistant. I can help with style ideas, wardrobe organization, beginner-friendly workouts, daily planning, and your app progress. Try asking me about one of those topics.";
+}
+
+function renderProfile() {
+  document.getElementById("profileName").value=data.profile.name||"";
+  document.getElementById("profileGoal").value=data.profile.goal||"";
+}
+
+function renderAll() {
+  renderProgress();
+  renderMissions();
+  renderWardrobe();
+  renderFitness();
+  renderAchievements();
+  renderCommunity();
+  renderChat();
+  renderProfile();
+}
+
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function exportData() {
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="stride-8-backup.json";a.click();
+  URL.revokeObjectURL(url);
+  toast("Your backup is ready.");
+}
+
+function importData(event) {
+  const file=event.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try {
+      const imported=JSON.parse(e.target.result);
+      data={...structuredClone(defaultData),...imported};
+      saveData();
+      applyTheme();
+      toast("STRIDE data imported!");
+    } catch(err) {toast("That file could not be imported.");}
+  };
+  reader.readAsText(file);
+}
+
+function resetData() {
+  if(!confirm("Reset all STRIDE data on this device? This cannot be undone unless you exported a backup.")) return;
+  clearInterval(timerInterval);
+  localStorage.removeItem(STORAGE_KEY);
+  data=structuredClone(defaultData);
+  resetTimer();
+  saveData();
+  applyTheme();
+  toast("STRIDE has been reset.");
+}
+
+applyTheme();
 renderAll();
 </script>
 </body>
