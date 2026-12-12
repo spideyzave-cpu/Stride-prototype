@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090a10">
-<title>STRIDE 15.0 — Earn Your Progress</title>
+<title>STRIDE 15.1 — Your Life. Your Level.</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14"></script>
@@ -100,6 +99,104 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   .wardrobe-grid{grid-template-columns:repeat(4,1fr)}
   nav{left:50%;right:auto;transform:translateX(-50%);width:min(700px,95%);border:1px solid var(--line);border-radius:18px 18px 0 0}
 }
+
+/* STRIDE 15.1 VISUAL REFRESH */
+:root{
+  --accent:#ff7138;--accent2:#ffad67;--glow:rgba(255,113,56,.18);
+  --radius:22px;--shadow:0 18px 50px rgba(0,0,0,.22);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% -8%,rgba(255,113,56,.12),transparent 34rem),
+    radial-gradient(ellipse at 92% 28%,rgba(91,105,190,.08),transparent 30rem),
+    var(--bg);
+  letter-spacing:.005em;
+}
+header{
+  background:rgba(9,10,16,.82);
+  border-bottom-color:rgba(255,255,255,.075);
+  box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+.logo{font-size:24px;letter-spacing:2.8px}
+.logo span{color:var(--accent);text-shadow:0 0 22px var(--glow)}
+main{padding-top:25px;padding-bottom:35px}
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(255,145,86,.22),transparent 16rem),
+    linear-gradient(125deg,#30201d 0%,#1b1d2b 56%,#171a26 100%);
+  border:1px solid rgba(255,151,104,.28);
+  box-shadow:var(--shadow);
+  padding:clamp(23px,5vw,38px);
+}
+.hero:after{
+  content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.07);
+  border-radius:50%;right:-85px;bottom:-145px;box-shadow:0 0 0 24px rgba(255,255,255,.018),0 0 0 50px rgba(255,255,255,.012);
+  pointer-events:none;
+}
+.hero h1{font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-1.8px}
+.card{
+  background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 88%,#ffffff 12%));
+  border-color:color-mix(in srgb,var(--line) 78%,#ffffff 22%);
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card.soft{background:linear-gradient(145deg,var(--panel2),color-mix(in srgb,var(--panel2) 88%,#ffffff 12%))}
+.card h2{letter-spacing:-.45px}
+.stat{letter-spacing:-1px}
+.btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 7px 18px var(--glow);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 24px var(--glow)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.secondary{background:linear-gradient(145deg,#292d3d,#202432);box-shadow:none}
+.btn.outline{box-shadow:none}
+input,select,textarea{
+  background:color-mix(in srgb,var(--bg) 78%,#ffffff 4%);
+  border-color:color-mix(in srgb,var(--line) 80%,#ffffff 20%);
+  min-height:45px;
+}
+input[type=color]{padding:5px;height:48px}
+input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent);margin-right:8px}
+nav{
+  background:rgba(15,17,27,.91);
+  border-color:rgba(255,255,255,.09);
+  box-shadow:0 -10px 35px rgba(0,0,0,.18);
+  padding-top:10px;
+}
+nav button{transition:color .15s ease,transform .15s ease}
+nav button.active{color:var(--accent);text-shadow:0 0 16px var(--glow)}
+nav button.active b{transform:translateY(-2px)}
+nav button b{transition:transform .15s ease}
+.xp-pill{box-shadow:inset 0 0 16px rgba(255,113,56,.08)}
+.progress{background:color-mix(in srgb,var(--line) 72%,#000 28%);height:9px}
+.progress>div{border-radius:20px;box-shadow:0 0 14px var(--glow)}
+.exercise-select button{transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.exercise-select button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.camera-wrap{border:1px solid var(--line);box-shadow:inset 0 0 30px #000}
+.camera-status{border:1px solid var(--line)}
+.rep-display strong{text-shadow:0 0 28px var(--glow)}
+.wardrobe-grid{gap:13px}
+.clothing{box-shadow:0 8px 22px rgba(0,0,0,.15);transition:transform .16s ease}
+.clothing:hover{transform:translateY(-2px)}
+.clothing img{aspect-ratio:4/5}
+.auth-card{box-shadow:0 25px 80px rgba(0,0,0,.35);background:linear-gradient(145deg,var(--panel),#10121b)}
+.page.active{animation:pageIn .24s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:420px){
+  main{padding-left:12px;padding-right:12px}
+  .hero h1{font-size:34px}
+  nav button{font-size:9px;padding-left:3px;padding-right:3px}
+  nav button b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
+  animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important
+}
 </style>
 </head>
 <body>
@@ -134,7 +231,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 <main>
 <section id="home" class="page active">
   <div class="hero">
-    <div class="eyebrow">STRIDE 15.0 / YOUR NEXT LEVEL</div>
+    <div class="eyebrow">STRIDE 15.1 / YOUR NEXT LEVEL</div>
     <h1>Make progress.<br><span style="color:var(--accent)">Earn it.</span></h1>
     <p>Your fitness, style, and goals in one place. Every step forward counts.</p>
     <div class="actions">
@@ -232,7 +329,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
     <h2>Finish verification</h2>
     <p>XP is awarded only after the selected movement reaches its recognition target. Camera failures do not count as completed repetitions.</p>
     <button class="btn full" id="verifyWorkoutBtn" onclick="verifyTrackedWorkout()" disabled>Verify completed movement</button>
-    <p class="small">If tracking cannot work on your device, you can still exercise without camera verification. That session will not receive verified XP.</p>
+    <p class="small">This is a basic on-device movement counter, not proof of identity or a tamper-proof fitness test. If tracking cannot work on your device, you can still use STRIDE without verified XP.</p>
   </div>
 </section>
 
@@ -342,6 +439,9 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
     </select>
     <label>Accent color</label><input id="accentSelect" type="color" value="#ff7138" onchange="setAccent(this.value)">
     <label>Layout</label><select id="layoutSelect" onchange="document.body.style.fontSize=this.value==='compact'?'14px':'16px';saveSettings()"><option value="spacious">Spacious</option><option value="compact">Compact</option></select>
+    <label>Card corners</label><select id="cornerSelect" onchange="document.documentElement.style.setProperty('--radius',this.value==='soft'?'26px':this.value==='square'?'12px':'19px');saveSettings()"><option value="soft">Extra rounded</option><option value="classic">Classic</option><option value="square">Clean / square</option></select>
+    <label>Text size</label><select id="fontScaleSelect" onchange="document.body.style.fontSize=this.value;saveSettings()"><option value="15px">Small</option><option value="16px">Standard</option><option value="18px">Large</option></select>
+    <label><input type="checkbox" id="reduceMotion" onchange="saveSettings()"> Reduce animations</label>
   </div>
   <div class="card">
     <h2>Dashboard sections</h2>
@@ -350,7 +450,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   </div>
   <div class="card">
     <h2>About STRIDE</h2>
-    <p>STRIDE 15.0 is a personal progress app. Workout verification uses browser-based pose estimation for supported movements. Camera use is optional.</p>
+    <p>STRIDE 15.1 is a personal progress app. Workout verification uses browser-based pose estimation for supported movements. Camera use is optional.</p>
     <p class="small">Wardrobe photos and local workout history are stored on this device. Your Supabase account handles sign-in and supported cloud profile features.</p>
   </div>
 </section>
@@ -371,7 +471,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 
 <script>
 /* =========================
-   STRIDE 15.0 CORE
+   STRIDE 15.1 CORE
 ========================= */
 
 const SUPABASE_URL="https://vpistdzsubaoxbffndlo.supabase.co";
@@ -589,37 +689,90 @@ function updateTrackerUI(){
  $("verifyWorkoutBtn").disabled=!(tracker.count>=tracker.target&&!tracker.verified);
 }
 async function startTracking(){
- if(tracker.running)return;
- if(!navigator.mediaDevices?.getUserMedia){$("cameraStatus").textContent="Camera access is not supported by this browser.";return}
- try{
+  if(tracker.running)return;
+  if(!navigator.mediaDevices?.getUserMedia){
+    $("cameraStatus").textContent="Camera access is unavailable. Open STRIDE over HTTPS in a supported browser.";
+    return;
+  }
+  const startButton=$("startCameraBtn");
+  startButton.disabled=true;
   $("cameraStatus").textContent="Requesting camera permission…";
-  tracker.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});
-  $("camera").srcObject=tracker.stream;
-  await $("camera").play();
-  $("cameraStatus").textContent="Loading on-device pose detection…";
-  const vision=window.vision;
-  if(!vision?.PoseLandmarker||!vision?.FilesetResolver)throw new Error("Pose detection library did not load. Check your internet connection and reload.");
-  const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-  tracker.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
-   baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:"GPU"},
-   runningMode:"VIDEO",numPoses:1
-  });
-  tracker.running=true;tracker.count=0;tracker.lastState="up";tracker.stateFrames=0;tracker.lastTime=0;
-  $("cameraStatus").textContent="Tracking is active. Keep the required body parts visible.";
-  $("trackerFeedback").textContent="Move naturally and at a comfortable pace. The counter only increases when a movement pattern is recognized.";
-  $("startCameraBtn").disabled=true;updateTrackerUI();requestAnimationFrame(trackFrame);
- }catch(error){
-  stopTracking();$("cameraStatus").textContent=error.message||"Could not start camera tracking.";
-  toast("Motion tracking could not start.");
- }
+  $("trackerFeedback").textContent="Allow camera access, then stand far enough back for the selected movement to fit in frame.";
+  try{
+    tracker.stream=await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{facingMode:{ideal:"user"},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}
+    });
+    const video=$("camera");
+    video.srcObject=tracker.stream;
+    video.muted=true;
+    video.playsInline=true;
+    await new Promise((resolve,reject)=>{
+      if(video.readyState>=2&&video.videoWidth){resolve();return}
+      const timeout=setTimeout(()=>reject(new Error("The camera opened but did not become ready. Close other camera apps and try again.")),12000);
+      video.onloadedmetadata=()=>{clearTimeout(timeout);video.play().then(resolve).catch(reject)};
+      video.onerror=()=>{clearTimeout(timeout);reject(new Error("The camera preview could not be started."))};
+    });
+    await video.play();
+    $("cameraStatus").textContent="Loading movement detection…";
+    // Load the official ES module directly. The old window.vision global is not
+    // consistently exposed by the CDN script on mobile Safari.
+    const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+    if(!vision.PoseLandmarker||!vision.FilesetResolver)throw new Error("The pose-detection module did not load. Check your internet connection and reload STRIDE.");
+    const fileset=await vision.FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+    const baseOptions={
+      modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+    };
+    try{
+      tracker.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
+        baseOptions:{...baseOptions,delegate:"GPU"},runningMode:"VIDEO",numPoses:1,
+        minPoseDetectionConfidence:.55,minPosePresenceConfidence:.55,minTrackingConfidence:.55
+      });
+    }catch(gpuError){
+      console.warn("GPU pose setup unavailable; trying CPU.",gpuError);
+      tracker.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
+        baseOptions:{...baseOptions,delegate:"CPU"},runningMode:"VIDEO",numPoses:1,
+        minPoseDetectionConfidence:.55,minPosePresenceConfidence:.55,minTrackingConfidence:.55
+      });
+    }
+    tracker.running=true;
+    tracker.count=0;tracker.lastState="";tracker.stateFrames=0;tracker.lastTime=0;
+    tracker.verified=false;
+    $("cameraStatus").textContent="Tracking is active. Keep the required body parts visible.";
+    $("trackerFeedback").textContent="Move smoothly at a comfortable pace. The counter needs to see the start and finish of each movement.";
+    updateTrackerUI();
+    requestAnimationFrame(trackFrame);
+  }catch(error){
+    console.error("STRIDE camera setup:",error);
+    stopTracking();
+    const message=error?.name==="NotAllowedError"
+      ?"Camera permission was denied. Allow camera access for this site in your browser settings, then try again."
+      :error?.name==="NotFoundError"
+      ?"No camera was found on this device."
+      :error?.name==="NotReadableError"
+      ?"The camera is busy in another app or browser tab. Close it and try again."
+      :(error?.message||"Camera tracking could not start.");
+    $("cameraStatus").textContent=message;
+    $("trackerFeedback").textContent="You can still use STRIDE without camera verification. Camera problems do not affect your account or saved wardrobe.";
+    toast("Motion tracker could not start. See the message below the camera.");
+  }finally{
+    if(!tracker.running)startButton.disabled=false;
+  }
 }
 function stopTracking(){
- tracker.running=false;
- if(tracker.stream){tracker.stream.getTracks().forEach(t=>t.stop());tracker.stream=null}
- $("camera").srcObject=null;
- $("startCameraBtn").disabled=false;
- if($("cameraStatus"))$("cameraStatus").textContent="Camera stopped. Video is not saved.";
- if($("trackerState"))$("trackerState").textContent=tracker.verified?"Verified":"Stopped";
+  tracker.running=false;
+  if(tracker.stream){tracker.stream.getTracks().forEach(t=>t.stop());tracker.stream=null}
+  if(tracker.landmarker){
+    try{tracker.landmarker.close()}catch(e){console.warn("Pose detector cleanup:",e)}
+    tracker.landmarker=null;
+  }
+  const video=$("camera");
+  if(video)video.srcObject=null;
+  if($("startCameraBtn"))$("startCameraBtn").disabled=false;
+  if($("cameraStatus"))$("cameraStatus").textContent="Camera stopped. Video is not saved or uploaded.";
+  if($("trackerState"))$("trackerState").textContent=tracker.verified?"Verified":"Stopped";
 }
 function trackFrame(){
  if(!tracker.running||!tracker.landmarker)return;
@@ -637,56 +790,81 @@ function trackFrame(){
  }
  if(tracker.running)requestAnimationFrame(trackFrame);
 }
+function landmarkAngle(a,b,c){
+  const radians=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);
+  let degrees=Math.abs(radians*180/Math.PI);
+  if(degrees>180)degrees=360-degrees;
+  return degrees;
+}
 function processPose(lm){
- const vis=ids=>ids.every(i=>(lm[i]?.visibility??0)>.48);
- const y=i=>lm[i]?.y??0,x=i=>lm[i]?.x??0;
- let state=null,valid=false;
- if(tracker.exercise==="squat"){
-  valid=vis([11,12,23,24,25,26]);
-  if(valid){
-   const hip=(y(23)+y(24))/2,knee=(y(25)+y(26))/2;
-   const ratio=hip-knee;
-   state=ratio>0.015?"down":"up";
+  const visible=ids=>ids.every(i=>(lm[i]?.visibility??0)>.55);
+  const y=i=>lm[i]?.y??0,x=i=>lm[i]?.x??0;
+  let state=null,valid=false;
+  if(tracker.exercise==="squat"){
+    valid=visible([23,24,25,26,27,28]);
+    if(valid){
+      const left=landmarkAngle(lm[23],lm[25],lm[27]);
+      const right=landmarkAngle(lm[24],lm[26],lm[28]);
+      const knee=(left+right)/2;
+      if(knee<125)state="down";
+      else if(knee>150)state="up";
+      else state=tracker.lastState||"up";
+    }
+  }else if(tracker.exercise==="jack"){
+    valid=visible([11,12,15,16,27,28]);
+    if(valid){
+      const handsUp=y(15)<y(11)-.08&&y(16)<y(12)-.08;
+      const feetApart=Math.abs(x(27)-x(28))>.18;
+      const handsDown=y(15)>y(11)+.02&&y(16)>y(12)+.02;
+      const feetTogether=Math.abs(x(27)-x(28))<.15;
+      if(handsUp&&feetApart)state="open";
+      else if(handsDown&&feetTogether)state="closed";
+    }
+  }else if(tracker.exercise==="armraise"){
+    valid=visible([11,12,13,14,15,16]);
+    if(valid){
+      const raised=y(15)<y(11)-.08&&y(16)<y(12)-.08;
+      const lowered=y(15)>y(11)+.04&&y(16)>y(12)+.04;
+      if(raised)state="up";
+      else if(lowered)state="down";
+    }
+  }else if(tracker.exercise==="kneelift"){
+    valid=visible([23,24,25,26]);
+    if(valid){
+      const left=y(25)<y(23)-.09;
+      const right=y(26)<y(24)-.09;
+      const bothDown=y(25)>y(23)-.015&&y(26)>y(24)-.015;
+      if(left||right)state="lift";
+      else if(bothDown)state="down";
+    }
   }
- }else if(tracker.exercise==="jack"){
-  valid=vis([11,12,15,16,27,28]);
-  if(valid){
-   const handsUp=y(15)<y(11)-.04&&y(16)<y(12)-.04;
-   const feetApart=Math.abs(x(27)-x(28))>.20;
-   state=handsUp&&feetApart?"open":"closed";
+  if(!valid||!state){
+    $("trackerFeedback").textContent="Body landmarks are unclear. Adjust the camera, lighting, or your position.";
+    tracker.stateFrames=0;
+    return;
   }
- }else if(tracker.exercise==="armraise"){
-  valid=vis([11,12,13,14,15,16]);
-  if(valid){
-   const raised=y(15)<y(11)-.06&&y(16)<y(12)-.06;
-   state=raised?"up":"down";
-  }
- }else if(tracker.exercise==="kneelift"){
-  valid=vis([11,12,23,24,25,26]);
-  if(valid){
-   const left=y(25)<y(23)-.08,right=y(26)<y(24)-.08;
-   state=(left||right)?"lift":"down";
-  }
- }
- if(!valid||!state){$("trackerFeedback").textContent="Body landmarks are unclear. Adjust the camera so you are visible.";return}
- if(state!==tracker.lastState){
+  if(state===tracker.lastState){tracker.stateFrames=0;return}
   tracker.stateFrames++;
-  if(tracker.stateFrames>=2){
-   const transitions={
-    squat:["down","up"],jack:["open","closed"],armraise:["up","down"],kneelift:["lift","down"]
-   }[tracker.exercise];
-   if(state===transitions[1]&&tracker.lastState===transitions[0]){
+  if(tracker.stateFrames<3)return;
+  const transitions={
+    squat:["down","up"],jack:["open","closed"],
+    armraise:["up","down"],kneelift:["lift","down"]
+  }[tracker.exercise];
+  const previous=tracker.lastState;
+  tracker.lastState=state;
+  tracker.stateFrames=0;
+  if(previous===transitions[0]&&state===transitions[1]){
     tracker.count=Math.min(tracker.target,tracker.count+1);
     $("repCount").textContent=tracker.count;
     $("repProgress").style.width=Math.min(100,tracker.count/tracker.target*100)+"%";
     if(tracker.count>=tracker.target){
-     $("trackerFeedback").textContent="Target reached. Stop when comfortable, then verify your session.";
-     $("verifyWorkoutBtn").disabled=false;
+      $("trackerFeedback").textContent="Target reached. You can stop now and review your session.";
+      $("verifyWorkoutBtn").disabled=false;
+    }else{
+      $("trackerFeedback").textContent="Good — "+tracker.count+" of "+tracker.target+" recognized. Keep a comfortable pace.";
     }
-   }
-   tracker.lastState=state;tracker.stateFrames=0;
+    updateTrackerUI();
   }
- }else tracker.stateFrames=0;
 }
 function verifyTrackedWorkout(){
  if(tracker.count<tracker.target||tracker.verified)return;
@@ -733,13 +911,47 @@ async function wardrobePut(item){
   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
  });
 }
+async function readWardrobeDatabase(name){
+ return new Promise(resolve=>{
+  let request;
+  try{request=indexedDB.open(name)}catch{return resolve([])}
+  request.onupgradeneeded=()=>{
+   // If this is a new database, it has no saved wardrobe to import.
+  };
+  request.onsuccess=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains("clothing")){
+    const wasNew=db.version===1;db.close();
+    if(wasNew)try{indexedDB.deleteDatabase(name)}catch(e){}
+    resolve([]);return;
+   }
+   try{
+    const tx=db.transaction("clothing","readonly"),req=tx.objectStore("clothing").getAll();
+    req.onsuccess=()=>{const rows=req.result||[];db.close();resolve(rows)};
+    req.onerror=()=>{db.close();resolve([])};
+   }catch{db.close();resolve([])}
+  };
+  request.onerror=()=>resolve([]);
+ });
+}
 async function wardrobeGetAll(){
  try{
   const db=await openWardrobeDB();
-  return await new Promise((resolve,reject)=>{
+  const current=await new Promise((resolve,reject)=>{
    const tx=db.transaction("clothing","readonly"),req=tx.objectStore("clothing").getAll();
    req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);
   });
+  if(current.length)return current;
+  // Import the STRIDE 14 wardrobe store only if the current store is empty.
+  const legacy=await readWardrobeDatabase("STRIDE_WARDROBE_11");
+  if(legacy.length){
+   for(const item of legacy)if(item&&item.id&&item.photo)await wardrobePut(item);
+   return await new Promise((resolve,reject)=>{
+    const tx=db.transaction("clothing","readonly"),req=tx.objectStore("clothing").getAll();
+    req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);
+   });
+  }
+  return loadLocal("wardrobe",[]);
  }catch{return loadLocal("wardrobe",[])}
 }
 async function wardrobeDelete(id){
