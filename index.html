@@ -1716,6 +1716,843 @@ if(event==='SIGNED_OUT')showLogin();
 showMessage('Connection problem: '+(error.message||'Unable to connect.'),'error');
 }
 }
+  
+/* ==========================================
+   STRIDE CUSTOMIZATION STUDIO
+   Personal themes, dashboard, profile & settings
+========================================== */
+
+(function initStrideCustomization(){
+  const style = document.createElement('style');
+  style.textContent = `
+    :root{
+      --stride-accent: #ff7138;
+      --stride-accent2: #ff9b56;
+    }
+
+    body{
+      --orange:var(--stride-accent);
+      --orange2:var(--stride-accent2);
+    }
+
+    .custom-page{
+      display:none;
+      animation:pageIn .25s ease;
+    }
+    .custom-page.active{display:block}
+
+    .custom-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+
+    .custom-option{
+      background:linear-gradient(145deg,#1b202c,#11151e);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+    }
+
+    .custom-option h3{
+      margin:0 0 8px;
+      font-size:13px;
+    }
+
+    .custom-option p{
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .theme-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      margin-top:15px;
+    }
+
+    .theme-choice{
+      min-height:83px;
+      border-radius:15px;
+      border:2px solid transparent;
+      padding:11px 7px;
+      color:white;
+      font-size:10px;
+      font-weight:900;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      gap:7px;
+    }
+
+    .theme-choice.active{
+      border-color:var(--orange);
+      box-shadow:0 0 0 2px rgba(255,113,56,.15);
+    }
+
+    .theme-dot{
+      width:25px;
+      height:25px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.4);
+    }
+
+    .custom-color{
+      width:100%;
+      height:48px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#171b25;
+      padding:5px;
+      cursor:pointer;
+    }
+
+    .custom-input{
+      width:100%;
+      padding:13px;
+      border:1px solid var(--border);
+      border-radius:11px;
+      background:#0b0e15;
+      color:white;
+      outline:none;
+      margin-top:8px;
+    }
+
+    .custom-input:focus{
+      border-color:var(--orange);
+    }
+
+    .custom-toggle{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:14px 0;
+      border-bottom:1px solid var(--border);
+      font-size:12px;
+      font-weight:750;
+    }
+
+    .custom-toggle:last-child{border:0}
+
+    .custom-toggle input{
+      width:21px;
+      height:21px;
+      accent-color:var(--orange);
+      flex-shrink:0;
+    }
+
+    .custom-save{
+      width:100%;
+      padding:14px;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(105deg,var(--orange),var(--orange2));
+      color:#160d09;
+      font-weight:950;
+      margin-top:13px;
+    }
+
+    .custom-preview{
+      border:1px solid var(--border);
+      border-radius:17px;
+      padding:17px;
+      background:var(--panel);
+      margin-top:13px;
+    }
+
+    .custom-preview-bar{
+      height:9px;
+      border-radius:20px;
+      background:var(--panel3);
+      overflow:hidden;
+      margin-top:12px;
+    }
+
+    .custom-preview-bar div{
+      height:100%;
+      width:68%;
+      background:var(--orange);
+      border-radius:20px;
+    }
+
+    .custom-avatar{
+      width:70px;
+      height:70px;
+      display:grid;
+      place-items:center;
+      border-radius:22px;
+      background:linear-gradient(135deg,var(--orange),var(--orange2));
+      color:#160d09;
+      font-size:29px;
+      font-weight:950;
+      margin-bottom:12px;
+    }
+
+    body[data-stride-theme="light"]{
+      --bg:#edf0f5;
+      --surface:#ffffff;
+      --panel:#ffffff;
+      --panel2:#e8ebf1;
+      --panel3:#dce1e9;
+      --text:#171923;
+      --muted:#626b7b;
+      --border:rgba(20,25,40,.12);
+      background:#edf0f5;
+      color:#171923;
+    }
+
+    body[data-stride-theme="light"] .panel,
+    body[data-stride-theme="light"] .stat,
+    body[data-stride-theme="light"] .fit-card,
+    body[data-stride-theme="light"] .workout-card,
+    body[data-stride-theme="light"] .clothing-card,
+    body[data-stride-theme="light"] .custom-option{
+      background:#fff;
+      color:#171923;
+      border-color:rgba(20,25,40,.12);
+    }
+
+    body[data-stride-theme="light"] .hero{
+      background:linear-gradient(120deg,#fff,#e8ebf2);
+      color:#171923;
+    }
+
+    body[data-stride-theme="light"] .hero p,
+    body[data-stride-theme="light"] .stat span{
+      color:#626b7b;
+    }
+
+    body[data-stride-theme="light"] .field input,
+    body[data-stride-theme="light"] .field select,
+    body[data-stride-theme="light"] .custom-input,
+    body[data-stride-theme="light"] .leader-search input{
+      background:#f3f5f8;
+      color:#171923;
+    }
+
+    body[data-stride-theme="light"] .secondary,
+    body[data-stride-theme="light"] .filter-btn,
+    body[data-stride-theme="light"] .level-btn,
+    body[data-stride-theme="light"] .category-btn,
+    body[data-stride-theme="light"] .fitness-nav button{
+      background:#e8ebf1;
+      color:#252a36;
+    }
+
+    body[data-stride-theme="ocean"]{
+      --bg:#07131c;
+      --panel:#102431;
+      --panel2:#163244;
+      --panel3:#20465b;
+      --stride-accent:#42c8ed;
+      --stride-accent2:#78e4f4;
+    }
+
+    body[data-stride-theme="violet"]{
+      --bg:#100b1c;
+      --panel:#211832;
+      --panel2:#2c2043;
+      --panel3:#392a55;
+      --stride-accent:#b58aff;
+      --stride-accent2:#d1a9ff;
+    }
+
+    body[data-stride-theme="forest"]{
+      --bg:#08140f;
+      --panel:#14251c;
+      --panel2:#1c3326;
+      --panel3:#294734;
+      --stride-accent:#65d69a;
+      --stride-accent2:#9ce9b8;
+    }
+
+    body[data-stride-theme="midnight"]{
+      --bg:#08090d;
+      --panel:#141720;
+      --panel2:#1a1e29;
+      --panel3:#202532;
+      --stride-accent:#ff7138;
+      --stride-accent2:#ff9b56;
+    }
+
+    body[data-stride-theme="rose"]{
+      --bg:#190d15;
+      --panel:#291723;
+      --panel2:#38202f;
+      --panel3:#492b3d;
+      --stride-accent:#ff78a8;
+      --stride-accent2:#ffb0c9;
+    }
+
+    body.compact-layout .panel,
+    body.compact-layout .stat,
+    body.compact-layout .fit-card{
+      padding:13px;
+    }
+
+    body.compact-layout .modules{
+      gap:8px;
+    }
+
+    body.compact-layout .module{
+      min-height:125px;
+    }
+
+    body.spacious-layout .panel{
+      padding:25px;
+    }
+
+    body.spacious-layout .modules{
+      gap:17px;
+    }
+
+    body.spacious-layout .module{
+      min-height:175px;
+    }
+
+    @media(max-width:650px){
+      .custom-grid{grid-template-columns:1fr}
+      .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const settingsPage = document.createElement('section');
+  settingsPage.id = 'customizationPage';
+  settingsPage.className = 'page';
+
+  settingsPage.innerHTML = `
+    <button class="outline back" onclick="openPage('homePage')">← HOME</button>
+
+    <div class="hero">
+      <div class="eyebrow">MAKE IT YOURS</div>
+      <h1>CUSTOMIZATION<br>STUDIO</h1>
+      <p>Build your own STRIDE experience. Your colors, your dashboard, your identity.</p>
+      <div class="small muted">PERSONAL SETTINGS · SAVED ON THIS DEVICE</div>
+    </div>
+
+    <div class="section-title">
+      <h2>YOUR APP THEME</h2>
+      <span class="eyebrow">01 / APPEARANCE</span>
+    </div>
+
+    <div class="panel">
+      <p class="small muted">Choose a theme for your STRIDE experience.</p>
+      <div class="theme-grid">
+        <button class="theme-choice active" data-theme="midnight" style="background:linear-gradient(145deg,#08090d,#292d3a)">
+          <span class="theme-dot" style="background:#ff7138"></span>
+          MIDNIGHT
+        </button>
+        <button class="theme-choice" data-theme="ocean" style="background:linear-gradient(145deg,#07131c,#20465b)">
+          <span class="theme-dot" style="background:#42c8ed"></span>
+          OCEAN
+        </button>
+        <button class="theme-choice" data-theme="violet" style="background:linear-gradient(145deg,#100b1c,#392a55)">
+          <span class="theme-dot" style="background:#b58aff"></span>
+          VIOLET
+        </button>
+        <button class="theme-choice" data-theme="forest" style="background:linear-gradient(145deg,#08140f,#294734)">
+          <span class="theme-dot" style="background:#65d69a"></span>
+          FOREST
+        </button>
+        <button class="theme-choice" data-theme="rose" style="background:linear-gradient(145deg,#190d15,#492b3d)">
+          <span class="theme-dot" style="background:#ff78a8"></span>
+          ROSE
+        </button>
+        <button class="theme-choice" data-theme="light" style="background:linear-gradient(145deg,#fff,#cdd3df);color:#171923">
+          <span class="theme-dot" style="background:#ff7138"></span>
+          LIGHT
+        </button>
+      </div>
+
+      <div class="section-title">
+        <h2>CUSTOM ACCENT COLOR</h2>
+      </div>
+      <p class="small muted">Choose your own highlight color.</p>
+      <input type="color" id="strideCustomColor" class="custom-color" value="#ff7138">
+      <button class="secondary" style="width:100%;margin-top:10px" onclick="resetStrideColor()">RESET ACCENT COLOR</button>
+
+      <div class="custom-preview">
+        <div class="eyebrow">LIVE PREVIEW</div>
+        <h3 style="margin:9px 0">Your STRIDE. Your style.</h3>
+        <p class="small muted">This is how your accent color will look.</p>
+        <div class="custom-preview-bar"><div></div></div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>YOUR DASHBOARD</h2>
+      <span class="eyebrow">02 / PERSONALIZE</span>
+    </div>
+
+    <div class="panel">
+      <p class="small muted">Choose which dashboard sections you want to see.</p>
+      <div id="strideDashboardToggles"></div>
+    </div>
+
+    <div class="section-title">
+      <h2>LAYOUT STYLE</h2>
+      <span class="eyebrow">03 / DISPLAY</span>
+    </div>
+
+    <div class="panel">
+      <div class="custom-grid">
+        <div class="custom-option">
+          <h3>COMPACT</h3>
+          <p>Smaller cards and tighter spacing.</p>
+          <button class="secondary" style="width:100%" onclick="setStrideLayout('compact')">USE COMPACT</button>
+        </div>
+        <div class="custom-option">
+          <h3>SPACIOUS</h3>
+          <p>Larger cards and more breathing room.</p>
+          <button class="secondary" style="width:100%" onclick="setStrideLayout('spacious')">USE SPACIOUS</button>
+        </div>
+      </div>
+      <button class="outline" style="width:100%;margin-top:10px" onclick="setStrideLayout('normal')">RESTORE DEFAULT LAYOUT</button>
+    </div>
+
+    <div class="section-title">
+      <h2>YOUR PLAYER IDENTITY</h2>
+      <span class="eyebrow">04 / PROFILE</span>
+    </div>
+
+    <div class="panel">
+      <div class="custom-avatar" id="customAvatarPreview">S</div>
+
+      <div class="field">
+        <label>DISPLAY NAME</label>
+        <input class="custom-input" id="customDisplayName" maxlength="30" placeholder="Your display name">
+      </div>
+
+      <div class="field">
+        <label>PROFILE BIO</label>
+        <input class="custom-input" id="customBio" maxlength="120" placeholder="Write a short introduction">
+      </div>
+
+      <div class="field">
+        <label>AVATAR SYMBOL</label>
+        <select class="custom-input" id="customAvatarSymbol">
+          <option value="initial">Use my initial</option>
+          <option value="⚡">⚡ Lightning</option>
+          <option value="🔥">🔥 Fire</option>
+          <option value="🏆">🏆 Trophy</option>
+          <option value="🚀">🚀 Rocket</option>
+          <option value="🎯">🎯 Target</option>
+          <option value="🌟">🌟 Star</option>
+          <option value="🦁">🦁 Lion</option>
+          <option value="🐺">🐺 Wolf</option>
+          <option value="👑">👑 Crown</option>
+          <option value="💎">💎 Diamond</option>
+        </select>
+      </div>
+
+      <button class="custom-save" onclick="saveStrideIdentity()">SAVE MY PROFILE</button>
+      <div id="customProfileMessage" class="message"></div>
+    </div>
+
+    <div class="section-title">
+      <h2>YOUR PREFERENCES</h2>
+      <span class="eyebrow">05 / EXPERIENCE</span>
+    </div>
+
+    <div class="panel">
+      <div class="custom-toggle">
+        <span>Show workout reminders preference</span>
+        <input type="checkbox" id="prefWorkout">
+      </div>
+      <div class="custom-toggle">
+        <span>Show style reminders preference</span>
+        <input type="checkbox" id="prefStyle">
+      </div>
+      <div class="custom-toggle">
+        <span>Show quest reminders preference</span>
+        <input type="checkbox" id="prefQuests">
+      </div>
+      <p class="small muted">These are saved preferences. They do not send notifications yet.</p>
+      <button class="custom-save" onclick="saveStridePreferences()">SAVE PREFERENCES</button>
+      <div id="customPreferencesMessage" class="message"></div>
+    </div>
+
+    <div class="section-title">
+      <h2>RESET YOUR CUSTOMIZATION</h2>
+    </div>
+
+    <div class="panel">
+      <p class="small muted">Restore the original STRIDE appearance and dashboard settings. Your account, XP, wardrobe and workout history will not be deleted.</p>
+      <button class="danger" style="width:100%;padding:14px" onclick="resetStrideCustomization()">RESET CUSTOMIZATION</button>
+    </div>
+  `;
+
+  const app = document.getElementById('app');
+  const footer = app.querySelector('footer');
+  app.insertBefore(settingsPage,footer);
+
+  // Add settings shortcut to the top bar.
+  const topbar = document.querySelector('.topbar');
+  const topRight = topbar ? topbar.lastElementChild : null;
+
+  if(topRight){
+    const settingsButton = document.createElement('button');
+    settingsButton.className = 'outline small';
+    settingsButton.textContent = '⚙ CUSTOMIZE';
+    settingsButton.style.marginRight = '7px';
+    settingsButton.onclick = () => openPage('customizationPage');
+    topRight.insertBefore(settingsButton,topRight.firstChild);
+  }
+
+  // Add settings to mobile navigation.
+  const mobileNav = document.getElementById('mobileNav');
+  if(mobileNav){
+    mobileNav.style.gridTemplateColumns = 'repeat(6,1fr)';
+    const navButton = document.createElement('button');
+    navButton.dataset.page = 'customizationPage';
+    navButton.innerHTML = '<span class="nav-icon">⚙</span><span>SETTINGS</span>';
+    navButton.onclick = () => openPage('customizationPage');
+    mobileNav.appendChild(navButton);
+  }
+
+  const defaultSettings = {
+    theme:'midnight',
+    accent:'#ff7138',
+    layout:'normal',
+    displayName:'',
+    bio:'',
+    avatar:'initial',
+    dashboard:{
+      fitness:true,
+      style:true,
+      quests:true,
+      leaderboard:true,
+      profile:true
+    },
+    preferences:{
+      workout:true,
+      style:true,
+      quests:true
+    }
+  };
+
+  let strideSettings = structuredClone(defaultSettings);
+
+  function settingsKey(){
+    return 'stride_customization_v1_'+(currentUser?currentUser.id:'guest');
+  }
+
+  function saveSettings(){
+    try{
+      localStorage.setItem(settingsKey(),JSON.stringify(strideSettings));
+    }catch(error){
+      console.error('Could not save STRIDE settings:',error);
+    }
+  }
+
+  function loadSettings(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(settingsKey())||'null');
+      strideSettings = {
+        ...structuredClone(defaultSettings),
+        ...(saved||{}),
+        dashboard:{
+          ...defaultSettings.dashboard,
+          ...((saved&&saved.dashboard)||{})
+        },
+        preferences:{
+          ...defaultSettings.preferences,
+          ...((saved&&saved.preferences)||{})
+        }
+      };
+    }catch(error){
+      strideSettings = structuredClone(defaultSettings);
+    }
+    applySettings();
+    updateSettingsControls();
+  }
+
+  function applySettings(){
+    document.body.dataset.strideTheme = strideSettings.theme||'midnight';
+
+    document.documentElement.style.setProperty(
+      '--stride-accent',
+      strideSettings.accent||'#ff7138'
+    );
+
+    document.documentElement.style.setProperty(
+      '--stride-accent2',
+      strideSettings.accent||'#ff9b56'
+    );
+
+    document.body.classList.remove(
+      'compact-layout',
+      'spacious-layout'
+    );
+
+    if(strideSettings.layout==='compact'){
+      document.body.classList.add('compact-layout');
+    }
+
+    if(strideSettings.layout==='spacious'){
+      document.body.classList.add('spacious-layout');
+    }
+
+    applyDashboardVisibility();
+
+    const name = strideSettings.displayName ||
+      (currentUser&&currentUser.user_metadata&&currentUser.user_metadata.display_name) ||
+      (currentUser&&currentUser.email?currentUser.email.split('@')[0]:'PLAYER');
+
+    const welcome = document.getElementById('welcomeName');
+    const profile = document.getElementById('profileName');
+
+    if(welcome)welcome.textContent=name.toUpperCase();
+    if(profile)profile.textContent=name;
+
+    const avatar = document.getElementById('avatar');
+    if(avatar){
+      avatar.textContent = strideSettings.avatar==='initial'
+        ? name.charAt(0).toUpperCase()
+        : strideSettings.avatar;
+    }
+
+    const bioDisplay = document.getElementById('strideProfileBio');
+    if(bioDisplay)bioDisplay.textContent=strideSettings.bio||'No bio added yet.';
+  }
+
+  function applyDashboardVisibility(){
+    const modules = document.querySelectorAll('#homePage .module');
+
+    const visibility = [
+      strideSettings.dashboard.fitness,
+      strideSettings.dashboard.style,
+      strideSettings.dashboard.quests,
+      strideSettings.dashboard.leaderboard,
+      strideSettings.dashboard.profile
+    ];
+
+    modules.forEach((module,index)=>{
+      module.style.display = visibility[index] ? '' : 'none';
+    });
+  }
+
+  function updateSettingsControls(){
+    document.querySelectorAll('.theme-choice').forEach(button=>{
+      button.classList.toggle(
+        'active',
+        button.dataset.theme===strideSettings.theme
+      );
+    });
+
+    document.getElementById('strideCustomColor').value =
+      strideSettings.accent||'#ff7138';
+
+    document.getElementById('customDisplayName').value =
+      strideSettings.displayName||'';
+
+    document.getElementById('customBio').value =
+      strideSettings.bio||'';
+
+    document.getElementById('customAvatarSymbol').value =
+      strideSettings.avatar||'initial';
+
+    document.getElementById('prefWorkout').checked =
+      strideSettings.preferences.workout;
+
+    document.getElementById('prefStyle').checked =
+      strideSettings.preferences.style;
+
+    document.getElementById('prefQuests').checked =
+      strideSettings.preferences.quests;
+
+    const name = strideSettings.displayName ||
+      (currentUser&&currentUser.user_metadata&&currentUser.user_metadata.display_name) ||
+      'S';
+
+    document.getElementById('customAvatarPreview').textContent =
+      strideSettings.avatar==='initial'
+        ? name.charAt(0).toUpperCase()
+        : strideSettings.avatar;
+
+    renderDashboardToggles();
+  }
+
+  function renderDashboardToggles(){
+    const container = document.getElementById('strideDashboardToggles');
+    container.replaceChildren();
+
+    const choices = [
+      ['fitness','🏋️ Fitness Center'],
+      ['style','👟 Style Studio'],
+      ['quests','⚡ Quests'],
+      ['leaderboard','🏆 Leaderboard'],
+      ['profile','👤 Profile']
+    ];
+
+    choices.forEach(([key,label])=>{
+      const row = document.createElement('label');
+      row.className='custom-toggle';
+
+      const text = document.createElement('span');
+      text.textContent=label;
+
+      const input = document.createElement('input');
+      input.type='checkbox';
+      input.checked=!!strideSettings.dashboard[key];
+
+      input.addEventListener('change',()=>{
+        strideSettings.dashboard[key]=input.checked;
+        applyDashboardVisibility();
+        saveSettings();
+      });
+
+      row.append(text,input);
+      container.append(row);
+    });
+  }
+
+  document.querySelectorAll('.theme-choice').forEach(button=>{
+    button.addEventListener('click',()=>{
+      strideSettings.theme=button.dataset.theme;
+      applySettings();
+      updateSettingsControls();
+      saveSettings();
+    });
+  });
+
+  document.getElementById('strideCustomColor').addEventListener('input',event=>{
+    strideSettings.accent=event.target.value;
+    applySettings();
+    saveSettings();
+  });
+
+  window.resetStrideColor=function(){
+    strideSettings.accent='#ff7138';
+    applySettings();
+    updateSettingsControls();
+    saveSettings();
+  };
+
+  window.setStrideLayout=function(layout){
+    strideSettings.layout=layout;
+    applySettings();
+    saveSettings();
+  };
+
+  window.saveStrideIdentity=async function(){
+    const name=document.getElementById('customDisplayName').value.trim();
+    const bio=document.getElementById('customBio').value.trim();
+    const avatar=document.getElementById('customAvatarSymbol').value;
+    const message=document.getElementById('customProfileMessage');
+
+    if(!name){
+      message.textContent='Please enter a display name.';
+      message.className='message show error';
+      return;
+    }
+
+    strideSettings.displayName=name;
+    strideSettings.bio=bio;
+    strideSettings.avatar=avatar;
+
+    saveSettings();
+    applySettings();
+    updateSettingsControls();
+
+    // Update the cloud display name when possible.
+    if(supabaseClient&&currentUser){
+      try{
+        const {error}=await supabaseClient.auth.updateUser({
+          data:{
+            ...currentUser.user_metadata,
+            display_name:name
+          }
+        });
+
+        if(error)throw error;
+
+        const {error:profileError}=await supabaseClient
+          .from('profiles')
+          .update({display_name:name})
+          .eq('id',currentUser.id);
+
+        if(profileError)throw profileError;
+      }catch(error){
+        console.error('Cloud profile update:',error);
+        message.textContent='Saved on this device. Cloud profile update was not available: '+error.message;
+        message.className='message show error';
+        return;
+      }
+    }
+
+    message.textContent='Your STRIDE identity has been saved!';
+    message.className='message show success';
+  };
+
+  window.saveStridePreferences=function(){
+    strideSettings.preferences={
+      workout:document.getElementById('prefWorkout').checked,
+      style:document.getElementById('prefStyle').checked,
+      quests:document.getElementById('prefQuests').checked
+    };
+
+    saveSettings();
+
+    const message=document.getElementById('customPreferencesMessage');
+    message.textContent='Your preferences have been saved.';
+    message.className='message show success';
+  };
+
+  window.resetStrideCustomization=function(){
+    if(!confirm('Restore the default STRIDE customization settings?'))return;
+
+    strideSettings=structuredClone(defaultSettings);
+    saveSettings();
+    applySettings();
+    updateSettingsControls();
+
+    const message=document.getElementById('customPreferencesMessage');
+    message.textContent='Your customization has been reset.';
+    message.className='message show success';
+  };
+
+  // Add a bio line to the existing profile.
+  const profilePanel=document.querySelector('#profilePage .panel');
+  if(profilePanel){
+    const bio=document.createElement('div');
+    bio.id='strideProfileBio';
+    bio.className='small muted';
+    bio.style.margin='12px 0';
+    bio.style.lineHeight='1.6';
+    bio.textContent='No bio added yet.';
+    profilePanel.insertBefore(bio,profilePanel.children[1]||null);
+  }
+
+  // Preserve the original login function and load settings after sign-in.
+  const originalShowApp=showApp;
+  window.showApp=function(user){
+    originalShowApp(user);
+    loadSettings();
+  };
+
+  // Handle accounts already signed in when this block runs.
+  if(currentUser){
+    loadSettings();
+  }else{
+    applySettings();
+    updateSettingsControls();
+  }
+
+  // Make settings available through normal page navigation.
+  const originalOpenPage=openPage;
+  window.openPage=function(pageId){
+    originalOpenPage(pageId);
+    if(pageId==='customizationPage'){
+      updateSettingsControls();
+    }
+  };
+
+})();
+
 startStride();
 </script>
 </body>
