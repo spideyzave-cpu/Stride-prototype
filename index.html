@@ -503,11 +503,11 @@ init();
 const STRIDE_SUPABASE_URL="https://vpistdzsubaoxbffndlo.supabase.co";
 
 /* Replace the text below with your existing Supabase publishable key. */
-const STRIDE_SUPABASE_KEY="PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
-
+const STRIDE_SUPABASE_KEY="
+ 
 if(!window.supabase||!window.supabase.createClient){
  console.error("STRIDE: Supabase library did not load.");
-}else if(STRIDE_SUPABASE_KEY==="PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE"){
+}else if(STRIDE_SUPABASE_KEY===sb_publishable_tL9cNLWrvPwXSILNix7G-Q_mJ1FeR_u
  console.warn("STRIDE: Add your Supabase publishable key to connect Social World.");
 }else{
  window.strideSupabase=window.supabase.createClient(
