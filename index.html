@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090a10">
-<title>STRIDE 16.0 — Your Life. Your Level.</title>
+<title>STRIDE 16.2 — Your Life. Your Level.</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14"></script>
@@ -198,7 +198,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
   animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important
 }
 
-/* STRIDE 16.0 LEADERBOARD + ACHIEVEMENTS */
+
+/* STRIDE 16.2 LEADERBOARD + ACHIEVEMENTS */
 .rank-tabs{display:flex;gap:8px;margin:12px 0}
 .rank-tabs button{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--panel2);color:var(--text);font-weight:850}
 .rank-tabs button.active{background:var(--glow);border-color:var(--accent);color:var(--accent)}
@@ -242,12 +243,42 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
 .profile-name-gold{color:#f2c96d!important}.profile-name-cyan{color:#73dfff!important}.profile-name-pink{color:#ff8fc7!important}
 @media(max-width:420px){.shop-grid{gap:8px}.shop-item{padding:10px}.shop-art{height:66px}}
 @media(min-width:700px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
-  <section id="home" class="page active">
+
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="logo">STRIDE<span>.</span></div>
+    <p class="eyebrow">Your life. Your level.</p>
+    <h1 id="authTitle">Welcome back.</h1>
+    <p>Sign in to continue your progress.</p>
+    <div id="signupFields" class="hidden">
+      <label>Username</label><input id="signupUsername" placeholder="Choose a username" maxlength="20">
+      <label>Display name</label><input id="signupDisplay" placeholder="Your display name" maxlength="30">
+    </div>
+    <label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+    <label>Password</label><input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn full" id="authSubmit" onclick="submitAuth()">Sign in</button>
+    <button class="btn secondary full" style="margin-top:9px" onclick="toggleAuth()">Create account</button>
+    <p class="small" id="authMessage">Your account is securely managed by Supabase.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div class="logo">STRIDE<span>.</span></div>
+  <div class="header-right">
+    <div class="xp-pill">⚡ <span id="headerXP">0</span> XP</div>
+    <div class="avatar" id="headerAvatar">⚡</div>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
   <div class="hero">
-    <div class="eyebrow">STRIDE 16.0 / THE WORLD EXPANDS</div>
+    <div class="eyebrow">STRIDE 16.2 / THE WORLD EXPANDS</div>
     <h1>Make progress.<br><span style="color:var(--accent)">Earn it.</span></h1>
     <p>Your fitness, style, and goals in one place. Every step forward counts.</p>
     <div class="actions">
@@ -291,7 +322,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
       <option value="foundation">Foundation</option>
       <option value="build">Build</option>
       <option value="challenge">Challenge</option>
-      <option value="performance">Performance</option>
+            <option value="performance">Performance</option>
     </select>
     <p class="small">Move up when exercises feel controlled and comfortable. You can always choose an easier level.</p>
   </div>
@@ -388,6 +419,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
   </div>
 </section>
 
+
 <section id="shop" class="page">
  <div class="eyebrow">EARNED / NOT BOUGHT</div><h1>XP Shop</h1>
  <p>Spend the XP you earn on profile cosmetics and personal style. Every item is cosmetic only.</p>
@@ -408,8 +440,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
    <button data-filter="Name colors" onclick="setShopFilter('Name colors',this)">Name colors</button>
    <button data-filter="Profile styles" onclick="setShopFilter('Profile styles',this)">Profile styles</button>
    <button data-filter="Accents" onclick="setShopFilter('Accents',this)">Accents</button>
-  </div>
-  <div id="shopGrid" class="shop-grid"></div>
+  </div><div id="shopGrid" class="shop-grid"></div>
  </div>
  <div class="notice">Shop purchases and equipped cosmetics are saved in this browser for your account. They do not currently sync to other devices. XP balance continues to use your existing STRIDE profile sync.</div>
 </section>
@@ -512,7 +543,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
   </div>
   <div class="card">
     <h2>About STRIDE</h2>
-    <p>STRIDE 16.0 is a personal progress ecosystem. Workout verification uses browser-based pose estimation for supported movements. Camera use is optional.</p>
+    <p>STRIDE 16.2 is a personal progress ecosystem. Workout verification uses browser-based pose estimation for supported movements. Camera use is optional.</p>
     <p class="small">Wardrobe photos and local workout history are stored on this device. Your Supabase account handles sign-in and supported cloud profile features.</p>
   </div>
 </section>
@@ -523,7 +554,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
   <button data-page="fitness" onclick="openPage('fitness')"><b>◈</b>Fitness</button>
   <button data-page="style" onclick="openPage('style')"><b>✦</b>Style</button>
   <button data-page="shop" onclick="openPage('shop')"><b>🛍</b>Shop</button>
-  <button data-page="quests" onclick="openPage('quests')"><b>⚑</b>Quests</button>
+   <button data-page="quests" onclick="openPage('quests')"><b>⚑</b>Quests</button>
   <button data-page="achievements" onclick="openPage('achievements')"><b>🏆</b>Badges</button>
   <button data-page="leaderboard" onclick="openPage('leaderboard')"><b>♧</b>Ranks</button>
   <button data-page="profile" onclick="openPage('profile')"><b>◎</b>Profile</button>
@@ -534,9 +565,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  <script>
 /* =========================
-   STRIDE 16.0 CORE
+   STRIDE 16.2 CORE
 ========================= */
 
 const SUPABASE_URL="https://vpistdzsubaoxbffndlo.supabase.co";
@@ -615,7 +645,7 @@ function updateDashboard(){
  $("headerAvatar").textContent=profile.avatar||"⚡";$("profileAvatar").textContent=profile.avatar||"⚡";
  $("homeWorkouts").textContent=workoutHistory.length;
  $("fitnessCount").textContent=workoutHistory.length;
- $("verifiedCount").textContent=workoutHistory.filter(w=>w.verified).length;
+   $("verifiedCount").textContent=workoutHistory.filter(w=>w.verified).length;
  $("profileSessions").textContent=workoutHistory.length;
  renderHistory();
 }
@@ -787,7 +817,7 @@ async function startTracking(){
       video.onloadedmetadata=()=>{clearTimeout(timeout);video.play().then(resolve).catch(reject)};
       video.onerror=()=>{clearTimeout(timeout);reject(new Error("The camera preview could not be started."))};
     });
-        await video.play();
+    await video.play();
     $("cameraStatus").textContent="Loading movement detection…";
     // Load the official ES module directly. The old window.vision global is not
     // consistently exposed by the CDN script on mobile Safari.
@@ -917,7 +947,7 @@ function processPose(lm){
     tracker.stateFrames=0;
     return;
   }
-  if(state===tracker.lastState){tracker.stateFrames=0;return}
+    if(state===tracker.lastState){tracker.stateFrames=0;return}
   tracker.stateFrames++;
   if(tracker.stateFrames<3)return;
   const transitions={
@@ -952,6 +982,7 @@ function verifyTrackedWorkout(){
  $("trackerFeedback").textContent="Movement target recognized. Your verified XP has been added.";
  toast("Workout verified · +25 XP");
 }
+
 
 /* =========================
    XP SHOP / COSMETIC INVENTORY
@@ -1070,7 +1101,8 @@ function completeQuest(id,award=true){
  if(award)addXP(q.xp,"Quest completed");
  checkAchievements();
 }
-  /* =========================
+
+/* =========================
    WARDROBE / INDEXEDDB
 ========================= */
 let wardrobeDB=null;
@@ -1191,7 +1223,7 @@ async function runFitCheck(){
 
 
 /* =========================
-   STRIDE 16.0 ACHIEVEMENTS
+   STRIDE 16.2 ACHIEVEMENTS
    One-time rewards, saved per account.
 ========================= */
 const achievementCatalog=[
@@ -1273,47 +1305,51 @@ function renderAchievements(){
 ========================= */
 async function loadLeaderboard(mode=leaderboardMode){
  const el=$("leaderboardList");
+ if(!el)return;
  if(!currentUser||!supabaseClient){el.textContent="Sign in to see the leaderboard.";return}
  leaderboardMode=mode||"global";
  $("globalRankTab")?.classList.toggle("active",leaderboardMode==="global");
  $("friendsRankTab")?.classList.toggle("active",leaderboardMode==="friends");
  el.textContent="Loading rankings…";
- let query=supabaseClient.from("profiles").select("id,username,display_name,xp");
- if(leaderboardMode==="friends"){
-  const {data:links,error:friendError}=await supabaseClient.from("friend_requests")
-   .select("sender_id,receiver_id")
-   .eq("status","accepted")
-   .or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id);
-  if(friendError){el.textContent="Friends ranking unavailable: "+friendError.message;return}
-  const ids=new Set([currentUser.id]);
-  (links||[]).forEach(link=>{
-   if(link.sender_id===currentUser.id)ids.add(link.receiver_id);
-   if(link.receiver_id===currentUser.id)ids.add(link.sender_id);
-  });
-  if(ids.size===1){
-   el.textContent="Your friends ranking will appear here when you connect with friends. Use Find players below to get started.";
-   return;
+ try{
+  let query=supabaseClient.from("profiles").select("id,username,display_name,xp");
+  if(leaderboardMode==="friends"){
+   const {data:links,error:friendError}=await supabaseClient.from("friend_requests")
+    .select("sender_id,receiver_id").eq("status","accepted")
+    .or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id);
+   if(friendError)throw friendError;
+   const ids=new Set([currentUser.id]);
+   (links||[]).forEach(link=>{
+    if(link.sender_id===currentUser.id)ids.add(link.receiver_id);
+    if(link.receiver_id===currentUser.id)ids.add(link.sender_id);
+   });
+   if(ids.size===1){el.textContent="Your friends ranking will appear here when you connect with friends. Use Find players below to get started.";return}
+   query=query.in("id",Array.from(ids));
   }
-  query=query.in("id",Array.from(ids));
+  const {data,error}=await query.order("xp",{ascending:false}).limit(50);
+  if(error)throw error;
+  const rows=data||[];
+  if(!rows.length){el.textContent="No ranked accounts yet.";return}
+  el.replaceChildren();
+  rows.forEach((person,index)=>{
+   const row=document.createElement("div");row.className="rank-row";
+   const rank=document.createElement("div");rank.className="rank-number"+(index<3?" top":"");
+   rank.textContent=String(index+1);
+   const info=document.createElement("div");info.className="rank-person";
+   const name=document.createElement("strong");
+   const display=(person.display_name||"").trim();
+   const usernameText=(person.username||"").trim();
+   name.textContent=(!display||/^player$/i.test(display)||/^unnamed account$/i.test(display))?(usernameText||"STRIDE member"):display;
+   const username=document.createElement("div");username.className="small";
+   username.textContent=usernameText?"@"+usernameText:"STRIDE member";
+   info.append(name,username);
+   const xp=document.createElement("div");xp.className="rank-xp";xp.textContent=(Number(person.xp)||0).toLocaleString()+" XP";
+   row.append(rank,info,xp);el.appendChild(row);
+  });
+ }catch(error){
+  console.error("STRIDE leaderboard:",error);
+  el.textContent="Leaderboard could not load: "+(error.message||"Please try again.");
  }
- const {data,error}=await query.order("xp",{ascending:false}).limit(50);
- if(error){el.textContent="Leaderboard unavailable: "+error.message;return}
- const rows=data||[];
- if(!rows.length){el.textContent="No ranked accounts yet.";return}
- el.innerHTML="";
- rows.forEach((person,index)=>{
-  const row=document.createElement("div");row.className="rank-row";
-  const rank=document.createElement("div");rank.className="rank-number"+(index<3?" top":"");
-  rank.textContent=index===0?"1":index===1?"2":index===2?"3":String(index+1);
-  const info=document.createElement("div");info.className="rank-person";
-  const name=document.createElement("strong");
-  name.textContent=person.display_name?.trim()||person.username?.trim()||"Unnamed account";
-  const username=document.createElement("div");username.className="small";
-  username.textContent=person.username?"@"+person.username:"STRIDE member";
-  info.append(name,username);
-  const xp=document.createElement("div");xp.className="rank-xp";xp.textContent=(Number(person.xp)||0).toLocaleString()+" XP";
-  row.append(rank,info,xp);el.appendChild(row);
- });
 }
 
 async function searchPlayers(){
@@ -1333,7 +1369,7 @@ async function searchPlayers(){
 async function sendFriendRequest(receiver){
  const {error}=await supabaseClient.from("friend_requests").insert({sender_id:currentUser.id,receiver_id:receiver,status:"pending"});
  toast(error?"Could not send request: "+error.message:"Friend request sent.");
-}
+  }
 async function loadFriendRequests(){
  if(!currentUser)return;
  const el=$("friendRequests");el.textContent="Loading…";
@@ -1402,7 +1438,12 @@ async function startStride(){
  shopInventory=loadLocal("shopInventory",[]);
  equippedCosmetics=loadLocal("equippedCosmetics",{});
  unlockedAchievements=loadLocal("achievements",[]);
- wardrobe=await wardrobeGetAll();
+ // Paint the app first. Device storage is optional and must not block startup.
+ updateDashboard();renderPrograms();renderQuests();renderShop();
+ try{wardrobe=await wardrobeGetAll();renderWardrobe()}catch(storageError){
+  console.warn("STRIDE wardrobe storage unavailable:",storageError);
+  wardrobe=loadLocal("wardrobe",[]);
+ }
  if(supabaseClient){
   const {data}=await supabaseClient.auth.getSession();
   if(data.session?.user){await initializeUser(data.session.user);return}
@@ -1410,10 +1451,30 @@ async function startStride(){
    if(event==="SIGNED_IN"&&session?.user&&!currentUser)await initializeUser(session.user);
   });
  }
- updateDashboard();renderPrograms();renderQuests();renderWardrobe();renderShop();
+ updateDashboard();renderPrograms();renderQuests();renderShop();
  $("dailyFocus").textContent="Choose a balanced activity, take a break when you need one, and make time for recovery.";
 }
-startStride();
+/* =========================
+   STRIDE 16.2 RELIABLE STARTUP
+   Use the page's native button handlers directly. The previous version
+   intercepted every click, cancelled the native handler, and reparsed its
+   arguments. Removing that extra layer keeps iPhone/Safari click behavior
+   straightforward and predictable.
+========================= */
+window.addEventListener("error",event=>{
+ console.error("STRIDE runtime error:",event.message,event.filename,event.lineno);
+});
+window.addEventListener("unhandledrejection",event=>{
+ console.error("STRIDE async error:",event.reason);
+});
+
+startStride().catch(error=>{
+ console.error("STRIDE startup failed:",error);
+ const message=$("authMessage");
+ if(message)message.textContent="Some saved data could not load. You can still sign in; refresh if a section looks incomplete.";
+ // Keep core navigation and the local interface alive after a noncritical failure.
+ try{updateDashboard();renderPrograms();renderQuests();renderShop()}catch(renderError){console.error("STRIDE fallback render:",renderError)}
+});
 </script>
 </body>
 </html>
