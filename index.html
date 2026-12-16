@@ -198,7 +198,12 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{
     <label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
     <label>Password</label><input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
     <button class="btn full" id="authSubmit" onclick="submitAuth()">Sign in</button>
-    <button class="btn secondary full" style="margin-top:9px" onclick="toggleAuth()">Create account</button>
+
+<button class="btn secondary full" style="margin-top:9px" onclick="resetPassword()">
+  Forgot password?
+</button>
+
+<button class="btn secondary full" style="margin-top:9px" onclick="toggleAuth()">Create account</button>
     <p class="small" id="authMessage">Your account is securely managed by Supabase.</p>
   </div>
 </div>
